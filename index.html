@@ -84,6 +84,7 @@ nav .cnt{margin-left:auto;background:var(--gold);color:#3a2900;border-radius:999
 .me{margin-top:auto;padding:14px 8px 0;border-top:1px solid rgba(255,255,255,.1);font-size:13px;display:grid;gap:10px}
 .me .n{font-weight:700;font-size:14px}.me .r{opacity:.65}
 .me .btn{background:rgba(255,255,255,.1);width:100%}
+.me .btn.gold{background:var(--gold);color:#3a2900}
 .content{min-width:0}
 .top{display:flex;align-items:center;gap:14px;padding:22px 28px 6px;flex-wrap:wrap}
 .top h1{margin:0;font-size:24px;flex:1}
@@ -348,7 +349,8 @@ tr.firstrow td{background:var(--pri-l)!important}
           <div><label data-t="from"></label><input type="date" id="bxSyncFrom"></div>
           <div><button class="btn gold" id="bBxSync" data-t="bxSync"></button></div>
         </div>
-        <div class="muted" id="bxProg" style="margin-top:10px"></div>
+        <label class="chk" style="margin-top:6px"><input type="checkbox" id="bxAuto"><span data-t="autoSync"></span> <span class="muted" id="autoInfo"></span></label>
+        <div class="muted" id="bxProg" style="margin-top:4px"></div>
       </div>
       <div class="card">
         <div class="row">
@@ -365,6 +367,72 @@ tr.firstrow td{background:var(--pri-l)!important}
       <div class="card"><h2 data-t="bxByRegion"></h2><div class="tw"><table id="bxReg2"></table></div></div>
       <div class="card"><h2 data-t="bxByCreator"></h2><div class="tw"><table id="bxCre"></table></div></div>
       <div class="card"><div class="card-h"><h2 id="bxCount"></h2></div><div class="stabs" id="bxTabs"></div><div class="tw"><table id="bxT"></table></div></div>
+    </section>
+
+    <!-- Контроль -->
+    <section id="tCtrl" class="hidden">
+      <div class="card">
+        <div class="card-h"><h2>⏰ <span data-t="overTitle"></span></h2>
+          <div class="row"><div><label data-t="overDays"></label><select id="ovDays"><option>1</option><option>2</option><option selected>3</option><option>5</option><option>7</option><option>14</option></select></div>
+          <div><label data-t="region"></label><select id="ovReg"></select></div><div><button class="btn sec" id="bOvXlsx" data-t="xlsx"></button></div></div></div>
+        <div class="stabs" id="ovStages"></div>
+        <div class="kpis" id="ovKpis"></div>
+        <div class="tw"><table id="ovT"></table></div>
+      </div>
+      <div class="card">
+        <h2>🏢 <span data-t="overSite"></span></h2>
+        <div class="tw"><table id="ovSite"></table></div>
+      </div>
+      <div class="card">
+        <div class="card-h"><h2>🔍 <span data-t="matchTitle"></span></h2>
+          <div class="row"><div><label data-t="from"></label><input type="date" id="mtFrom"></div><div><label data-t="to"></label><input type="date" id="mtTo"></div><div><button class="btn" id="bMt" data-t="showBtn"></button></div></div></div>
+        <p class="muted" style="margin-top:-6px" data-t="matchHint"></p>
+        <div class="stabs" id="mtTabs"></div>
+        <div class="tw"><table id="mtT"></table></div>
+      </div>
+    </section>
+
+    <!-- Аналитика -->
+    <section id="tAna" class="hidden">
+      <div class="card">
+        <div class="row">
+          <div><label data-t="from"></label><input type="date" id="anFrom"></div>
+          <div><label data-t="to"></label><input type="date" id="anTo"></div>
+          <div style="flex:1"><label data-t="region"></label><select id="anReg"></select></div>
+          <div><button class="btn" id="bAn" data-t="showBtn"></button></div>
+        </div>
+      </div>
+      <div class="kpis" id="anKpis"></div>
+      <div class="card"><h2>📈 <span data-t="chartDays"></span></h2><div style="height:320px"><canvas id="chDays"></canvas></div></div>
+      <div class="card"><h2>📊 <span data-t="chartRegions"></span></h2><div style="height:320px"><canvas id="chReg"></canvas></div></div>
+      <div class="card"><div class="card-h"><h2>🏆 <span data-t="rating"></span></h2><div class="stabs" id="rtTabs" style="margin:0"></div></div><div class="tw"><table id="rtT"></table></div></div>
+      <div class="card"><h2>🚫 <span data-t="reasonsTitle"></span></h2><div style="height:300px"><canvas id="chRsn"></canvas></div><div class="tw" style="margin-top:14px"><table id="rsT"></table></div></div>
+    </section>
+
+    <!-- План -->
+    <section id="tPlan" class="hidden">
+      <div class="card">
+        <div class="row"><div><label data-t="month"></label><input type="month" id="plMonth"></div><div><button class="btn" id="bPl" data-t="showBtn"></button></div></div>
+        <p class="muted" data-t="planHint"></p>
+      </div>
+      <div class="card"><h2>🟦 <span data-t="planRegions"></span></h2><div class="tw"><table id="plReg"></table></div></div>
+      <div class="card"><h2>🏢 <span data-t="planOffices"></span></h2><div class="tw"><table id="plOff"></table></div></div>
+    </section>
+
+    <!-- Telegram -->
+    <section id="tTg" class="hidden">
+      <div class="card">
+        <h2>✈️ <span data-t="tgTitle"></span></h2>
+        <ol class="muted" style="line-height:1.8;margin-top:0" id="tgSteps"></ol>
+        <div class="grid">
+          <div><label data-t="tgToken"></label><input id="tgToken" type="password" autocomplete="off" placeholder="123456789:AA…"></div>
+          <div><label data-t="tgChat"></label><div class="row" style="flex-wrap:nowrap"><input id="tgChat" autocomplete="off" style="flex:1"><button type="button" class="btn sec sm" id="bTgFind" data-t="tgFind"></button></div></div>
+        </div>
+        <div id="tgChats" style="margin-top:8px"></div>
+        <label class="chk"><input type="checkbox" id="tgOn" checked><span data-t="tgDaily"></span></label>
+        <div class="row"><button class="btn" id="bTgSave" data-t="save"></button><button class="btn gold" id="bTgTest" data-t="tgSend"></button></div>
+        <div id="tgMsg"></div>
+      </div>
     </section>
 
     <!-- Сотрудники -->
@@ -435,14 +503,26 @@ const I18N = {
 ru:{lgSub:"Учёт заявок на подключение по всем офисам — в одном месте.",lgP1:"Каждый офис входит под своим логином",lgP2:"Вносит заявки: ID, вид, сотрудник, карта",lgP3:"Руководитель видит сводку по всем 10 офисам",
  login:"Вход",loginSub:"Введите логин и пароль, которые выдал руководитель.",lLogin:"Логин",lPass:"Пароль",show:"показать",hide:"скрыть",enter:"Войти",
  loginHint:"Не входит? Проверьте раскладку клавиатуры. Забыли пароль — обратитесь к руководителю.",appSub:"Заявки на подключение",logout:"Выйти",
- pSum:"Сводка",pAll:"Все заявки",pEntry:"Внести заявку",pDup:"Совпадения карт",install:"📲 Установить приложение",installS:"📲",installed:"Приложение уже установлено ✓",
+ pSum:"Сводка",pAll:"Все заявки",pEntry:"Внести заявку",pDup:"Совпадения карт",pCtrl:"Контроль",pAna:"Аналитика",pPlan:"План",pTg:"Telegram",autoSync:"Автообновление из Битрикса каждые 10 минут (пока сайт открыт)",autoLast:"последнее:",
+ overTitle:"Просроченные заявки Битрикса",overDays:"Дольше, дней",days:"дн.",overSite:"Незавершённые заявки офисов (сайт) дольше 3 дней",overAll:"Все стадии",
+ matchTitle:"Сверка: заявки сайта ↔ Битрикс",matchHint:"Сравнение заявок, внесённых офисами на сайте, со сделками Битрикса по ID и номеру карты.",
+ mOk:"✓ Совпало по ID",mCard:"✓ Найдено по карте",mDiff:"⚠ Карта отличается",mNone:"✗ Нет в Битриксе",inBx:"В Битриксе",
+ chartDays:"Заявки по дням",chartRegions:"По регионам",rating:"Рейтинг",rtCreators:"Кто создаёт",rtMasters:"Мастера",rtRegions:"Регионы",rtStaff:"Сотрудники офисов",
+ created2:"Создано",done2:"Подключено",cancel2:"Отменено",open2:"Открыто",avgT:"Ср. время",
+ reasonsTitle:"Причины отмен",reason:"Причина",count:"Кол-во",prevPeriod:"прошлый период",
+ month:"Месяц",planHint:"Впишите план подключений на месяц — сохраняется сразу. Прогноз = текущий темп до конца месяца.",planRegions:"План по регионам (Битрикс, подключено)",planOffices:"План по офисам (сайт, заявок)",
+ plan:"План",fact:"Факт",forecast:"Прогноз",
+ tgTitle:"Ежедневный отчёт в Telegram в 18:00",tgToken:"Токен бота",tgChat:"ID чата",tgFind:"Найти мой чат",tgDaily:"Присылать отчёт каждый день в 18:00",tgSend:"✈️ Отправить отчёт сейчас",
+ tgS1:"В Telegram откройте <b>@BotFather</b> → <b>/newbot</b> → придумайте имя → скопируйте <b>токен</b>.",tgS2:"Вставьте токен ниже и нажмите «Сохранить».",tgS3:"Откройте своего бота в Telegram и нажмите <b>Start</b> (или добавьте бота в группу и напишите там что-нибудь).",tgS4:"Нажмите «Найти мой чат», выберите чат, «Сохранить», затем «Отправить отчёт сейчас».",
+ tgSaved:"✓ Сохранено",tgSent:"✓ Отчёт отправлен в Telegram",tgNoChats:"Чатов не найдено — напишите боту /start и нажмите ещё раз",
+ install:"📲 Установить приложение",installS:"📲",installed:"Приложение уже установлено ✓",
  instIOS:"<b>iPhone / iPad (Safari):</b><br>1. Нажмите кнопку <b>«Поделиться»</b> ⬆️ внизу экрана<br>2. Выберите <b>«На экран „Домой“»</b><br>3. Нажмите <b>«Добавить»</b>",
  instOther:"<b>Компьютер (Chrome / Edge):</b> в адресной строке справа нажмите значок установки ⊕ или меню ⋮ → <b>«Установить Марказҳои Хизматрасонӣ»</b>.<br><br><b>Android (Chrome):</b> меню ⋮ → <b>«Добавить на главный экран»</b> или <b>«Установить приложение»</b>.<br><br><b>iPhone (Safari):</b> «Поделиться» ⬆️ → <b>«На экран „Домой“»</b>.",
  bxHook:"Вебхук Битрикса (для автообновления)",bxSync:"⟳ Обновить из Битрикса",region:"Регион",bxSearchPh:"ID сделки, карта, сотрудник",bxDupTitle:"Повторяющиеся карты в Битриксе",bxDupHint:"Зелёная — заявка, принятая первой",bxByRegion:"Статусы по регионам",bxByCreator:"Кто создавал заявки",creator:"Создал",assignedH:"Ответственный",masterH:"Мастер",stageH:"Стадия",tariffH:"Тариф",reasonH:"Причина отмены",bxLoaded:"В базе",bxPeriod:"период",bxLast:"обновлено",bxNoHook:"Вставьте рабочий вебхук Битрикса",bxDone:"✓ Обновлено сделок",pBx:"Битрикс",
  st_new:"Новая",st_work:"В работе",st_done:"Завершена",st_cancel:"Отменена",stAll:"Все",stNewP:"Новые",stWorkP:"В работе",stDoneP:"Завершённые",stCancelP:"Отменённые",
  statusH:"Статус",ordH:"№",ordHint:"№ — порядок приёма: 1 = принята первой",sortFirst:"Сначала первые принятые",sortLast:"Сначала последние",
  accepted:"Принята",finished:"Завершена",took:"за",dShort:"д",hShort:"ч",mShort:"мин",reasonAsk:"Причина отмены:",historyT:"История заявки",stByOffice:"Статусы по офисам",
- e_NOREASON:"Укажите причину отмены",e_BADSTATUS:"Неверный статус",pUsers:"Логины и пароли",pStaff:"Сотрудники",staffTitle:"Сотрудники и их офисы",staffHint:"Укажите, в каком офисе работает каждый сотрудник. Тогда при выборе сотрудника в заявке офис подставится сам.",empName:"Ф.И.О. сотрудника",addEmp:"+ Добавить",noOffice:"— офис не указан —",empOffice:"Офис сотрудника",empSaved:"✓ Сохранено",confirmDelEmp:"Удалить сотрудника",e_NONAME:"Введите имя сотрудника",e_EMPDUP:"Такой сотрудник уже есть",boss:"Руководитель",officeR:"Офис",
+ e_NOREASON:"Укажите причину отмены",e_NOTG:"Заполните токен бота и ID чата",e_BADMONTH:"Неверный месяц",e_BADSTATUS:"Неверный статус",pUsers:"Логины и пароли",pStaff:"Сотрудники",staffTitle:"Сотрудники и их офисы",staffHint:"Укажите, в каком офисе работает каждый сотрудник. Тогда при выборе сотрудника в заявке офис подставится сам.",empName:"Ф.И.О. сотрудника",addEmp:"+ Добавить",noOffice:"— офис не указан —",empOffice:"Офис сотрудника",empSaved:"✓ Сохранено",confirmDelEmp:"Удалить сотрудника",e_NONAME:"Введите имя сотрудника",e_EMPDUP:"Такой сотрудник уже есть",boss:"Руководитель",officeR:"Офис",
  waitTitle:"Ожидают номер карты",waitHint:"Впишите номер карты и нажмите «Сохранить»",newReq:"Новая заявка",editReq:"Изменение заявки",cancelEdit:"✕ Отменить изменение",
  office:"Офис",date:"Дата",reqId:"ID заявки",reqIdPh:"например 458812",card:"Номер карты",later:"(можно позже)",cardPh:"если уже есть",cardPh2:"номер карты",
  employee:"Сотрудник",tariff:"Вид подключения",payment:"Оплата",amount:"Сумма, сом.",tuner:"Прошивка тюнера",note:"Комментарий",saveReq:"Сохранить заявку",
@@ -465,14 +545,26 @@ ru:{lgSub:"Учёт заявок на подключение по всем оф�
 tj:{lgSub:"Ҳисоби дархостҳои пайвастшавӣ дар ҳамаи офисҳо — дар як ҷо.",lgP1:"Ҳар офис бо логини худ ворид мешавад",lgP2:"Дархостҳоро сабт мекунад: ID, намуд, корманд, карта",lgP3:"Роҳбар ҷамъбасти ҳамаи 10 офисро мебинад",
  login:"Воридшавӣ",loginSub:"Логин ва рамзеро, ки роҳбар додааст, ворид кунед.",lLogin:"Логин",lPass:"Рамз",show:"нишон додан",hide:"пинҳон",enter:"Ворид шудан",
  loginHint:"Ворид намешавад? Забони клавиатураро санҷед. Рамзро фаромӯш кардед — ба роҳбар муроҷиат кунед.",appSub:"Дархостҳои пайвастшавӣ",logout:"Баромад",
- pSum:"Ҷамъбаст",pAll:"Ҳамаи дархостҳо",pEntry:"Сабти дархост",pDup:"Кортҳои такрорӣ",install:"📲 Насб кардани барнома",installS:"📲",installed:"Барнома аллакай насб шудааст ✓",
+ pSum:"Ҷамъбаст",pAll:"Ҳамаи дархостҳо",pEntry:"Сабти дархост",pDup:"Кортҳои такрорӣ",pCtrl:"Назорат",pAna:"Таҳлил",pPlan:"Нақша",pTg:"Telegram",autoSync:"Навсозии худкор аз Битрикс ҳар 10 дақиқа (то сомона кушода аст)",autoLast:"охирин:",
+ overTitle:"Дархостҳои мӯҳлатгузаштаи Битрикс",overDays:"Зиёда аз, рӯз",days:"рӯз",overSite:"Дархостҳои анҷомнаёфтаи офисҳо (сомона) зиёда аз 3 рӯз",overAll:"Ҳамаи марҳилаҳо",
+ matchTitle:"Муқоиса: дархостҳои сомона ↔ Битрикс",matchHint:"Муқоисаи дархостҳои офисҳо дар сомона бо дархостҳои Битрикс аз рӯи ID ва рақами карта.",
+ mOk:"✓ Аз рӯи ID мувофиқ",mCard:"✓ Аз рӯи карта ёфт шуд",mDiff:"⚠ Карта фарқ мекунад",mNone:"✗ Дар Битрикс нест",inBx:"Дар Битрикс",
+ chartDays:"Дархостҳо аз рӯи рӯзҳо",chartRegions:"Аз рӯи минтақаҳо",rating:"Рейтинг",rtCreators:"Кӣ месозад",rtMasters:"Устоҳо",rtRegions:"Минтақаҳо",rtStaff:"Кормандони офисҳо",
+ created2:"Сохта шуд",done2:"Пайваст шуд",cancel2:"Бекор шуд",open2:"Кушода",avgT:"Вақти миёна",
+ reasonsTitle:"Сабабҳои бекоркунӣ",reason:"Сабаб",count:"Шумора",prevPeriod:"давраи гузашта",
+ month:"Моҳ",planHint:"Нақшаи пайвастшавиро барои моҳ нависед — фавран сабт мешавад. Пешгӯӣ = суръати ҷорӣ то охири моҳ.",planRegions:"Нақша аз рӯи минтақаҳо (Битрикс, пайваст шуд)",planOffices:"Нақша аз рӯи офисҳо (сомона, дархост)",
+ plan:"Нақша",fact:"Факт",forecast:"Пешгӯӣ",
+ tgTitle:"Ҳисоботи ҳаррӯза дар Telegram соати 18:00",tgToken:"Токени бот",tgChat:"ID-и чат",tgFind:"Ёфтани чат",tgDaily:"Ҳар рӯз соати 18:00 ҳисобот фиристода шавад",tgSend:"✈️ Ҳозир фиристодан",
+ tgS1:"Дар Telegram <b>@BotFather</b> → <b>/newbot</b> → ном гузоред → <b>токен</b>-ро нусха гиред.",tgS2:"Токенро дар поён гузоред ва «Сабт»-ро пахш кунед.",tgS3:"Боти худро кушоед ва <b>Start</b>-ро пахш кунед (ё ботро ба гурӯҳ илова кунед ва чизе нависед).",tgS4:"«Ёфтани чат» → чатро интихоб кунед → «Сабт» → «Ҳозир фиристодан».",
+ tgSaved:"✓ Сабт шуд",tgSent:"✓ Ҳисобот ба Telegram фиристода шуд",tgNoChats:"Чат ёфт нашуд — ба бот /start нависед ва боз пахш кунед",
+ install:"📲 Насб кардани барнома",installS:"📲",installed:"Барнома аллакай насб шудааст ✓",
  instIOS:"<b>iPhone / iPad (Safari):</b><br>1. Тугмаи <b>«Мубодила»</b> ⬆️-ро дар поён пахш кунед<br>2. <b>«Ба экрани асосӣ»</b>-ро интихоб кунед<br>3. <b>«Илова кардан»</b>-ро пахш кунед",
  instOther:"<b>Компютер (Chrome / Edge):</b> дар сатри суроға аз рост аломати насб ⊕ ё меню ⋮ → <b>«Насб кардан»</b>.<br><br><b>Android (Chrome):</b> меню ⋮ → <b>«Ба экрани асосӣ илова кардан»</b>.<br><br><b>iPhone (Safari):</b> «Мубодила» ⬆️ → <b>«Ба экрани асосӣ»</b>.",
  bxHook:"Вебхуки Битрикс (барои навсозии худкор)",bxSync:"⟳ Навсозӣ аз Битрикс",region:"Минтақа",bxSearchPh:"ID, карта, корманд",bxDupTitle:"Кортҳои такрорӣ дар Битрикс",bxDupHint:"Сабз — дархосте, ки аввал қабул шуд",bxByRegion:"Ҳолатҳо аз рӯи минтақаҳо",bxByCreator:"Кӣ дархост сохт",creator:"Сохт",assignedH:"Масъул",masterH:"Устои минтақавӣ",stageH:"Марҳила",tariffH:"Тариф",reasonH:"Сабаби бекоркунӣ",bxLoaded:"Дар база",bxPeriod:"давра",bxLast:"навсозӣ",bxNoHook:"Вебхуки кориро ворид кунед",bxDone:"✓ Навсозӣ шуд",pBx:"Битрикс",
  st_new:"Нав",st_work:"Дар кор",st_done:"Анҷом ёфт",st_cancel:"Бекор шуд",stAll:"Ҳама",stNewP:"Навҳо",stWorkP:"Дар кор",stDoneP:"Анҷомёфта",stCancelP:"Бекоршуда",
  statusH:"Ҳолат",ordH:"№",ordHint:"№ — тартиби қабул: 1 = аввал қабул шуд",sortFirst:"Аввал қабулшудаҳои аввалин",sortLast:"Аввал охиринҳо",
  accepted:"Қабул шуд",finished:"Анҷом ёфт",took:"дар",dShort:"р",hShort:"с",mShort:"дақ",reasonAsk:"Сабаби бекоркунӣ:",historyT:"Таърихи дархост",stByOffice:"Ҳолатҳо аз рӯи офисҳо",
- e_NOREASON:"Сабаби бекоркуниро нишон диҳед",e_BADSTATUS:"Ҳолати нодуруст",pUsers:"Логин ва рамзҳо",pStaff:"Кормандон",staffTitle:"Кормандон ва офисҳои онҳо",staffHint:"Нишон диҳед, ки ҳар корманд дар кадом офис кор мекунад. Он гоҳ ҳангоми интихоби корманд офис худкор гузошта мешавад.",empName:"Ному насаби корманд",addEmp:"+ Илова кардан",noOffice:"— офис нишон дода нашуд —",empOffice:"Офиси корманд",empSaved:"✓ Сабт шуд",confirmDelEmp:"Кормандро нест кунем",e_NONAME:"Номи кормандро ворид кунед",e_EMPDUP:"Чунин корманд аллакай ҳаст",boss:"Роҳбар",officeR:"Офис",
+ e_NOREASON:"Сабаби бекоркуниро нишон диҳед",e_NOTG:"Токени бот ва ID-и чатро пур кунед",e_BADMONTH:"Моҳи нодуруст",e_BADSTATUS:"Ҳолати нодуруст",pUsers:"Логин ва рамзҳо",pStaff:"Кормандон",staffTitle:"Кормандон ва офисҳои онҳо",staffHint:"Нишон диҳед, ки ҳар корманд дар кадом офис кор мекунад. Он гоҳ ҳангоми интихоби корманд офис худкор гузошта мешавад.",empName:"Ному насаби корманд",addEmp:"+ Илова кардан",noOffice:"— офис нишон дода нашуд —",empOffice:"Офиси корманд",empSaved:"✓ Сабт шуд",confirmDelEmp:"Кормандро нест кунем",e_NONAME:"Номи кормандро ворид кунед",e_EMPDUP:"Чунин корманд аллакай ҳаст",boss:"Роҳбар",officeR:"Офис",
  waitTitle:"Интизори рақами карта",waitHint:"Рақами картаро нависед ва «Сабт»-ро пахш кунед",newReq:"Дархости нав",editReq:"Тағйири дархост",cancelEdit:"✕ Бекор кардан",
  office:"Офис",date:"Сана",reqId:"ID-и дархост",reqIdPh:"масалан 458812",card:"Рақами карта",later:"(метавон баъдтар)",cardPh:"агар бошад",cardPh2:"рақами карта",
  employee:"Корманд",tariff:"Намуди пайвастшавӣ",payment:"Пардохт",amount:"Маблағ, сом.",tuner:"Прошивкаи тюнер",note:"Шарҳ",saveReq:"Сабти дархост",
@@ -572,10 +664,10 @@ const doOut = async () => { try{ await rpc("ofs_logout",{p_token:tk()}); }catch(
 $("bOut").onclick = doOut; $("bOut2").onclick = doOut;
 function logout(expired){ S = null; localStorage.removeItem("mx_s"); $("vApp").classList.add("hidden"); $("vLogin").classList.remove("hidden"); if(expired) msg("lMsg", t("e_AUTH")); }
 
-const PAGES = {tSum:["📊","pSum"], tBx:["🟦","pBx"], tAll:["📋","pAll"], tDup:["🔁","pDup"], tEntry:["➕","pEntry"], tStaff:["👥","pStaff"], tUsers:["🔑","pUsers"]};
+const PAGES = {tSum:["📊","pSum"], tBx:["🟦","pBx"], tCtrl:["⏰","pCtrl"], tAna:["📈","pAna"], tPlan:["🎯","pPlan"], tAll:["📋","pAll"], tDup:["🔁","pDup"], tEntry:["➕","pEntry"], tStaff:["👥","pStaff"], tTg:["✈️","pTg"], tUsers:["🔑","pUsers"]};
 function buildNav(){
   const admin = S.role === "admin";
-  const tabs = admin ? ["tSum","tBx","tAll","tDup","tEntry","tStaff","tUsers"] : ["tEntry"];
+  const tabs = admin ? ["tSum","tBx","tCtrl","tAna","tPlan","tAll","tDup","tEntry","tStaff","tTg","tUsers"] : ["tEntry"];
   const nb = tabs.map(id => `<button data-tab="${id}" class="${id===CUR?"on":""}"><i>${PAGES[id][0]}</i>${t(PAGES[id][1])}${id==="tDup" && DUPSET.size ? `<span class="cnt">${DUPSET.size}</span>` : ""}</button>`).join("");
   $("nav").innerHTML = nb; $("mnav").innerHTML = admin ? nb : "";
   document.querySelectorAll("#nav button,#mnav button").forEach(b => b.onclick = () => show(b.dataset.tab));
@@ -600,7 +692,7 @@ async function start(){
   setPeriod(); $("aFrom").value = today(-6); $("aTo").value = today();
   applyLang(); resetForm();
   CUR = admin ? "tSum" : "tEntry";
-  if(admin) await loadDups(true);
+  if(admin){ await loadDups(true); setupAuto(); }
   buildNav(); show(CUR);
 }
 function show(tab){
@@ -608,7 +700,7 @@ function show(tab){
   Object.keys(PAGES).forEach(x => $(x).classList.toggle("hidden", x !== tab));
   document.querySelectorAll("#nav button,#mnav button").forEach(b => b.classList.toggle("on", b.dataset.tab === tab));
   $("pTitle").textContent = S.role === "admin" ? t(PAGES[tab][1]) : t("myReqs") + " — " + S.office_name;
-  if(tab==="tSum") loadSum(); if(tab==="tAll") loadAll(); if(tab==="tUsers") loadUsers(); if(tab==="tEntry") loadMy(); if(tab==="tDup") loadDups(); if(tab==="tStaff") loadStaff(); if(tab==="tBx") loadBx();
+  if(tab==="tSum") loadSum(); if(tab==="tAll") loadAll(); if(tab==="tUsers") loadUsers(); if(tab==="tEntry") loadMy(); if(tab==="tDup") loadDups(); if(tab==="tStaff") loadStaff(); if(tab==="tBx") loadBx(); if(tab==="tCtrl") loadCtrl(); if(tab==="tAna") loadAna(); if(tab==="tPlan") loadPlan(); if(tab==="tTg") loadTg();
 }
 
 /* ================= ФОРМА ЗАЯВКИ ================= */
@@ -867,34 +959,52 @@ function renderBx(){
       <td class="l">${esc(r.region)}</td><td class="l">${esc(r.tariff)}</td><td class="l" style="white-space:normal;min-width:140px;color:var(--red)">${esc(r.cancel_reason)}</td></tr>`).join("") + "</tbody>";
 }
 /* синхронизация через вебхук (выполняется в браузере руководителя) */
-$("bBxSync").onclick = async () => {
-  let base = $("bxHook").value.trim(); const prog = $("bxProg");
-  if(!/^https:\/\/.+\/rest\/\d+\/[^/]+/.test(base)){ prog.textContent = t("bxNoHook"); return; }
+let SYNCING = false, AUTOT = null;
+async function bxSyncRun(auto){
+  if(SYNCING) return; const prog = $("bxProg");
+  let base = ($("bxHook").value || "").trim() || (await rpc("ofs_kv_get",{p_token:tk(), p_k:"bx_hook"}).catch(()=>"")) || "";
+  if(!/^https:\/\/.+\/rest\/\d+\/[^/]+/.test(base)){ if(!auto) prog.textContent = t("bxNoHook"); return; }
   base = base.replace(/\/[a-z_.]+\.json.*$/i, "/").replace(/\/?$/, "/");
-  const B = $("bBxSync"); B.disabled = true;
+  SYNCING = true; const B = $("bBxSync"); B.disabled = true;
   const call = async (m, p) => { const r = await fetch(base + m + ".json", {method:"POST", headers:{"Content-Type":"application/json"}, body:JSON.stringify(p||{})}); const j = await r.json(); if(j.error) throw new Error("Битрикс: " + (j.error_description || j.error)); return j; };
   try{
-    await rpc("ofs_kv_set",{p_token:tk(), p_k:"bx_hook", p_v:base});
+    if(!auto) await rpc("ofs_kv_set",{p_token:tk(), p_k:"bx_hook", p_v:base});
+    let filter = {CATEGORY_ID:0, ">=DATE_CREATE":$("bxSyncFrom").value + "T00:00:00"};
+    if(auto){ const info = await rpc("ofs_bx_info",{p_token:tk()}); if(!info || !info.synced) { SYNCING = false; B.disabled = false; return; }
+      filter = {CATEGORY_ID:0, ">=DATE_MODIFY": new Date(new Date(info.synced).getTime() - 2*3600e3).toISOString(), ">=DATE_CREATE": new Date(new Date(info.min).getTime()).toISOString()}; }
     const sel = ["ID","DATE_CREATE","DATE_MODIFY","CREATED_BY_ID","ASSIGNED_BY_ID","STAGE_ID","UF_CRM_1668506017943","UF_CRM_61023CE5BF6DE","UF_CRM_61023CE5D6889","UF_CRM_6108E2BAD662A","UF_CRM_1656408121143","UF_CRM_1627497247","UF_CRM_1656329392047","UF_CRM_1660908629034","UF_CRM_1663229579353"];
     const D = []; let start = 0;
-    for(let g = 0; g < 400; g++){ const j = await call("crm.deal.list", {filter:{CATEGORY_ID:0, ">=DATE_CREATE":$("bxSyncFrom").value + "T00:00:00"}, select:sel, order:{ID:"ASC"}, start});
+    for(let g = 0; g < 400; g++){ const j = await call("crm.deal.list", {filter, select:sel, order:{ID:"ASC"}, start});
       D.push(...j.result); prog.textContent = "… " + D.length + (j.total ? " / " + j.total : ""); if(j.next === undefined) break; start = j.next; }
-    const F = (await call("crm.deal.fields")).result; const em = k => Object.fromEntries(((F[k]||{}).items||[]).map(i => [String(i.ID), i.VALUE]));
-    const REG = em("UF_CRM_6108E2BAD662A"), CT = em("UF_CRM_61023CE5BF6DE"), RSN = em("UF_CRM_1656329392047"), TAR = em("UF_CRM_1660908629034");
-    const SN = Object.fromEntries((await call("crm.dealcategory.stage.list", {id:0})).result.map(x => [x.STATUS_ID, x.NAME]));
-    const one = v => Array.isArray(v) ? v[0] : v, map = x => x==="NEW" ? "new" : x==="WON" ? "done" : x==="LOSE" ? "cancel" : "work";
-    const ids = [...new Set(D.flatMap(d => [d.CREATED_BY_ID, d.ASSIGNED_BY_ID, one(d.UF_CRM_61023CE5D6889)]).filter(Boolean).map(String))];
-    const U = {}; for(let i = 0; i < ids.length; i += 50){ const j = await call("user.get", {FILTER:{ID:ids.slice(i, i+50)}}); (j.result||[]).forEach(u => U[u.ID] = [u.LAST_NAME, u.NAME].filter(Boolean).join(" ").trim() || ("#" + u.ID)); }
-    const rows = D.map(d => ({id:d.ID, created_at:d.DATE_CREATE, created_by:U[d.CREATED_BY_ID]||"", assigned:U[d.ASSIGNED_BY_ID]||"", master:U[one(d.UF_CRM_61023CE5D6889)]||"",
-      stage_id:d.STAGE_ID, stage_name:SN[d.STAGE_ID]||d.STAGE_ID, status:map(d.STAGE_ID), modified_at:d.DATE_MODIFY||"",
-      done_at: map(d.STAGE_ID)==="done" ? (d.UF_CRM_1656408121143||d.DATE_MODIFY||"") : map(d.STAGE_ID)==="cancel" ? (d.DATE_MODIFY||"") : "",
-      card:String(d.UF_CRM_1668506017943||"").trim(), region:REG[String(one(d.UF_CRM_6108E2BAD662A))]||"", conn_type:CT[String(one(d.UF_CRM_61023CE5BF6DE))]||"",
-      cancel_reason:[RSN[String(one(d.UF_CRM_1656329392047))], d.UF_CRM_1627497247].filter(Boolean).join("; "), tariff:TAR[String(one(d.UF_CRM_1660908629034))]||"", visit_at:d.UF_CRM_1663229579353||""}));
-    let n = 0; for(let i = 0; i < rows.length; i += 400){ n += await rpc("ofs_bx_import", {p_token:tk(), rows:rows.slice(i, i+400)}); prog.textContent = "⇪ " + n + " / " + rows.length; }
-    prog.textContent = t("bxDone") + ": " + n; loadBx();
+    let n = 0;
+    if(D.length){
+      const F = (await call("crm.deal.fields")).result; const em = k => Object.fromEntries(((F[k]||{}).items||[]).map(i => [String(i.ID), i.VALUE]));
+      const REG = em("UF_CRM_6108E2BAD662A"), CT = em("UF_CRM_61023CE5BF6DE"), RSN = em("UF_CRM_1656329392047"), TAR = em("UF_CRM_1660908629034");
+      const SN = Object.fromEntries((await call("crm.dealcategory.stage.list", {id:0})).result.map(x => [x.STATUS_ID, x.NAME]));
+      const one = v => Array.isArray(v) ? v[0] : v, map = x => x==="NEW" ? "new" : x==="WON" ? "done" : x==="LOSE" ? "cancel" : "work";
+      const ids = [...new Set(D.flatMap(d => [d.CREATED_BY_ID, d.ASSIGNED_BY_ID, one(d.UF_CRM_61023CE5D6889)]).filter(Boolean).map(String))];
+      const U = {}; for(let i = 0; i < ids.length; i += 50){ const j = await call("user.get", {FILTER:{ID:ids.slice(i, i+50)}}); (j.result||[]).forEach(u => U[u.ID] = [u.LAST_NAME, u.NAME].filter(Boolean).join(" ").trim() || ("#" + u.ID)); }
+      const rows = D.map(d => ({id:d.ID, created_at:d.DATE_CREATE, created_by:U[d.CREATED_BY_ID]||"", assigned:U[d.ASSIGNED_BY_ID]||"", master:U[one(d.UF_CRM_61023CE5D6889)]||"",
+        stage_id:d.STAGE_ID, stage_name:SN[d.STAGE_ID]||d.STAGE_ID, status:map(d.STAGE_ID), modified_at:d.DATE_MODIFY||"",
+        done_at: map(d.STAGE_ID)==="done" ? (d.UF_CRM_1656408121143||d.DATE_MODIFY||"") : map(d.STAGE_ID)==="cancel" ? (d.DATE_MODIFY||"") : "",
+        card:String(d.UF_CRM_1668506017943||"").trim(), region:REG[String(one(d.UF_CRM_6108E2BAD662A))]||"", conn_type:CT[String(one(d.UF_CRM_61023CE5BF6DE))]||"",
+        cancel_reason:[RSN[String(one(d.UF_CRM_1656329392047))], d.UF_CRM_1627497247].filter(Boolean).join("; "), tariff:TAR[String(one(d.UF_CRM_1660908629034))]||"", visit_at:d.UF_CRM_1663229579353||""}));
+      for(let i = 0; i < rows.length; i += 400){ n += await rpc("ofs_bx_import", {p_token:tk(), rows:rows.slice(i, i+400)}); prog.textContent = "⇪ " + n + " / " + rows.length; }
+    } else if(auto){ await rpc("ofs_bx_import", {p_token:tk(), rows:[]}); }
+    prog.textContent = (auto ? "⟳ " : "") + t("bxDone") + ": " + n + " · " + tm(new Date().toISOString());
+    $("autoInfo") && ($("autoInfo").textContent = t("autoLast") + " " + tm(new Date().toISOString()));
+    if(CUR === "tBx") loadBx(); if(CUR === "tCtrl") loadCtrl(); if(CUR === "tAna") loadAna(); if(CUR === "tPlan") loadPlan();
   }catch(e){ prog.textContent = "⚠ " + e.message; }
-  B.disabled = false;
-};
+  SYNCING = false; B.disabled = false;
+}
+$("bBxSync").onclick = () => bxSyncRun(false);
+function setupAuto(){
+  clearInterval(AUTOT); AUTOT = null;
+  const on = localStorage.getItem("mx_auto") !== "0";
+  $("bxAuto").checked = on;
+  if(on && S && S.role === "admin"){ AUTOT = setInterval(() => bxSyncRun(true), 10*60*1000); setTimeout(() => bxSyncRun(true), 4000); }
+}
+$("bxAuto").onchange = e => { localStorage.setItem("mx_auto", e.target.checked ? "1" : "0"); setupAuto(); };
 $("bBxXlsx").onclick = async () => {
   try{ await loadXLSX(); const rg = $("bxReg").value; const rows = orderRows(BX.filter(r => !rg || r.region === rg));
     const aoa = [["№","ID","Қабул шуд","Марҳила","Ҳолат","Анҷом/бекор","Давомнокӣ","Рақами карта","Сохт","Масъул","Устои минтақавӣ","Минтақа","Тариф","Сабаби бекоркунӣ"],
@@ -907,6 +1017,204 @@ $("bBxXlsx").onclick = async () => {
     XLSX.writeFile(wb, `Bitrix_${$("bxFrom").value}_${$("bxTo").value}.xlsx`);
   }catch(e){ alert(e.message); }
 };
+
+/* ================= ОБЩЕЕ ДЛЯ АНАЛИТИКИ ================= */
+let ALLBX = null, ALLBX_AT = 0;
+async function getAllBx(force){
+  if(!force && ALLBX && Date.now() - ALLBX_AT < 60000) return ALLBX;
+  ALLBX = await rpc("ofs_bx_get",{p_token:tk(), p_from:"2000-01-01", p_to:today(1)}); ALLBX_AT = Date.now(); return ALLBX;
+}
+const tdDate = ts => ts ? new Date(ts).toLocaleDateString("en-CA",{timeZone:"Asia/Tashkent"}) : "";
+const fillRegSel = (sel, rows) => { const cur = sel.value; const regs = [...new Set(rows.map(r => r.region).filter(Boolean))].sort();
+  sel.innerHTML = `<option value="">${t("all")}</option>` + regs.map(r => `<option ${r===cur?"selected":""}>${esc(r)}</option>`).join(""); };
+function loadChart(){ return window.Chart ? Promise.resolve() : new Promise((ok, no) => { const sc = document.createElement("script"); sc.src = "https://cdn.jsdelivr.net/npm/chart.js@4.4.1/dist/chart.umd.min.js"; sc.onload = ok; sc.onerror = () => no(new Error("Chart")); document.head.appendChild(sc); }); }
+const CH = {};
+function drawChart(id, cfg){
+  if(CH[id]) CH[id].destroy();
+  const dark = document.documentElement.dataset.theme === "dark", tx = dark ? "#c9d6d1" : "#3b4743", gr = dark ? "rgba(255,255,255,.08)" : "rgba(0,0,0,.06)";
+  cfg.options = Object.assign({responsive:true, maintainAspectRatio:false, plugins:{legend:{labels:{color:tx}}}, scales:{x:{ticks:{color:tx}, grid:{color:gr}}, y:{ticks:{color:tx}, grid:{color:gr}, beginAtZero:true}}}, cfg.options||{});
+  CH[id] = new Chart($(id), cfg);
+}
+const COL = {created:"#2a9d82", done:"#1d4fa3", cancel:"#c23b2e", prev:"#9aa5a1", gold:"#f2c14e"};
+
+/* ================= КОНТРОЛЬ ================= */
+let OVSTAGE = "", MT = [], MTF = "";
+$("ovDays").onchange = () => renderOv(); $("ovReg").onchange = () => renderOv();
+async function loadCtrl(){
+  if(!$("mtFrom").value){ $("mtFrom").value = today(-30); $("mtTo").value = today(); }
+  try{ const rows = await getAllBx(); fillRegSel($("ovReg"), rows); renderOv();
+    const site = await rpc("ofs_conn_get",{p_token:tk(), p_from:today(-120), p_to:today(1)});
+    const old = site.filter(r => (r.status==="new"||r.status==="work") && Date.now() - new Date(r.created_at) > 3*864e5).sort((a,b) => new Date(a.created_at)-new Date(b.created_at));
+    $("ovSite").innerHTML = `<thead><tr><th class="l">${t("days")}</th><th class="l">${t("accepted")}</th><th class="l">${t("office")}</th><th class="l">${t("reqId")}</th><th class="l">${t("statusH")}</th><th class="l">${t("card")}</th><th class="l">${t("employee")}</th></tr></thead><tbody>` +
+      (old.length ? old.map(r => { const d = Math.floor((Date.now()-new Date(r.created_at))/864e5); return `<tr><td class="l"><b style="color:${d>5?"var(--red)":"var(--gold-d)"}">${d}</b></td><td class="l">${dt(r.created_at)}</td><td class="l">${esc(r.office_name)}</td><td class="l mono"><b>${esc(r.req_id)}</b></td><td class="l"><span class="st st-${r.status}">${t("st_"+r.status)}</span></td><td class="l mono">${esc(r.card)||"—"}</td><td class="l">${esc(r.employee)}</td></tr>`; }).join("")
+       : `<tr><td colspan="7" class="l" style="padding:18px;color:var(--pri-tx)"><b>✓ 0</b></td></tr>`) + "</tbody>";
+    loadMatch();
+  }catch(e){ alert(e.message); }
+}
+function ovRows(){
+  const days = +$("ovDays").value, rg = $("ovReg").value;
+  return (ALLBX||[]).filter(r => (r.status==="new"||r.status==="work") && Date.now() - new Date(r.created_at) > days*864e5 && (!rg || r.region === rg))
+    .sort((a,b) => new Date(a.created_at) - new Date(b.created_at));
+}
+function renderOv(){
+  const base = ovRows(); const st = {}; base.forEach(r => st[r.stage_name] = (st[r.stage_name]||0)+1);
+  $("ovStages").innerHTML = [["", t("overAll"), base.length], ...Object.entries(st).sort((a,b)=>b[1]-a[1]).map(([k,v]) => [k,k,v])]
+    .map(([k,n,v]) => `<button data-s="${esc(k)}" class="${OVSTAGE===k?"on":""}">${esc(n)}<b>${v}</b></button>`).join("");
+  $("ovStages").querySelectorAll("[data-s]").forEach(b => b.onclick = () => { OVSTAGE = b.dataset.s; renderOv(); });
+  const rows = base.filter(r => !OVSTAGE || r.stage_name === OVSTAGE);
+  const age = r => Math.floor((Date.now()-new Date(r.created_at))/864e5);
+  const byReg = {}; rows.forEach(r => byReg[r.region||"—"] = (byReg[r.region||"—"]||0)+1);
+  $("ovKpis").innerHTML = [[t("total"), rows.length, "var(--red)"], ...Object.entries(byReg).sort((a,b)=>b[1]-a[1]).slice(0,7).map(([k,v]) => [k, v, "var(--gold)"])]
+    .map(([l,v,c]) => `<div class="kpi" style="--c:${c}"><div class="l">${esc(l)}</div><div class="v" style="font-size:22px">${v}</div></div>`).join("");
+  $("ovT").innerHTML = `<thead><tr><th class="l">${t("days")}</th><th class="l">${t("accepted")}</th><th class="l">ID</th><th class="l">${t("stageH")}</th><th class="l">${t("region")}</th><th class="l">${t("masterH")}</th><th class="l">${t("assignedH")}</th><th class="l">${t("creator")}</th><th class="l">${t("card")}</th></tr></thead><tbody>` +
+    rows.slice(0, 600).map(r => { const d = age(r); return `<tr><td class="l"><b style="color:${d>7?"var(--red)":d>3?"var(--gold-d)":"inherit"}">${d}</b></td><td class="l">${dt(r.created_at)}</td>
+      <td class="l mono"><a href="${BXURL(r.id)}" target="_blank" style="color:inherit"><b>${r.id}</b></a></td><td class="l"><span class="st st-${r.status}">${esc(r.stage_name)}</span></td>
+      <td class="l">${esc(r.region)}</td><td class="l">${esc(r.master)}</td><td class="l">${esc(r.assigned)}</td><td class="l">${esc(r.created_by)}</td><td class="l mono">${esc(r.card)}</td></tr>`; }).join("") + "</tbody>";
+}
+$("bOvXlsx").onclick = async () => { try{ await loadXLSX(); const rows = ovRows().filter(r => !OVSTAGE || r.stage_name === OVSTAGE);
+  const aoa = [["Рӯз","Қабул шуд","ID","Марҳила","Минтақа","Устои минтақавӣ","Масъул","Сохт","Карта"], ...rows.map(r => [Math.floor((Date.now()-new Date(r.created_at))/864e5), dt(r.created_at), +r.id, r.stage_name, r.region, r.master, r.assigned, r.created_by, r.card])];
+  const wb = XLSX.utils.book_new(); XLSX.utils.book_append_sheet(wb, XLSX.utils.aoa_to_sheet(aoa), "Мӯҳлатгузашта"); XLSX.writeFile(wb, `Prosrochka_${today()}.xlsx`); }catch(e){ alert(e.message); } };
+
+$("bMt").onclick = loadMatch;
+async function loadMatch(){
+  try{ MT = await rpc("ofs_conn_match",{p_token:tk(), p_from:$("mtFrom").value, p_to:$("mtTo").value});
+    MT.forEach(r => { const digits = String(r.card||"").replace(/\D/g,"");
+      if(r.bx_id){ r.v = (digits && r.bx_card && !String(r.bx_card).replace(/\s/g,"").includes(digits)) ? "diff" : "ok"; }
+      else r.v = (r.bx_by_card && r.bx_by_card.length) ? "card" : "none"; });
+    renderMatch(); }catch(e){ alert(e.message); }
+}
+function renderMatch(){
+  const c = {}; MT.forEach(r => c[r.v] = (c[r.v]||0)+1);
+  const L = {ok:t("mOk"), card:t("mCard"), diff:t("mDiff"), none:t("mNone")}, CL = {ok:"done", card:"work", diff:"new", none:"cancel"};
+  $("mtTabs").innerHTML = [["", t("stAll"), MT.length], ...["ok","card","diff","none"].map(k => [k, L[k], c[k]||0])].map(([k,n,v]) => `<button data-v="${k}" class="${MTF===k?"on":""}">${n}<b>${v}</b></button>`).join("");
+  $("mtTabs").querySelectorAll("[data-v]").forEach(b => b.onclick = () => { MTF = b.dataset.v; renderMatch(); });
+  const rows = MT.filter(r => !MTF || r.v === MTF);
+  $("mtT").innerHTML = `<thead><tr><th class="l">${t("accepted")}</th><th class="l">${t("office")}</th><th class="l">${t("reqId")}</th><th class="l">${t("card")}</th><th class="l">${t("statusH")}</th><th class="l"></th><th class="l">${t("inBx")}</th></tr></thead><tbody>` +
+    (rows.length ? rows.map(r => `<tr><td class="l">${dt(r.created_at)}</td><td class="l">${esc(r.office_name)}</td><td class="l mono"><b>${esc(r.req_id)}</b></td><td class="l mono">${esc(r.card)||"—"}</td>
+      <td class="l"><span class="st st-${r.status}">${t("st_"+r.status)}</span></td><td class="l"><span class="st st-${CL[r.v]}">${L[r.v]}</span></td>
+      <td class="l" style="white-space:normal">${r.bx_id ? `<a href="${BXURL(r.bx_id)}" target="_blank" class="mono" style="color:inherit"><b>${r.bx_id}</b></a> · ${esc(r.bx_stage)} · ${t("card")}: <span class="mono">${esc(r.bx_card)||"—"}</span>` :
+        (r.bx_by_card||[]).map(b => `<a href="${BXURL(b.id)}" target="_blank" class="mono" style="color:inherit"><b>${b.id}</b></a> · ${esc(b.stage)} · ${dt(b.created_at)}`).join("<br>") || "—"}</td></tr>`).join("")
+    : `<tr><td colspan="7" class="muted l" style="padding:18px">${t("noData")}</td></tr>`) + "</tbody>";
+}
+
+/* ================= АНАЛИТИКА ================= */
+let RT = "cre";
+$("bAn").onclick = () => loadAna(); $("anReg").onchange = () => renderAna();
+async function loadAna(){
+  if(!$("anFrom").value){ $("anFrom").value = today().slice(0,8) + "01"; $("anTo").value = today(); }
+  try{ await Promise.all([getAllBx(), loadChart()]); fillRegSel($("anReg"), ALLBX); renderAna(); }catch(e){ alert(e.message); }
+}
+function renderAna(){
+  const f = $("anFrom").value, to = $("anTo").value, rg = $("anReg").value;
+  const inR = r => !rg || r.region === rg;
+  const created = ALLBX.filter(r => inR(r) && tdDate(r.created_at) >= f && tdDate(r.created_at) <= to);
+  const fin = ALLBX.filter(r => inR(r) && r.done_at && (r.status==="done"||r.status==="cancel") && tdDate(r.done_at) >= f && tdDate(r.done_at) <= to);
+  const dn = fin.filter(r => r.status==="done"), cn = fin.filter(r => r.status==="cancel");
+  const avg = rs => { const d = rs.filter(r => r.status==="done" && r.done_at); return d.length ? d.reduce((a,r)=>a+(new Date(r.done_at)-new Date(r.created_at)),0)/d.length : -1; };
+  // прошлый период такой же длины
+  const len = Math.round((new Date(to) - new Date(f))/864e5) + 1;
+  const pf = new Date(new Date(f).getTime() - len*864e5).toISOString().slice(0,10), pt = new Date(new Date(f).getTime() - 864e5).toISOString().slice(0,10);
+  const pCreated = ALLBX.filter(r => inR(r) && tdDate(r.created_at) >= pf && tdDate(r.created_at) <= pt);
+  const pDone = ALLBX.filter(r => inR(r) && r.status==="done" && r.done_at && tdDate(r.done_at) >= pf && tdDate(r.done_at) <= pt);
+  const delta = (a,b) => b ? ` <span style="font-size:13px;color:${a>=b?"var(--pri-tx)":"var(--red)"}">${a>=b?"▲":"▼"} ${Math.abs(Math.round((a-b)/b*100))}%</span>` : "";
+  $("anKpis").innerHTML = [[t("created2"), created.length + delta(created.length, pCreated.length), COL.created],[t("done2"), dn.length + delta(dn.length, pDone.length), COL.done],[t("cancel2"), cn.length, COL.cancel],
+    [t("open2"), ALLBX.filter(r => inR(r) && (r.status==="new"||r.status==="work")).length, COL.gold],[t("avgT"), durTxt(avg(dn)) || "—", COL.created],
+    ["% "+t("cancel2"), (fin.length ? Math.round(cn.length/fin.length*100) : 0) + "%", COL.cancel]]
+    .map(([l,v,c]) => `<div class="kpi" style="--c:${c}"><div class="l">${l}</div><div class="v" style="font-size:24px">${v}</div></div>`).join("");
+  // по дням
+  const days = []; for(let d = new Date(f); d <= new Date(to); d = new Date(d.getTime()+864e5)) days.push(d.toISOString().slice(0,10));
+  const cnt = (rs, key) => { const m = {}; rs.forEach(r => { const k = tdDate(r[key]); m[k] = (m[k]||0)+1; }); return m; };
+  const cC = cnt(created,"created_at"), cD = cnt(dn,"done_at"), cX = cnt(cn,"done_at"), cP = cnt(pCreated,"created_at");
+  const pDays = days.map((d,i) => new Date(new Date(pf).getTime()+i*864e5).toISOString().slice(0,10));
+  drawChart("chDays", {type:"line", data:{labels:days.map(d => d.slice(8)+"."+d.slice(5,7)), datasets:[
+    {label:t("created2"), data:days.map(d => cC[d]||0), borderColor:COL.created, backgroundColor:COL.created+"33", fill:true, tension:.3},
+    {label:t("done2"), data:days.map(d => cD[d]||0), borderColor:COL.done, tension:.3},
+    {label:t("cancel2"), data:days.map(d => cX[d]||0), borderColor:COL.cancel, tension:.3},
+    {label:t("created2")+" · "+t("prevPeriod"), data:pDays.map(d => cP[d]||0), borderColor:COL.prev, borderDash:[6,4], pointRadius:0, tension:.3}]}});
+  // по регионам
+  const regs = [...new Set(created.concat(fin).map(r => r.region||"—"))].sort((a,b) => created.filter(r=>(r.region||"—")===b).length - created.filter(r=>(r.region||"—")===a).length);
+  drawChart("chReg", {type:"bar", data:{labels:regs, datasets:[
+    {label:t("created2"), data:regs.map(g => created.filter(r=>(r.region||"—")===g).length), backgroundColor:COL.created},
+    {label:t("done2"), data:regs.map(g => dn.filter(r=>(r.region||"—")===g).length), backgroundColor:COL.done},
+    {label:t("cancel2"), data:regs.map(g => cn.filter(r=>(r.region||"—")===g).length), backgroundColor:COL.cancel}]}});
+  // рейтинг
+  const tabs = [["cre", t("rtCreators")], ["mas", t("rtMasters")], ["reg", t("rtRegions")], ["stf", t("rtStaff")]];
+  $("rtTabs").innerHTML = tabs.map(([k,n]) => `<button data-r="${k}" class="${RT===k?"on":""}">${n}</button>`).join("");
+  $("rtTabs").querySelectorAll("[data-r]").forEach(b => b.onclick = () => { RT = b.dataset.r; renderAna(); });
+  if(RT === "stf"){ renderStaffRating(f, to); }
+  else {
+    const key = {cre:"created_by", mas:"master", reg:"region"}[RT];
+    const m = new Map(); const add = (k, f2) => { k = k || "—"; if(!m.has(k)) m.set(k, {c:0, d:0, x:0, dur:0}); f2(m.get(k)); };
+    created.forEach(r => add(r[key], o => o.c++)); dn.forEach(r => add(r[key], o => { o.d++; o.dur += new Date(r.done_at)-new Date(r.created_at); })); cn.forEach(r => add(r[key], o => o.x++));
+    const list = [...m.entries()].sort((a,b) => (b[1].d - a[1].d) || (b[1].c - a[1].c));
+    const medal = i => i===0?"🥇":i===1?"🥈":i===2?"🥉":(i+1);
+    $("rtT").innerHTML = `<thead><tr><th class="l">#</th><th class="l"></th><th>${t("created2")}</th><th>${t("done2")}</th><th>${t("cancel2")}</th><th>% ${t("cancel2")}</th><th>${t("avgT")}</th></tr></thead><tbody>` +
+      list.map(([k,o],i) => `<tr><td class="l" style="font-size:16px">${medal(i)}</td><td class="l"><b>${esc(k)}</b></td><td>${o.c}</td><td><b>${o.d}</b></td><td>${o.x}</td><td>${(o.d+o.x) ? Math.round(o.x/(o.d+o.x)*100) : 0}%</td><td>${o.d ? durTxt(o.dur/o.d) : "—"}</td></tr>`).join("") + "</tbody>";
+  }
+  // причины отмен
+  const rs = {}; const rr = {};
+  cn.forEach(r => { (r.cancel_reason || "—").split(/;\s*/).filter(Boolean).forEach(x => { x = x.trim().slice(0,60) || "—"; rs[x] = (rs[x]||0)+1; const g = r.region||"—"; rr[x] = rr[x]||{}; rr[x][g] = (rr[x][g]||0)+1; }); });
+  const top = Object.entries(rs).sort((a,b) => b[1]-a[1]);
+  drawChart("chRsn", {type:"bar", data:{labels:top.slice(0,12).map(x => x[0].length > 30 ? x[0].slice(0,30)+"…" : x[0]), datasets:[{label:t("cancel2"), data:top.slice(0,12).map(x => x[1]), backgroundColor:COL.cancel}]}, options:{indexAxis:"y", plugins:{legend:{display:false}}}});
+  const rgs = [...new Set(cn.map(r => r.region||"—"))].sort();
+  $("rsT").innerHTML = `<thead><tr><th class="l">${t("reason")}</th><th>${t("count")}</th>${rgs.map(g => `<th>${esc(g)}</th>`).join("")}</tr></thead><tbody>` +
+    top.map(([k,v]) => `<tr><td class="l" style="white-space:normal;min-width:200px">${esc(k)}</td><td><b>${v}</b></td>${rgs.map(g => `<td>${(rr[k]||{})[g]||""}</td>`).join("")}</tr>`).join("") + "</tbody>";
+}
+async function renderStaffRating(f, to){
+  try{ const rows = await rpc("ofs_conn_get",{p_token:tk(), p_from:f, p_to:to});
+    const m = new Map(); rows.forEach(r => { const k = (r.employee||"").trim() || "—"; if(!m.has(k)) m.set(k, {c:0,d:0,x:0,nc:0}); const o = m.get(k); o.c++; if(r.status==="done") o.d++; if(r.status==="cancel") o.x++; if(!r.card) o.nc++; });
+    const list = [...m.entries()].sort((a,b) => (b[1].c - a[1].c));
+    const medal = i => i===0?"🥇":i===1?"🥈":i===2?"🥉":(i+1);
+    $("rtT").innerHTML = `<thead><tr><th class="l">#</th><th class="l">${t("employee")}</th><th>${t("reqsH")}</th><th>${t("stDoneP")}</th><th>${t("stCancelP")}</th><th>${t("noCard")}</th></tr></thead><tbody>` +
+      (list.length ? list.map(([k,o],i) => `<tr><td class="l" style="font-size:16px">${medal(i)}</td><td class="l"><b>${esc(k)}</b></td><td><b>${o.c}</b></td><td>${o.d}</td><td>${o.x}</td><td>${o.nc}</td></tr>`).join("") : `<tr><td colspan="6" class="muted l" style="padding:18px">${t("noData")}</td></tr>`) + "</tbody>";
+  }catch(e){ alert(e.message); }
+}
+
+/* ================= ПЛАН ================= */
+$("bPl").onclick = () => loadPlan(); $("plMonth").onchange = () => loadPlan();
+async function loadPlan(){
+  if(!$("plMonth").value) $("plMonth").value = today().slice(0,7);
+  const mo = $("plMonth").value, [y,m] = mo.split("-").map(Number), dim = new Date(y, m, 0).getDate();
+  const first = mo + "-01", last = mo + "-" + String(dim).padStart(2,"0");
+  const passed = mo === today().slice(0,7) ? +today().slice(8) : (mo < today().slice(0,7) ? dim : 0);
+  try{
+    const [plans, bx, site] = await Promise.all([rpc("ofs_plan_get",{p_token:tk(), p_month:mo}), getAllBx(), rpc("ofs_conn_get",{p_token:tk(), p_from:first, p_to:last})]);
+    const P = {}; plans.forEach(p => P[p.scope + "|" + p.key] = p.target);
+    const row = (scope, key, fact, extra) => { const plan = P[scope+"|"+key] || 0, pct = plan ? Math.round(fact/plan*100) : 0, fc = passed ? Math.round(fact/passed*dim) : 0;
+      const col = pct >= 100 ? "var(--pri2)" : pct >= 70 ? "var(--gold)" : "var(--red)";
+      return `<tr><td class="l"><b>${esc(key)}</b></td><td><input type="number" min="0" value="${plan||""}" data-scope="${scope}" data-key="${esc(key)}" style="width:100px;padding:6px 8px;text-align:right"></td>
+        <td><b>${fact}</b></td><td style="min-width:200px"><div class="bar" style="margin:0"><span class="t"><span class="f" style="width:${Math.min(pct,100)}%;background:${col}"></span></span><span class="s" style="width:52px">${plan ? pct+"%" : "—"}</span></div></td>
+        <td style="color:${plan && fc < plan ? "var(--red)" : "inherit"}">${passed ? fc : "—"}${plan ? " / " + plan : ""}</td>${extra||""}</tr>`; };
+    const regs = [...new Set(bx.map(r => r.region).filter(Boolean))].sort();
+    const doneIn = r => r.status==="done" && r.done_at && tdDate(r.done_at) >= first && tdDate(r.done_at) <= last;
+    const crIn = r => tdDate(r.created_at) >= first && tdDate(r.created_at) <= last;
+    const head = x => `<thead><tr><th class="l">${x}</th><th>${t("plan")}</th><th>${t("fact")}</th><th class="l">%</th><th>${t("forecast")}</th><th>${t("created2")}</th></tr></thead>`;
+    $("plReg").innerHTML = head(t("region")) + "<tbody>" + regs.map(g => row("region", g, bx.filter(r => r.region===g && doneIn(r)).length, `<td>${bx.filter(r => r.region===g && crIn(r)).length}</td>`)).join("") + "</tbody>";
+    $("plOff").innerHTML = head(t("office")).replace(`<th>${t("created2")}</th>`, `<th>${t("stDoneP")}</th>`) + "<tbody>" + OFFICES.map(o => { const rs = site.filter(r => r.office_id === o.id); return row("office", o.name, rs.length, `<td>${rs.filter(r=>r.status==="done").length}</td>`); }).join("") + "</tbody>";
+    document.querySelectorAll("#tPlan input[data-scope]").forEach(inp => inp.onchange = async () => {
+      try{ await rpc("ofs_plan_set",{p_token:tk(), p_scope:inp.dataset.scope, p_key:inp.dataset.key, p_month:mo, p_target:+inp.value||0}); loadPlan(); }catch(e){ alert(e.message); } });
+  }catch(e){ alert(e.message); }
+}
+
+/* ================= TELEGRAM ================= */
+async function loadTg(){
+  $("tgSteps").innerHTML = ["tgS1","tgS2","tgS3","tgS4"].map(k => `<li>${t(k)}</li>`).join("");
+  try{ const [tok, chat, on] = await Promise.all(["tg_token","tg_chat","tg_on"].map(k => rpc("ofs_kv_get",{p_token:tk(), p_k:k})));
+    $("tgToken").value = tok || ""; $("tgChat").value = chat || ""; $("tgOn").checked = (on ?? "1") !== "0"; }catch(e){ msg("tgMsg", e.message); }
+}
+async function tgSave(){ await rpc("ofs_kv_set",{p_token:tk(), p_k:"tg_token", p_v:$("tgToken").value.trim()}); await rpc("ofs_kv_set",{p_token:tk(), p_k:"tg_chat", p_v:$("tgChat").value.trim()});
+  await rpc("ofs_kv_set",{p_token:tk(), p_k:"tg_on", p_v:$("tgOn").checked ? "1" : "0"}); }
+$("bTgSave").onclick = async () => { try{ await tgSave(); msg("tgMsg", t("tgSaved"), true); }catch(e){ msg("tgMsg", e.message); } };
+$("tgOn").onchange = async () => { try{ await rpc("ofs_kv_set",{p_token:tk(), p_k:"tg_on", p_v:$("tgOn").checked ? "1" : "0"}); msg("tgMsg", t("tgSaved"), true); }catch(e){ msg("tgMsg", e.message); } };
+$("bTgFind").onclick = async () => { msg("tgMsg","");
+  try{ await rpc("ofs_kv_set",{p_token:tk(), p_k:"tg_token", p_v:$("tgToken").value.trim()});
+    const chats = await rpc("ofs_tg_chats",{p_token:tk()});
+    $("tgChats").innerHTML = chats.length ? chats.map(c => `<button class="btn sec sm" data-c="${esc(c.id)}" style="margin:0 6px 6px 0">${esc(c.name||c.id)} · ${esc(c.id)}</button>`).join("") : `<span class="muted">${t("tgNoChats")}</span>`;
+    $("tgChats").querySelectorAll("[data-c]").forEach(b => b.onclick = () => { $("tgChat").value = b.dataset.c; });
+  }catch(e){ msg("tgMsg", e.message.replace(/^TGERR:/, "Telegram: ")); } };
+$("bTgTest").onclick = async () => { msg("tgMsg","");
+  try{ await tgSave(); const r = await rpc("ofs_tg_test",{p_token:tk()});
+    if(String(r).startsWith("200")) msg("tgMsg", t("tgSent"), true); else msg("tgMsg", r === "NOTG" ? t("e_NOTG") : "Telegram: " + r); }catch(e){ msg("tgMsg", e.message); } };
 
 /* ================= СВОДКА ================= */
 function setPeriod(){
