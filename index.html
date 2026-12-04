@@ -147,6 +147,16 @@ tfoot td{font-weight:800;background:var(--pri-l);border-bottom:0}
 .t1{background:var(--blue-l);color:var(--blue)}.t2{background:var(--gold-l);color:var(--gold-d)}.t3{background:var(--vio-l);color:var(--vio)}
 .nocard{background:var(--gold-l);color:var(--gold-d);border:1px dashed #d9b75c;border-radius:8px;padding:4px 9px;font-size:12px;font-weight:700;cursor:pointer}
 .dupb{background:var(--red-l);color:var(--red);border-radius:6px;padding:1px 6px;font-size:11px;font-weight:800;margin-left:6px;cursor:pointer}
+.st{font-size:12px;padding:3px 9px;border-radius:999px;font-weight:800;display:inline-block;white-space:nowrap}
+.st-new{background:var(--gold-l);color:var(--gold-d)}.st-work{background:var(--blue-l);color:var(--blue)}.st-done{background:var(--pri-l);color:var(--pri-tx)}.st-cancel{background:var(--red-l);color:var(--red)}
+.stsel{padding:5px 8px;border-radius:9px;font-size:13px;font-weight:700;width:auto}
+.stabs{display:flex;gap:6px;flex-wrap:wrap;margin-bottom:12px;align-items:center}
+.stabs button{border:1px solid var(--ln);background:var(--card);border-radius:999px;padding:7px 13px;font-weight:700;color:var(--mut);cursor:pointer;font-size:13px}
+.stabs button.on{background:var(--pri);border-color:var(--pri);color:#fff}
+.stabs button b{margin-left:4px}
+.stabs select{width:auto;margin-left:auto;padding:7px 10px;font-size:13px}
+.ord{font-weight:800;color:var(--mut)}
+.hist{display:grid;gap:8px}.hist div{display:flex;gap:10px;align-items:center;font-size:14px;border-bottom:1px solid var(--ln);padding-bottom:8px}
 .mono{font-family:ui-monospace,Consolas,Menlo,monospace}
 .editing{box-shadow:0 0 0 3px var(--gold),var(--sh)}
 .days{display:flex;gap:8px;flex-wrap:wrap;margin-bottom:12px}
@@ -272,6 +282,7 @@ tr.firstrow td{background:var(--pri-l)!important}
         <div class="card-h"><h2 data-t="myReqs"></h2>
           <div class="row"><div><input type="date" id="mFrom"></div><div><input type="date" id="mTo"></div><div><button class="btn sec" id="bMy" data-t="showBtn"></button></div></div></div>
         <div class="days" id="myDays"></div>
+        <div class="stabs" id="myTabs"></div>
         <div class="tw"><table id="tMy"></table></div>
       </div>
     </section>
@@ -296,6 +307,7 @@ tr.firstrow td{background:var(--pri-l)!important}
       <div class="card"><div class="card-h"><h2 data-t="todayByOffice"></h2><span class="muted" id="todayTotal"></span></div><div class="chips" id="todayChips"></div></div>
       <div class="kpis" id="kpis"></div>
       <div class="card"><h2 data-t="byDays"></h2><div id="dayBars"></div></div>
+      <div class="card"><h2 data-t="stByOffice"></h2><div class="tw"><table id="tStat"></table></div></div>
       <div class="card"><h2 data-t="byOffices"></h2><div class="tw"><table id="tOff"></table></div></div>
       <div class="card"><h2 data-t="byEmployees"></h2><div class="tw"><table id="tEmp"></table></div></div>
     </section>
@@ -323,7 +335,7 @@ tr.firstrow td{background:var(--pri-l)!important}
           <div><button class="btn" id="bALoad" data-t="showBtn"></button></div>
         </div>
       </div>
-      <div class="card"><div class="card-h"><h2 id="aCount"></h2></div><div class="tw"><table id="tAllT"></table></div></div>
+      <div class="card"><div class="card-h"><h2 id="aCount"></h2></div><div class="stabs" id="allTabs"></div><div class="tw"><table id="tAllT"></table></div></div>
     </section>
 
     <!-- Сотрудники -->
@@ -370,6 +382,10 @@ tr.firstrow td{background:var(--pri-l)!important}
   </form>
 </div>
 
+<div class="modal hidden" id="mHist">
+  <div class="card"><h2 id="mhTitle"></h2><div class="hist" id="mhList"></div><div style="margin-top:14px"><button class="btn ghost" id="bHistClose" data-t="close"></button></div></div>
+</div>
+
 <div class="modal hidden" id="mCard">
   <form class="card" id="fCard">
     <h2 data-t="card"></h2>
@@ -386,7 +402,10 @@ const I18N = {
 ru:{lgSub:"Учёт заявок на подключение по всем офисам — в одном месте.",lgP1:"Каждый офис входит под своим логином",lgP2:"Вносит заявки: ID, вид, сотрудник, карта",lgP3:"Руководитель видит сводку по всем 10 офисам",
  login:"Вход",loginSub:"Введите логин и пароль, которые выдал руководитель.",lLogin:"Логин",lPass:"Пароль",show:"показать",hide:"скрыть",enter:"Войти",
  loginHint:"Не входит? Проверьте раскладку клавиатуры. Забыли пароль — обратитесь к руководителю.",appSub:"Заявки на подключение",logout:"Выйти",
- pSum:"Сводка",pAll:"Все заявки",pEntry:"Внести заявку",pDup:"Совпадения карт",pUsers:"Логины и пароли",pStaff:"Сотрудники",staffTitle:"Сотрудники и их офисы",staffHint:"Укажите, в каком офисе работает каждый сотрудник. Тогда при выборе сотрудника в заявке офис подставится сам.",empName:"Ф.И.О. сотрудника",addEmp:"+ Добавить",noOffice:"— офис не указан —",empOffice:"Офис сотрудника",empSaved:"✓ Сохранено",confirmDelEmp:"Удалить сотрудника",e_NONAME:"Введите имя сотрудника",e_EMPDUP:"Такой сотрудник уже есть",boss:"Руководитель",officeR:"Офис",
+ pSum:"Сводка",pAll:"Все заявки",pEntry:"Внести заявку",pDup:"Совпадения карт",st_new:"Новая",st_work:"В работе",st_done:"Завершена",st_cancel:"Отменена",stAll:"Все",stNewP:"Новые",stWorkP:"В работе",stDoneP:"Завершённые",stCancelP:"Отменённые",
+ statusH:"Статус",ordH:"№",ordHint:"№ — порядок приёма: 1 = принята первой",sortFirst:"Сначала первые принятые",sortLast:"Сначала последние",
+ accepted:"Принята",finished:"Завершена",took:"за",dShort:"д",hShort:"ч",mShort:"мин",reasonAsk:"Причина отмены:",historyT:"История заявки",stByOffice:"Статусы по офисам",
+ e_NOREASON:"Укажите причину отмены",e_BADSTATUS:"Неверный статус",pUsers:"Логины и пароли",pStaff:"Сотрудники",staffTitle:"Сотрудники и их офисы",staffHint:"Укажите, в каком офисе работает каждый сотрудник. Тогда при выборе сотрудника в заявке офис подставится сам.",empName:"Ф.И.О. сотрудника",addEmp:"+ Добавить",noOffice:"— офис не указан —",empOffice:"Офис сотрудника",empSaved:"✓ Сохранено",confirmDelEmp:"Удалить сотрудника",e_NONAME:"Введите имя сотрудника",e_EMPDUP:"Такой сотрудник уже есть",boss:"Руководитель",officeR:"Офис",
  waitTitle:"Ожидают номер карты",waitHint:"Впишите номер карты и нажмите «Сохранить»",newReq:"Новая заявка",editReq:"Изменение заявки",cancelEdit:"✕ Отменить изменение",
  office:"Офис",date:"Дата",reqId:"ID заявки",reqIdPh:"например 458812",card:"Номер карты",later:"(можно позже)",cardPh:"если уже есть",cardPh2:"номер карты",
  employee:"Сотрудник",tariff:"Вид подключения",payment:"Оплата",amount:"Сумма, сом.",tuner:"Прошивка тюнера",note:"Комментарий",saveReq:"Сохранить заявку",
@@ -409,7 +428,10 @@ ru:{lgSub:"Учёт заявок на подключение по всем оф�
 tj:{lgSub:"Ҳисоби дархостҳои пайвастшавӣ дар ҳамаи офисҳо — дар як ҷо.",lgP1:"Ҳар офис бо логини худ ворид мешавад",lgP2:"Дархостҳоро сабт мекунад: ID, намуд, корманд, карта",lgP3:"Роҳбар ҷамъбасти ҳамаи 10 офисро мебинад",
  login:"Воридшавӣ",loginSub:"Логин ва рамзеро, ки роҳбар додааст, ворид кунед.",lLogin:"Логин",lPass:"Рамз",show:"нишон додан",hide:"пинҳон",enter:"Ворид шудан",
  loginHint:"Ворид намешавад? Забони клавиатураро санҷед. Рамзро фаромӯш кардед — ба роҳбар муроҷиат кунед.",appSub:"Дархостҳои пайвастшавӣ",logout:"Баромад",
- pSum:"Ҷамъбаст",pAll:"Ҳамаи дархостҳо",pEntry:"Сабти дархост",pDup:"Кортҳои такрорӣ",pUsers:"Логин ва рамзҳо",pStaff:"Кормандон",staffTitle:"Кормандон ва офисҳои онҳо",staffHint:"Нишон диҳед, ки ҳар корманд дар кадом офис кор мекунад. Он гоҳ ҳангоми интихоби корманд офис худкор гузошта мешавад.",empName:"Ному насаби корманд",addEmp:"+ Илова кардан",noOffice:"— офис нишон дода нашуд —",empOffice:"Офиси корманд",empSaved:"✓ Сабт шуд",confirmDelEmp:"Кормандро нест кунем",e_NONAME:"Номи кормандро ворид кунед",e_EMPDUP:"Чунин корманд аллакай ҳаст",boss:"Роҳбар",officeR:"Офис",
+ pSum:"Ҷамъбаст",pAll:"Ҳамаи дархостҳо",pEntry:"Сабти дархост",pDup:"Кортҳои такрорӣ",st_new:"Нав",st_work:"Дар кор",st_done:"Анҷом ёфт",st_cancel:"Бекор шуд",stAll:"Ҳама",stNewP:"Навҳо",stWorkP:"Дар кор",stDoneP:"Анҷомёфта",stCancelP:"Бекоршуда",
+ statusH:"Ҳолат",ordH:"№",ordHint:"№ — тартиби қабул: 1 = аввал қабул шуд",sortFirst:"Аввал қабулшудаҳои аввалин",sortLast:"Аввал охиринҳо",
+ accepted:"Қабул шуд",finished:"Анҷом ёфт",took:"дар",dShort:"р",hShort:"с",mShort:"дақ",reasonAsk:"Сабаби бекоркунӣ:",historyT:"Таърихи дархост",stByOffice:"Ҳолатҳо аз рӯи офисҳо",
+ e_NOREASON:"Сабаби бекоркуниро нишон диҳед",e_BADSTATUS:"Ҳолати нодуруст",pUsers:"Логин ва рамзҳо",pStaff:"Кормандон",staffTitle:"Кормандон ва офисҳои онҳо",staffHint:"Нишон диҳед, ки ҳар корманд дар кадом офис кор мекунад. Он гоҳ ҳангоми интихоби корманд офис худкор гузошта мешавад.",empName:"Ному насаби корманд",addEmp:"+ Илова кардан",noOffice:"— офис нишон дода нашуд —",empOffice:"Офиси корманд",empSaved:"✓ Сабт шуд",confirmDelEmp:"Кормандро нест кунем",e_NONAME:"Номи кормандро ворид кунед",e_EMPDUP:"Чунин корманд аллакай ҳаст",boss:"Роҳбар",officeR:"Офис",
  waitTitle:"Интизори рақами карта",waitHint:"Рақами картаро нависед ва «Сабт»-ро пахш кунед",newReq:"Дархости нав",editReq:"Тағйири дархост",cancelEdit:"✕ Бекор кардан",
  office:"Офис",date:"Сана",reqId:"ID-и дархост",reqIdPh:"масалан 458812",card:"Рақами карта",later:"(метавон баъдтар)",cardPh:"агар бошад",cardPh2:"рақами карта",
  employee:"Корманд",tariff:"Намуди пайвастшавӣ",payment:"Пардохт",amount:"Маблағ, сом.",tuner:"Прошивкаи тюнер",note:"Шарҳ",saveReq:"Сабти дархост",
@@ -442,6 +464,8 @@ const SHARE = "https://d05328887-arch.github.io/markaz/";
 const $ = id => document.getElementById(id);
 let S = null; try{ S = JSON.parse(localStorage.getItem("mx_s") || "null"); }catch(e){}
 let EMPS = [];
+const STS = ["new","work","done","cancel"];
+let FILT = {my:"", all:""}, SORT = localStorage.getItem("mx_sort") || "first";
 let OFFICES = [], LAST = [], USERS = [], EDIT = null, ALLROWS = [], CARDROW = null, CUR = "", DUPS = [], DUPSET = new Set(), RELOAD = null;
 
 /* ================= ЯЗЫК И ТЕМА ================= */
@@ -580,23 +604,59 @@ $("fConn").onsubmit = async e => {
 const cardCell = r => r.card
   ? `<span class="mono">${esc(r.card)}</span>${S.role==="admin" && DUPSET.has(ck(r.card)) ? `<span class="dupb" data-dup="${esc(r.card)}">×${DUPS.filter(x=>x.k===ck(r.card)).length}</span>` : ""}`
   : `<button class="nocard" data-c="${r.id}">${t("addCard")}</button>`;
+const durTxt = ms => { if(ms < 0) return ""; const m = Math.round(ms/60000), d = Math.floor(m/1440), h = Math.floor(m%1440/60), mm = m%60;
+  return (d ? d + t("dShort") + " " : "") + (d || h ? h + t("hShort") + " " : "") + (d ? "" : mm + t("mShort")); };
+function stCell(r){
+  const sel = `<select class="stsel st st-${r.status}" data-st="${r.id}">${STS.map(x => `<option value="${x}" ${x===r.status?"selected":""}>${t("st_"+x)}</option>`).join("")}</select>`;
+  let extra = "";
+  if(r.status==="done" && r.done_at) extra = `<span class="sm-t">✓ ${dt(r.done_at)} · ${t("took")} ${durTxt(new Date(r.done_at)-new Date(r.created_at))}</span>`;
+  if(r.status==="cancel") extra = `<span class="sm-t" style="color:var(--red)">${esc(r.cancel_reason)} · ${dt(r.cancel_at)}</span>`;
+  if(r.status==="work" && r.work_at) extra = `<span class="sm-t">${dt(r.work_at)}</span>`;
+  return sel + ` <button class="btn ghost sm" data-h="${r.id}" title="${t("historyT")}">🕓</button>` + extra;
+}
+function statusTabs(el, rows, key, rerender){
+  const c = {}; rows.forEach(r => c[r.status] = (c[r.status]||0)+1);
+  const items = [["", t("stAll"), rows.length], ["new", t("stNewP"), c.new||0], ["work", t("stWorkP"), c.work||0], ["done", t("stDoneP"), c.done||0], ["cancel", t("stCancelP"), c.cancel||0]];
+  el.innerHTML = items.map(([k,n,v]) => `<button data-f="${k}" class="${FILT[key]===k?"on":""}">${n}<b>${v}</b></button>`).join("") +
+    `<select data-sort><option value="first" ${SORT==="first"?"selected":""}>${t("sortFirst")}</option><option value="last" ${SORT==="last"?"selected":""}>${t("sortLast")}</option></select>`;
+  el.querySelectorAll("[data-f]").forEach(b => b.onclick = () => { FILT[key] = b.dataset.f; rerender(); });
+  el.querySelector("[data-sort]").onchange = e => { SORT = e.target.value; localStorage.setItem("mx_sort", SORT); rerender(); };
+}
+function orderRows(rows){
+  // № = порядок приёма среди всех показанных заявок (по времени внесения)
+  const asc = [...rows].sort((a,b) => (new Date(a.created_at) - new Date(b.created_at)) || a.id - b.id);
+  asc.forEach((r,i) => r._ord = i+1);
+  return SORT === "first" ? asc : asc.reverse();
+}
 function connRows(rows, withOffice){
-  return `<thead><tr><th class="l">${t("date")}</th>${withOffice?`<th class="l">${t("office")}</th>`:''}<th class="l">${t("reqId")}</th><th class="l">${t("card")}</th><th class="l">${t("kind")}</th><th class="l">${t("payH")}</th><th>${t("sumH")}</th><th class="l">${t("employee")}</th><th class="l">${t("tunerH")}</th><th class="l">${t("note")}</th><th></th></tr></thead><tbody>` +
-    (rows.length ? rows.map(r => `<tr><td class="l">${dRu(r.cdate)}<span class="sm-t">${tm(r.created_at)}</span></td>${withOffice?`<td class="l">${esc(r.office_name)}</td>`:''}<td class="l mono"><b>${esc(r.req_id)}</b></td><td class="l">${cardCell(r)}</td>
+  return `<thead><tr><th class="l" title="${t("ordHint")}">${t("ordH")}</th><th class="l">${t("accepted")}</th>${withOffice?`<th class="l">${t("office")}</th>`:''}<th class="l">${t("reqId")}</th><th class="l">${t("statusH")}</th><th class="l">${t("card")}</th><th class="l">${t("kind")}</th><th class="l">${t("payH")}</th><th>${t("sumH")}</th><th class="l">${t("employee")}</th><th class="l">${t("tunerH")}</th><th class="l">${t("note")}</th><th></th></tr></thead><tbody>` +
+    (rows.length ? rows.map(r => `<tr><td class="l ord">${r._ord||""}</td><td class="l"><b>${tm(r.created_at)}</b><span class="sm-t">${dRu(r.cdate)}</span></td>${withOffice?`<td class="l">${esc(r.office_name)}</td>`:''}<td class="l mono"><b>${esc(r.req_id)}</b></td><td class="l">${stCell(r)}</td><td class="l">${cardCell(r)}</td>
       <td class="l"><span class="${tcls(r.tariff)}">${esc(r.tariff)}</span></td><td class="l">${esc(r.period)}</td><td>${fmt(r.amount)}</td><td class="l">${esc(r.employee)}</td><td class="l">${r.tuner?"✓":""}</td>
       <td class="l" style="white-space:normal;min-width:120px">${esc(r.note)}</td>
       <td><button class="btn sec sm" data-e="${r.id}">${t("edit")}</button> <button class="btn red sm" data-x="${r.id}">${t("del")}</button></td></tr>`).join("")
-    : `<tr><td colspan="11" class="muted l" style="padding:22px">${t("noData")}</td></tr>`) + "</tbody>";
+    : `<tr><td colspan="13" class="muted l" style="padding:22px">${t("noData")}</td></tr>`) + "</tbody>";
 }
 function bindRows(table, rows, reload){
   table.querySelectorAll("[data-e]").forEach(b => b.onclick = () => editRow(rows.find(x => x.id === +b.dataset.e)));
   table.querySelectorAll("[data-c]").forEach(b => b.onclick = () => openCard(rows.find(x => x.id === +b.dataset.c), reload));
+  table.querySelectorAll("[data-st]").forEach(sel => sel.onchange = async () => {
+    const r = rows.find(x => x.id === +sel.dataset.st); let reason = "";
+    if(sel.value === "cancel"){ reason = prompt(t("reasonAsk"), r.cancel_reason || "") || ""; if(reason.trim().length < 2){ sel.value = r.status; alert(t("e_NOREASON")); return; } }
+    try{ await rpc("ofs_conn_status",{p_token:tk(), p_id:r.id, p_status:sel.value, p_reason:reason}); reload(); }catch(e){ alert(e.message); sel.value = r.status; } });
+  table.querySelectorAll("[data-h]").forEach(b => b.onclick = () => openHist(rows.find(x => x.id === +b.dataset.h)));
   table.querySelectorAll("[data-dup]").forEach(b => b.onclick = () => { show("tDup"); $("dQ").value = b.dataset.dup; renderDups(); });
   table.querySelectorAll("[data-x]").forEach(b => b.onclick = async () => {
     const r = rows.find(x => x.id === +b.dataset.x);
     if(!confirm(`${t("confirmDel")} ${r.req_id}?`)) return;
     try{ await rpc("ofs_conn_delete",{p_token:tk(), p_id:r.id}); reload(); }catch(e){ alert(e.message); } });
 }
+async function openHist(r){
+  $("mhTitle").textContent = t("historyT") + ": " + r.req_id;
+  try{ const h = await rpc("ofs_conn_history",{p_token:tk(), p_id:r.id});
+    $("mhList").innerHTML = (h.length ? h : [{status:"new", at:r.created_at, by_login:"—", reason:""}]).map(x => `<div><span class="st st-${x.status}">${t("st_"+x.status)}</span><b>${dt(x.at)}</b><span class="muted">${esc(x.by_login)}</span>${x.reason ? `<span style="color:var(--red)">${esc(x.reason)}</span>` : ""}</div>`).join("");
+    $("mHist").classList.remove("hidden"); }catch(e){ alert(e.message); }
+}
+$("bHistClose").onclick = () => $("mHist").classList.add("hidden");
 function openCard(r, reload){
   CARDROW = r; RELOAD = reload;
   $("mcdInfo").textContent = `${t("reqId")}: ${r.req_id} · ${dRu(r.cdate)}${r.office_name ? " · " + r.office_name : ""}`;
@@ -642,8 +702,15 @@ async function loadMy(){
     const nc = rows.filter(r => !r.card).length;
     $("myDays").innerHTML = Object.keys(byDay).sort().reverse().map(d => `<span>${dRu(d)}: <b>${byDay[d]}</b></span>`).join("") +
       `<span>${t("total")}: <b>${rows.length}</b></span>` + (nc ? `<span style="background:var(--gold-l)">${t("noCard")}: <b style="color:var(--gold-d)">${nc}</b></span>` : "");
-    $("tMy").innerHTML = connRows(rows, false); bindRows($("tMy"), rows, loadMy);
+    MYROWS = rows; renderMy();
   }catch(e){ msg("cMsg", e.message); }
+}
+
+let MYROWS = [];
+function renderMy(){
+  statusTabs($("myTabs"), MYROWS, "my", renderMy);
+  const rows = orderRows(MYROWS).filter(r => !FILT.my || r.status === FILT.my);
+  $("tMy").innerHTML = connRows(rows, false); bindRows($("tMy"), rows, loadMy);
 }
 
 /* ================= СОВПАДЕНИЯ КАРТ ================= */
@@ -669,7 +736,7 @@ function renderDups(){
 }
 
 /* ================= СОТРУДНИКИ ================= */
-async function loadEmps(){ try{ EMPS = await rpc("ofs_emp_list",{p_token:tk()}); }catch(e){ EMPS = []; } fillEmpList(); }
+async function loadEmps(){ try{ EMPS = (await rpc("ofs_emp_list",{p_token:tk()})) || []; }catch(e){ EMPS = []; } fillEmpList(); }
 const empByName = n => EMPS.find(e => e.name.trim().toLowerCase() === String(n||"").trim().toLowerCase());
 function fillEmpList(){
   const list = EMPS.length ? EMPS : EMPLOYEES.map(n => ({name:n}));
@@ -746,12 +813,18 @@ async function loadSum(){
     $("todayChips").innerHTML = OFFICES.map(o => `<div class="chip ${tc[o.id]?"ok":"no"}"><span>${esc(o.name)}</span><b>${tc[o.id]||0}</b></div>`).join("");
     $("todayTotal").innerHTML = `${t("todayTotal")}: <b>${tod.length}</b> · ${t("submitted")} ${Object.keys(tc).length} ${t("of")} ${OFFICES.length}`;
     const a = agg(rows);
-    $("kpis").innerHTML = [[t("kTotal"), a.n, "var(--pri)"],["Стандарт", a["Стандарт"].n, "var(--blue)"],["Иҷтимоӣ", a["Иҷтимоӣ"].n, "var(--gold)"],["Симо", a["Симо"].n, "var(--vio)"],
+    const scA = {}; rows.forEach(r => scA[r.status] = (scA[r.status]||0)+1);
+    $("kpis").innerHTML = [[t("kTotal"), a.n, "var(--pri)"],[t("stNewP"), scA.new||0, "var(--gold)"],[t("stWorkP"), scA.work||0, "var(--blue)"],[t("stDoneP"), scA.done||0, "var(--pri2)"],[t("stCancelP"), scA.cancel||0, "var(--red)"],["Стандарт", a["Стандарт"].n, "var(--blue)"],["Иҷтимоӣ", a["Иҷтимоӣ"].n, "var(--gold)"],["Симо", a["Симо"].n, "var(--vio)"],
       [t("noCard"), a.nocard, "var(--gold-d)"],[t("kDup"), DUPSET.size, "var(--red)"],[t("kTuner"), a.tuner, "var(--pri2)"],[t("kSum"), fmt(a.sum), "var(--pri)"]]
       .map(([l,v,c]) => `<div class="kpi" style="--c:${c}"><div class="l">${l}</div><div class="v">${v}</div></div>`).join("");
     const byDay = {}; rows.forEach(r => byDay[r.cdate] = (byDay[r.cdate]||0)+1);
     const days = Object.keys(byDay).sort(); const mx = Math.max(1, ...Object.values(byDay));
     $("dayBars").innerHTML = days.length ? days.map(d => `<div class="bar"><span class="n">${dRu(d)}</span><span class="t"><span class="f" style="width:${byDay[d]/mx*100}%"></span></span><span class="s">${byDay[d]}</span></div>`).join("") : `<span class="muted">${t("noData")}</span>`;
+    const sc = rs => { const c = {}; rs.forEach(r => c[r.status] = (c[r.status]||0)+1); return c; };
+    const doneMs = rs => { const d = rs.filter(r => r.status==="done" && r.done_at); return d.length ? d.reduce((a,r)=>a+(new Date(r.done_at)-new Date(r.created_at)),0)/d.length : -1; };
+    const stLine = (n, rs) => { const c = sc(rs); return `<td class="l">${n}</td>${STS.map(x => `<td>${c[x]||0}</td>`).join("")}<td><b>${rs.length}</b></td><td>${rs.length ? Math.round((c.cancel||0)/rs.length*100) : 0}%</td><td>${durTxt(doneMs(rs))}</td>`; };
+    $("tStat").innerHTML = `<thead><tr><th class="l">${t("office")}</th>${STS.map(x => `<th><span class="st st-${x}">${t("st_"+x)}</span></th>`).join("")}<th>${t("total")}</th><th>% ${t("st_cancel")}</th><th>⌀ ${t("took")}</th></tr></thead><tbody>` +
+      offGroups(rows).map(g => `<tr>${stLine(esc(g.name), g.rows)}</tr>`).join("") + `</tbody><tfoot><tr>${stLine("ҲАМАГӢ", rows)}</tr></tfoot>`;
     $("tOff").innerHTML = bigTable(t("office"), offGroups(rows));
     $("tEmp").innerHTML = bigTable("Ному насаб", empGroups(rows));
   }catch(e){ alert(e.message); }
@@ -764,9 +837,10 @@ $("bXlsx").onclick = async () => {
     await loadXLSX();
     const rows = [...LAST].sort((a,b) => new Date(a.created_at) - new Date(b.created_at));
     const wb = XLSX.utils.book_new();
-    const list = [["Сана","Вақти сабт","Офис","ID дархост","Рақами карта","Карта илова шуд","Такрор","Намуд","Пардохт","Маблағ","Ному насаб","Прошивкаи тюнер","Шарҳ"],
-      ...rows.map(r => [dRu(r.cdate), dt(r.created_at), r.office_name, r.req_id, r.card || "—", r.card_at ? dt(r.card_at) : "", r.card && DUPSET.has(ck(r.card)) ? "ҳа" : "", r.tariff, r.period, +r.amount||0, r.employee, r.tuner?"ҳа":"", r.note])];
-    const ws1 = XLSX.utils.aoa_to_sheet(list); ws1["!cols"] = [10,16,14,16,16,16,8,11,9,9,24,10,24].map(w => ({wch:w}));
+    const STT = {new:"Нав",work:"Дар кор",done:"Анҷом ёфт",cancel:"Бекор шуд"};
+    const list = [["Ҳолат","Анҷом ёфт / бекор шуд","Сабаб","Сана","Вақти сабт","Офис","ID дархост","Рақами карта","Карта илова шуд","Такрор","Намуд","Пардохт","Маблағ","Ному насаб","Прошивкаи тюнер","Шарҳ"],
+      ...rows.map(r => [STT[r.status]||r.status, r.status==="done" ? dt(r.done_at) : r.status==="cancel" ? dt(r.cancel_at) : "", r.cancel_reason||"", dRu(r.cdate), dt(r.created_at), r.office_name, r.req_id, r.card || "—", r.card_at ? dt(r.card_at) : "", r.card && DUPSET.has(ck(r.card)) ? "ҳа" : "", r.tariff, r.period, +r.amount||0, r.employee, r.tuner?"ҳа":"", r.note])];
+    const ws1 = XLSX.utils.aoa_to_sheet(list); ws1["!cols"] = [11,16,20,10,16,14,16,16,16,8,11,9,9,24,10,24].map(w => ({wch:w}));
     XLSX.utils.book_append_sheet(wb, ws1, "Дархостҳо");
     const sumSheet = (title, groups) => {
       const h1 = ["№", title, "Стандарт","","", "Иҷтимоӣ","","", "Симо","","", "Ҳамагӣ","","",""];
@@ -803,8 +877,10 @@ function renderAll(){
   const rows = ALLROWS.filter(r => (!o || r.office_id === o) && (!tr || r.tariff === tr) &&
     (!c || (c==="no" ? !r.card : c==="dup" ? (r.card && DUPSET.has(ck(r.card))) : !!r.card)) &&
     (!q || [r.req_id, r.card, r.employee].some(v => ck(v).includes(q))));
-  $("aCount").textContent = t("found") + " " + rows.length;
-  $("tAllT").innerHTML = connRows(rows, true); bindRows($("tAllT"), rows, loadAll);
+  statusTabs($("allTabs"), rows, "all", renderAll);
+  const shown = orderRows(rows).filter(r => !FILT.all || r.status === FILT.all);
+  $("aCount").textContent = t("found") + " " + shown.length;
+  $("tAllT").innerHTML = connRows(shown, true); bindRows($("tAllT"), shown, loadAll);
 }
 
 /* ================= ЛОГИНЫ И ПАРОЛИ ================= */
