@@ -224,6 +224,7 @@ tr.firstrow td{background:var(--pri-l)!important}
       <button class="btn full" id="bLogin" data-t="enter"></button>
       <div id="lMsg"></div>
       <div class="hint" data-t="loginHint"></div>
+      <div style="text-align:center;margin-top:16px"><button type="button" class="btn sec bInstall" data-t="install"></button></div>
     </form>
   </div>
 </div>
@@ -233,11 +234,11 @@ tr.firstrow td{background:var(--pri-l)!important}
   <aside>
     <div class="brand"><div class="logo">МХ</div><div><b>Марказҳои Хизматрасонӣ</b><small data-t="appSub"></small></div></div>
     <nav id="nav"></nav>
-    <div class="me"><div><div class="n" id="meName"></div><div class="r" id="meRole"></div></div><div class="prefs"></div><button class="btn sm" id="bOut" data-t="logout"></button></div>
+    <div class="me"><div><div class="n" id="meName"></div><div class="r" id="meRole"></div></div><button class="btn sm gold bInstall" data-t="install"></button><div class="prefs"></div><button class="btn sm" id="bOut" data-t="logout"></button></div>
   </aside>
 
   <div class="content">
-    <div class="mtop"><div class="logo">МХ</div><b>Марказҳои Хизматрасонӣ<small id="mSub"></small></b><div class="prefs"></div><button class="btn sm" id="bOut2" data-t="logout"></button></div>
+    <div class="mtop"><div class="logo">МХ</div><b>Марказҳои Хизматрасонӣ<small id="mSub"></small></b><button class="btn sm gold bInstall" style="background:var(--gold);color:#3a2900" data-t="installS"></button><div class="prefs"></div><button class="btn sm" id="bOut2" data-t="logout"></button></div>
     <div class="mnav" id="mnav"></div>
     <div class="top"><h1 id="pTitle"></h1><span class="date" id="pDate"></span></div>
     <main>
@@ -410,6 +411,10 @@ tr.firstrow td{background:var(--pri-l)!important}
   </form>
 </div>
 
+<div class="modal hidden" id="mInst">
+  <div class="card"><h2>📲 <span data-t="install"></span></h2><div id="instText" style="line-height:1.7"></div><div style="margin-top:14px"><button class="btn" id="bInstClose" data-t="close"></button></div></div>
+</div>
+
 <div class="modal hidden" id="mHist">
   <div class="card"><h2 id="mhTitle"></h2><div class="hist" id="mhList"></div><div style="margin-top:14px"><button class="btn ghost" id="bHistClose" data-t="close"></button></div></div>
 </div>
@@ -430,7 +435,10 @@ const I18N = {
 ru:{lgSub:"Учёт заявок на подключение по всем офисам — в одном месте.",lgP1:"Каждый офис входит под своим логином",lgP2:"Вносит заявки: ID, вид, сотрудник, карта",lgP3:"Руководитель видит сводку по всем 10 офисам",
  login:"Вход",loginSub:"Введите логин и пароль, которые выдал руководитель.",lLogin:"Логин",lPass:"Пароль",show:"показать",hide:"скрыть",enter:"Войти",
  loginHint:"Не входит? Проверьте раскладку клавиатуры. Забыли пароль — обратитесь к руководителю.",appSub:"Заявки на подключение",logout:"Выйти",
- pSum:"Сводка",pAll:"Все заявки",pEntry:"Внести заявку",pDup:"Совпадения карт",bxHook:"Вебхук Битрикса (для автообновления)",bxSync:"⟳ Обновить из Битрикса",region:"Регион",bxSearchPh:"ID сделки, карта, сотрудник",bxDupTitle:"Повторяющиеся карты в Битриксе",bxDupHint:"Зелёная — заявка, принятая первой",bxByRegion:"Статусы по регионам",bxByCreator:"Кто создавал заявки",creator:"Создал",assignedH:"Ответственный",masterH:"Мастер",stageH:"Стадия",tariffH:"Тариф",reasonH:"Причина отмены",bxLoaded:"В базе",bxPeriod:"период",bxLast:"обновлено",bxNoHook:"Вставьте рабочий вебхук Битрикса",bxDone:"✓ Обновлено сделок",pBx:"Битрикс",
+ pSum:"Сводка",pAll:"Все заявки",pEntry:"Внести заявку",pDup:"Совпадения карт",install:"📲 Установить приложение",installS:"📲",installed:"Приложение уже установлено ✓",
+ instIOS:"<b>iPhone / iPad (Safari):</b><br>1. Нажмите кнопку <b>«Поделиться»</b> ⬆️ внизу экрана<br>2. Выберите <b>«На экран „Домой“»</b><br>3. Нажмите <b>«Добавить»</b>",
+ instOther:"<b>Компьютер (Chrome / Edge):</b> в адресной строке справа нажмите значок установки ⊕ или меню ⋮ → <b>«Установить Марказҳои Хизматрасонӣ»</b>.<br><br><b>Android (Chrome):</b> меню ⋮ → <b>«Добавить на главный экран»</b> или <b>«Установить приложение»</b>.<br><br><b>iPhone (Safari):</b> «Поделиться» ⬆️ → <b>«На экран „Домой“»</b>.",
+ bxHook:"Вебхук Битрикса (для автообновления)",bxSync:"⟳ Обновить из Битрикса",region:"Регион",bxSearchPh:"ID сделки, карта, сотрудник",bxDupTitle:"Повторяющиеся карты в Битриксе",bxDupHint:"Зелёная — заявка, принятая первой",bxByRegion:"Статусы по регионам",bxByCreator:"Кто создавал заявки",creator:"Создал",assignedH:"Ответственный",masterH:"Мастер",stageH:"Стадия",tariffH:"Тариф",reasonH:"Причина отмены",bxLoaded:"В базе",bxPeriod:"период",bxLast:"обновлено",bxNoHook:"Вставьте рабочий вебхук Битрикса",bxDone:"✓ Обновлено сделок",pBx:"Битрикс",
  st_new:"Новая",st_work:"В работе",st_done:"Завершена",st_cancel:"Отменена",stAll:"Все",stNewP:"Новые",stWorkP:"В работе",stDoneP:"Завершённые",stCancelP:"Отменённые",
  statusH:"Статус",ordH:"№",ordHint:"№ — порядок приёма: 1 = принята первой",sortFirst:"Сначала первые принятые",sortLast:"Сначала последние",
  accepted:"Принята",finished:"Завершена",took:"за",dShort:"д",hShort:"ч",mShort:"мин",reasonAsk:"Причина отмены:",historyT:"История заявки",stByOffice:"Статусы по офисам",
@@ -457,7 +465,10 @@ ru:{lgSub:"Учёт заявок на подключение по всем оф�
 tj:{lgSub:"Ҳисоби дархостҳои пайвастшавӣ дар ҳамаи офисҳо — дар як ҷо.",lgP1:"Ҳар офис бо логини худ ворид мешавад",lgP2:"Дархостҳоро сабт мекунад: ID, намуд, корманд, карта",lgP3:"Роҳбар ҷамъбасти ҳамаи 10 офисро мебинад",
  login:"Воридшавӣ",loginSub:"Логин ва рамзеро, ки роҳбар додааст, ворид кунед.",lLogin:"Логин",lPass:"Рамз",show:"нишон додан",hide:"пинҳон",enter:"Ворид шудан",
  loginHint:"Ворид намешавад? Забони клавиатураро санҷед. Рамзро фаромӯш кардед — ба роҳбар муроҷиат кунед.",appSub:"Дархостҳои пайвастшавӣ",logout:"Баромад",
- pSum:"Ҷамъбаст",pAll:"Ҳамаи дархостҳо",pEntry:"Сабти дархост",pDup:"Кортҳои такрорӣ",bxHook:"Вебхуки Битрикс (барои навсозии худкор)",bxSync:"⟳ Навсозӣ аз Битрикс",region:"Минтақа",bxSearchPh:"ID, карта, корманд",bxDupTitle:"Кортҳои такрорӣ дар Битрикс",bxDupHint:"Сабз — дархосте, ки аввал қабул шуд",bxByRegion:"Ҳолатҳо аз рӯи минтақаҳо",bxByCreator:"Кӣ дархост сохт",creator:"Сохт",assignedH:"Масъул",masterH:"Устои минтақавӣ",stageH:"Марҳила",tariffH:"Тариф",reasonH:"Сабаби бекоркунӣ",bxLoaded:"Дар база",bxPeriod:"давра",bxLast:"навсозӣ",bxNoHook:"Вебхуки кориро ворид кунед",bxDone:"✓ Навсозӣ шуд",pBx:"Битрикс",
+ pSum:"Ҷамъбаст",pAll:"Ҳамаи дархостҳо",pEntry:"Сабти дархост",pDup:"Кортҳои такрорӣ",install:"📲 Насб кардани барнома",installS:"📲",installed:"Барнома аллакай насб шудааст ✓",
+ instIOS:"<b>iPhone / iPad (Safari):</b><br>1. Тугмаи <b>«Мубодила»</b> ⬆️-ро дар поён пахш кунед<br>2. <b>«Ба экрани асосӣ»</b>-ро интихоб кунед<br>3. <b>«Илова кардан»</b>-ро пахш кунед",
+ instOther:"<b>Компютер (Chrome / Edge):</b> дар сатри суроға аз рост аломати насб ⊕ ё меню ⋮ → <b>«Насб кардан»</b>.<br><br><b>Android (Chrome):</b> меню ⋮ → <b>«Ба экрани асосӣ илова кардан»</b>.<br><br><b>iPhone (Safari):</b> «Мубодила» ⬆️ → <b>«Ба экрани асосӣ»</b>.",
+ bxHook:"Вебхуки Битрикс (барои навсозии худкор)",bxSync:"⟳ Навсозӣ аз Битрикс",region:"Минтақа",bxSearchPh:"ID, карта, корманд",bxDupTitle:"Кортҳои такрорӣ дар Битрикс",bxDupHint:"Сабз — дархосте, ки аввал қабул шуд",bxByRegion:"Ҳолатҳо аз рӯи минтақаҳо",bxByCreator:"Кӣ дархост сохт",creator:"Сохт",assignedH:"Масъул",masterH:"Устои минтақавӣ",stageH:"Марҳила",tariffH:"Тариф",reasonH:"Сабаби бекоркунӣ",bxLoaded:"Дар база",bxPeriod:"давра",bxLast:"навсозӣ",bxNoHook:"Вебхуки кориро ворид кунед",bxDone:"✓ Навсозӣ шуд",pBx:"Битрикс",
  st_new:"Нав",st_work:"Дар кор",st_done:"Анҷом ёфт",st_cancel:"Бекор шуд",stAll:"Ҳама",stNewP:"Навҳо",stWorkP:"Дар кор",stDoneP:"Анҷомёфта",stCancelP:"Бекоршуда",
  statusH:"Ҳолат",ordH:"№",ordHint:"№ — тартиби қабул: 1 = аввал қабул шуд",sortFirst:"Аввал қабулшудаҳои аввалин",sortLast:"Аввал охиринҳо",
  accepted:"Қабул шуд",finished:"Анҷом ёфт",took:"дар",dShort:"р",hShort:"с",mShort:"дақ",reasonAsk:"Сабаби бекоркунӣ:",historyT:"Таърихи дархост",stByOffice:"Ҳолатҳо аз рӯи офисҳо",
@@ -1051,6 +1062,21 @@ $("fCred").onsubmit = async e => {
 };
 $("bCopy").onclick = () => copy($("mcCred").textContent, $("bCopy"));
 document.querySelectorAll(".modal").forEach(m => m.addEventListener("click", e => { if(e.target === m) m.classList.add("hidden"); }));
+
+/* ================= УСТАНОВКА ПРИЛОЖЕНИЯ ================= */
+let DEFER = null;
+const STANDALONE = matchMedia("(display-mode: standalone)").matches || navigator.standalone;
+if("serviceWorker" in navigator && location.protocol === "https:") navigator.serviceWorker.register("sw.js").catch(() => {});
+addEventListener("beforeinstallprompt", e => { e.preventDefault(); DEFER = e; });
+addEventListener("appinstalled", () => { DEFER = null; document.querySelectorAll(".bInstall").forEach(b => b.classList.add("hidden")); });
+if(STANDALONE) document.querySelectorAll(".bInstall").forEach(b => b.classList.add("hidden"));
+document.querySelectorAll(".bInstall").forEach(b => b.onclick = async () => {
+  if(DEFER){ DEFER.prompt(); const r = await DEFER.userChoice; if(r.outcome === "accepted") DEFER = null; return; }
+  const ios = /iphone|ipad|ipod/i.test(navigator.userAgent);
+  $("instText").innerHTML = ios ? t("instIOS") : t("instOther");
+  $("mInst").classList.remove("hidden");
+});
+$("bInstClose").onclick = () => $("mInst").classList.add("hidden");
 
 start();
 </script>
