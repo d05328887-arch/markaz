@@ -338,6 +338,34 @@ tr.firstrow td{background:var(--pri-l)!important}
       <div class="card"><div class="card-h"><h2 id="aCount"></h2></div><div class="stabs" id="allTabs"></div><div class="tw"><table id="tAllT"></table></div></div>
     </section>
 
+    <!-- Битрикс -->
+    <section id="tBx" class="hidden">
+      <div class="card">
+        <div class="card-h"><h2>🔗 Битрикс · «Подключение»</h2><span class="muted" id="bxInfo"></span></div>
+        <div class="row">
+          <div style="flex:2;min-width:260px"><label data-t="bxHook"></label><input id="bxHook" type="password" autocomplete="off" placeholder="https://bitrix.ant.tj/rest/…/…/"></div>
+          <div><label data-t="from"></label><input type="date" id="bxSyncFrom"></div>
+          <div><button class="btn gold" id="bBxSync" data-t="bxSync"></button></div>
+        </div>
+        <div class="muted" id="bxProg" style="margin-top:10px"></div>
+      </div>
+      <div class="card">
+        <div class="row">
+          <div><label data-t="from"></label><input type="date" id="bxFrom"></div>
+          <div><label data-t="to"></label><input type="date" id="bxTo"></div>
+          <div style="flex:1"><label data-t="region"></label><select id="bxReg"></select></div>
+          <div style="flex:1"><label data-t="search"></label><input id="bxQ" data-tp="bxSearchPh"></div>
+          <div><button class="btn" id="bBxLoad" data-t="showBtn"></button></div>
+          <div><button class="btn sec" id="bBxXlsx" data-t="xlsx"></button></div>
+        </div>
+      </div>
+      <div class="kpis" id="bxKpis"></div>
+      <div class="card"><div class="card-h"><h2 data-t="bxDupTitle"></h2><span class="muted" data-t="bxDupHint"></span></div><div id="bxDups"></div></div>
+      <div class="card"><h2 data-t="bxByRegion"></h2><div class="tw"><table id="bxReg2"></table></div></div>
+      <div class="card"><h2 data-t="bxByCreator"></h2><div class="tw"><table id="bxCre"></table></div></div>
+      <div class="card"><div class="card-h"><h2 id="bxCount"></h2></div><div class="stabs" id="bxTabs"></div><div class="tw"><table id="bxT"></table></div></div>
+    </section>
+
     <!-- Сотрудники -->
     <section id="tStaff" class="hidden">
       <div class="card">
@@ -402,7 +430,8 @@ const I18N = {
 ru:{lgSub:"Учёт заявок на подключение по всем офисам — в одном месте.",lgP1:"Каждый офис входит под своим логином",lgP2:"Вносит заявки: ID, вид, сотрудник, карта",lgP3:"Руководитель видит сводку по всем 10 офисам",
  login:"Вход",loginSub:"Введите логин и пароль, которые выдал руководитель.",lLogin:"Логин",lPass:"Пароль",show:"показать",hide:"скрыть",enter:"Войти",
  loginHint:"Не входит? Проверьте раскладку клавиатуры. Забыли пароль — обратитесь к руководителю.",appSub:"Заявки на подключение",logout:"Выйти",
- pSum:"Сводка",pAll:"Все заявки",pEntry:"Внести заявку",pDup:"Совпадения карт",st_new:"Новая",st_work:"В работе",st_done:"Завершена",st_cancel:"Отменена",stAll:"Все",stNewP:"Новые",stWorkP:"В работе",stDoneP:"Завершённые",stCancelP:"Отменённые",
+ pSum:"Сводка",pAll:"Все заявки",pEntry:"Внести заявку",pDup:"Совпадения карт",bxHook:"Вебхук Битрикса (для автообновления)",bxSync:"⟳ Обновить из Битрикса",region:"Регион",bxSearchPh:"ID сделки, карта, сотрудник",bxDupTitle:"Повторяющиеся карты в Битриксе",bxDupHint:"Зелёная — заявка, принятая первой",bxByRegion:"Статусы по регионам",bxByCreator:"Кто создавал заявки",creator:"Создал",assignedH:"Ответственный",masterH:"Мастер",stageH:"Стадия",tariffH:"Тариф",reasonH:"Причина отмены",bxLoaded:"В базе",bxPeriod:"период",bxLast:"обновлено",bxNoHook:"Вставьте рабочий вебхук Битрикса",bxDone:"✓ Обновлено сделок",pBx:"Битрикс",
+ st_new:"Новая",st_work:"В работе",st_done:"Завершена",st_cancel:"Отменена",stAll:"Все",stNewP:"Новые",stWorkP:"В работе",stDoneP:"Завершённые",stCancelP:"Отменённые",
  statusH:"Статус",ordH:"№",ordHint:"№ — порядок приёма: 1 = принята первой",sortFirst:"Сначала первые принятые",sortLast:"Сначала последние",
  accepted:"Принята",finished:"Завершена",took:"за",dShort:"д",hShort:"ч",mShort:"мин",reasonAsk:"Причина отмены:",historyT:"История заявки",stByOffice:"Статусы по офисам",
  e_NOREASON:"Укажите причину отмены",e_BADSTATUS:"Неверный статус",pUsers:"Логины и пароли",pStaff:"Сотрудники",staffTitle:"Сотрудники и их офисы",staffHint:"Укажите, в каком офисе работает каждый сотрудник. Тогда при выборе сотрудника в заявке офис подставится сам.",empName:"Ф.И.О. сотрудника",addEmp:"+ Добавить",noOffice:"— офис не указан —",empOffice:"Офис сотрудника",empSaved:"✓ Сохранено",confirmDelEmp:"Удалить сотрудника",e_NONAME:"Введите имя сотрудника",e_EMPDUP:"Такой сотрудник уже есть",boss:"Руководитель",officeR:"Офис",
@@ -428,7 +457,8 @@ ru:{lgSub:"Учёт заявок на подключение по всем оф�
 tj:{lgSub:"Ҳисоби дархостҳои пайвастшавӣ дар ҳамаи офисҳо — дар як ҷо.",lgP1:"Ҳар офис бо логини худ ворид мешавад",lgP2:"Дархостҳоро сабт мекунад: ID, намуд, корманд, карта",lgP3:"Роҳбар ҷамъбасти ҳамаи 10 офисро мебинад",
  login:"Воридшавӣ",loginSub:"Логин ва рамзеро, ки роҳбар додааст, ворид кунед.",lLogin:"Логин",lPass:"Рамз",show:"нишон додан",hide:"пинҳон",enter:"Ворид шудан",
  loginHint:"Ворид намешавад? Забони клавиатураро санҷед. Рамзро фаромӯш кардед — ба роҳбар муроҷиат кунед.",appSub:"Дархостҳои пайвастшавӣ",logout:"Баромад",
- pSum:"Ҷамъбаст",pAll:"Ҳамаи дархостҳо",pEntry:"Сабти дархост",pDup:"Кортҳои такрорӣ",st_new:"Нав",st_work:"Дар кор",st_done:"Анҷом ёфт",st_cancel:"Бекор шуд",stAll:"Ҳама",stNewP:"Навҳо",stWorkP:"Дар кор",stDoneP:"Анҷомёфта",stCancelP:"Бекоршуда",
+ pSum:"Ҷамъбаст",pAll:"Ҳамаи дархостҳо",pEntry:"Сабти дархост",pDup:"Кортҳои такрорӣ",bxHook:"Вебхуки Битрикс (барои навсозии худкор)",bxSync:"⟳ Навсозӣ аз Битрикс",region:"Минтақа",bxSearchPh:"ID, карта, корманд",bxDupTitle:"Кортҳои такрорӣ дар Битрикс",bxDupHint:"Сабз — дархосте, ки аввал қабул шуд",bxByRegion:"Ҳолатҳо аз рӯи минтақаҳо",bxByCreator:"Кӣ дархост сохт",creator:"Сохт",assignedH:"Масъул",masterH:"Устои минтақавӣ",stageH:"Марҳила",tariffH:"Тариф",reasonH:"Сабаби бекоркунӣ",bxLoaded:"Дар база",bxPeriod:"давра",bxLast:"навсозӣ",bxNoHook:"Вебхуки кориро ворид кунед",bxDone:"✓ Навсозӣ шуд",pBx:"Битрикс",
+ st_new:"Нав",st_work:"Дар кор",st_done:"Анҷом ёфт",st_cancel:"Бекор шуд",stAll:"Ҳама",stNewP:"Навҳо",stWorkP:"Дар кор",stDoneP:"Анҷомёфта",stCancelP:"Бекоршуда",
  statusH:"Ҳолат",ordH:"№",ordHint:"№ — тартиби қабул: 1 = аввал қабул шуд",sortFirst:"Аввал қабулшудаҳои аввалин",sortLast:"Аввал охиринҳо",
  accepted:"Қабул шуд",finished:"Анҷом ёфт",took:"дар",dShort:"р",hShort:"с",mShort:"дақ",reasonAsk:"Сабаби бекоркунӣ:",historyT:"Таърихи дархост",stByOffice:"Ҳолатҳо аз рӯи офисҳо",
  e_NOREASON:"Сабаби бекоркуниро нишон диҳед",e_BADSTATUS:"Ҳолати нодуруст",pUsers:"Логин ва рамзҳо",pStaff:"Кормандон",staffTitle:"Кормандон ва офисҳои онҳо",staffHint:"Нишон диҳед, ки ҳар корманд дар кадом офис кор мекунад. Он гоҳ ҳангоми интихоби корманд офис худкор гузошта мешавад.",empName:"Ному насаби корманд",addEmp:"+ Илова кардан",noOffice:"— офис нишон дода нашуд —",empOffice:"Офиси корманд",empSaved:"✓ Сабт шуд",confirmDelEmp:"Кормандро нест кунем",e_NONAME:"Номи кормандро ворид кунед",e_EMPDUP:"Чунин корманд аллакай ҳаст",boss:"Роҳбар",officeR:"Офис",
@@ -465,7 +495,7 @@ const $ = id => document.getElementById(id);
 let S = null; try{ S = JSON.parse(localStorage.getItem("mx_s") || "null"); }catch(e){}
 let EMPS = [];
 const STS = ["new","work","done","cancel"];
-let FILT = {my:"", all:""}, SORT = localStorage.getItem("mx_sort") || "first";
+let FILT = {my:"", all:"", bx:""}, SORT = localStorage.getItem("mx_sort") || "first";
 let OFFICES = [], LAST = [], USERS = [], EDIT = null, ALLROWS = [], CARDROW = null, CUR = "", DUPS = [], DUPSET = new Set(), RELOAD = null;
 
 /* ================= ЯЗЫК И ТЕМА ================= */
@@ -531,10 +561,10 @@ const doOut = async () => { try{ await rpc("ofs_logout",{p_token:tk()}); }catch(
 $("bOut").onclick = doOut; $("bOut2").onclick = doOut;
 function logout(expired){ S = null; localStorage.removeItem("mx_s"); $("vApp").classList.add("hidden"); $("vLogin").classList.remove("hidden"); if(expired) msg("lMsg", t("e_AUTH")); }
 
-const PAGES = {tSum:["📊","pSum"], tAll:["📋","pAll"], tDup:["🔁","pDup"], tEntry:["➕","pEntry"], tStaff:["👥","pStaff"], tUsers:["🔑","pUsers"]};
+const PAGES = {tSum:["📊","pSum"], tBx:["🟦","pBx"], tAll:["📋","pAll"], tDup:["🔁","pDup"], tEntry:["➕","pEntry"], tStaff:["👥","pStaff"], tUsers:["🔑","pUsers"]};
 function buildNav(){
   const admin = S.role === "admin";
-  const tabs = admin ? ["tSum","tAll","tDup","tEntry","tStaff","tUsers"] : ["tEntry"];
+  const tabs = admin ? ["tSum","tBx","tAll","tDup","tEntry","tStaff","tUsers"] : ["tEntry"];
   const nb = tabs.map(id => `<button data-tab="${id}" class="${id===CUR?"on":""}"><i>${PAGES[id][0]}</i>${t(PAGES[id][1])}${id==="tDup" && DUPSET.size ? `<span class="cnt">${DUPSET.size}</span>` : ""}</button>`).join("");
   $("nav").innerHTML = nb; $("mnav").innerHTML = admin ? nb : "";
   document.querySelectorAll("#nav button,#mnav button").forEach(b => b.onclick = () => show(b.dataset.tab));
@@ -567,7 +597,7 @@ function show(tab){
   Object.keys(PAGES).forEach(x => $(x).classList.toggle("hidden", x !== tab));
   document.querySelectorAll("#nav button,#mnav button").forEach(b => b.classList.toggle("on", b.dataset.tab === tab));
   $("pTitle").textContent = S.role === "admin" ? t(PAGES[tab][1]) : t("myReqs") + " — " + S.office_name;
-  if(tab==="tSum") loadSum(); if(tab==="tAll") loadAll(); if(tab==="tUsers") loadUsers(); if(tab==="tEntry") loadMy(); if(tab==="tDup") loadDups(); if(tab==="tStaff") loadStaff();
+  if(tab==="tSum") loadSum(); if(tab==="tAll") loadAll(); if(tab==="tUsers") loadUsers(); if(tab==="tEntry") loadMy(); if(tab==="tDup") loadDups(); if(tab==="tStaff") loadStaff(); if(tab==="tBx") loadBx();
 }
 
 /* ================= ФОРМА ЗАЯВКИ ================= */
@@ -769,6 +799,102 @@ $("fEmp").onsubmit = async e => {
   e.preventDefault(); msg("eMsg","");
   try{ await rpc("ofs_emp_save",{p_token:tk(), p_id:null, p_name:$("eName").value, p_office: $("eOffice").value ? +$("eOffice").value : null}); $("eName").value = ""; loadStaff(); }
   catch(er){ msg("eMsg", er.message); }
+};
+
+/* ================= БИТРИКС ================= */
+let BX = [], BXDUPS = [];
+const BXURL = id => `https://bitrix.ant.tj/crm/deal/details/${id}/`;
+async function loadBx(){
+  if(!$("bxFrom").value){ const td = today(); $("bxFrom").value = td.slice(0,8) + "01"; $("bxTo").value = td;
+    const [y,m] = td.split("-").map(Number); $("bxSyncFrom").value = `${m===1?y-1:y}-${String(m===1?12:m-1).padStart(2,"0")}-01`; }
+  try{
+    const [rows, dups, info, hook] = await Promise.all([rpc("ofs_bx_get",{p_token:tk(), p_from:$("bxFrom").value, p_to:$("bxTo").value}),
+      rpc("ofs_bx_dups",{p_token:tk()}), rpc("ofs_bx_info",{p_token:tk()}), rpc("ofs_kv_get",{p_token:tk(), p_k:"bx_hook"})]);
+    BX = rows; BXDUPS = dups;
+    if(hook && !$("bxHook").value) $("bxHook").value = hook;
+    $("bxInfo").textContent = info && info.count ? `${t("bxLoaded")}: ${info.count} · ${t("bxPeriod")} ${dt(info.min).slice(0,10)} – ${dt(info.max).slice(0,10)} · ${t("bxLast")} ${dt(info.synced)}` : "";
+    const regs = [...new Set(BX.map(r => r.region).filter(Boolean))].sort();
+    const cur = $("bxReg").value; $("bxReg").innerHTML = `<option value="">${t("all")}</option>` + regs.map(r => `<option ${r===cur?"selected":""}>${esc(r)}</option>`).join("");
+    renderBx();
+  }catch(e){ alert(e.message); }
+}
+$("bBxLoad").onclick = loadBx; $("bxReg").onchange = () => renderBx(); $("bxQ").oninput = () => renderBx();
+function renderBx(){
+  const rg = $("bxReg").value, q = ck($("bxQ").value);
+  const base = BX.filter(r => (!rg || r.region === rg) && (!q || [String(r.id), r.card, r.created_by, r.assigned, r.master].some(v => ck(v).includes(q))));
+  const c = {}; base.forEach(r => c[r.status] = (c[r.status]||0)+1);
+  const dm = base.filter(r => r.status==="done" && r.done_at); const avg = dm.length ? dm.reduce((a,r)=>a+(new Date(r.done_at)-new Date(r.created_at)),0)/dm.length : -1;
+  $("bxKpis").innerHTML = [[t("kTotal"), base.length, "var(--pri)"],[t("stNewP"), c.new||0, "var(--gold)"],[t("stWorkP"), c.work||0, "var(--blue)"],[t("stDoneP"), c.done||0, "var(--pri2)"],[t("stCancelP"), c.cancel||0, "var(--red)"],
+    [t("noCard"), base.filter(r=>!r.card).length, "var(--gold-d)"],["⌀ "+t("took"), durTxt(avg) || "—", "var(--pri)"]]
+    .map(([l,v,cc]) => `<div class="kpi" style="--c:${cc}"><div class="l">${l}</div><div class="v" style="font-size:22px">${v}</div></div>`).join("");
+  // дубли
+  const g = new Map(); BXDUPS.filter(r => !rg || r.region === rg).forEach(r => { if(!g.has(r.k)) g.set(r.k, []); g.get(r.k).push(r); });
+  const groups = [...g.values()].filter(l => l.length > 1).sort((a,b) => new Date(b[b.length-1].created_at) - new Date(a[a.length-1].created_at));
+  $("bxDups").innerHTML = groups.length ? groups.map(list => `<div class="dgrp"><div class="dgrp-h"><div>${t("card")}: <span class="mono">${esc(list[0].k)}</span></div><b>${list.length} ${t("times")}</b></div>
+    <div class="tw" style="border:0;border-radius:0"><table><thead><tr><th class="l">#</th><th class="l">${t("accepted")}</th><th class="l">ID</th><th class="l">${t("creator")}</th><th class="l">${t("region")}</th><th class="l">${t("stageH")}</th><th class="l">${t("finished")}</th></tr></thead><tbody>` +
+    list.map((r,i) => `<tr class="${i===0?"firstrow":""}"><td class="l"><span class="tag ${i===0?"first":"rep"}">${i===0?"① "+t("first"):(i+1)+" · "+t("repeat")}</span></td><td class="l"><b>${dt(r.created_at)}</b></td>
+      <td class="l mono"><a href="${BXURL(r.id)}" target="_blank" style="color:inherit"><b>${r.id}</b></a></td><td class="l">${esc(r.created_by)}</td><td class="l">${esc(r.region)}</td>
+      <td class="l"><span class="st st-${r.status}">${esc(r.stage_name)}</span></td><td class="l">${r.done_at ? dt(r.done_at) : ""}</td></tr>`).join("") + `</tbody></table></div></div>`).join("")
+    : `<b style="color:var(--pri-tx)">${t("noDups")}</b>`;
+  // по регионам
+  const stl = (n, rs) => { const cc = {}; rs.forEach(r => cc[r.status] = (cc[r.status]||0)+1); const d = rs.filter(r => r.status==="done" && r.done_at);
+    return `<td class="l">${n}</td>${STS.map(x => `<td>${cc[x]||0}</td>`).join("")}<td><b>${rs.length}</b></td><td>${rs.length ? Math.round((cc.cancel||0)/rs.length*100) : 0}%</td><td>${durTxt(d.length ? d.reduce((a,r)=>a+(new Date(r.done_at)-new Date(r.created_at)),0)/d.length : -1)}</td>`; };
+  const head = n => `<thead><tr><th class="l">${n}</th>${STS.map(x => `<th><span class="st st-${x}">${t("st_"+x)}</span></th>`).join("")}<th>${t("total")}</th><th>% ${t("st_cancel")}</th><th>⌀ ${t("took")}</th></tr></thead>`;
+  const grp = key => { const m = new Map(); base.forEach(r => { const k = r[key] || "—"; if(!m.has(k)) m.set(k, []); m.get(k).push(r); }); return [...m.entries()].sort((a,b) => b[1].length - a[1].length); };
+  $("bxReg2").innerHTML = head(t("region")) + "<tbody>" + grp("region").map(([k,rs]) => `<tr>${stl(esc(k), rs)}</tr>`).join("") + `</tbody><tfoot><tr>${stl("ҲАМАГӢ", base)}</tr></tfoot>`;
+  $("bxCre").innerHTML = head(t("creator")) + "<tbody>" + grp("created_by").map(([k,rs]) => `<tr>${stl(esc(k), rs)}</tr>`).join("") + "</tbody>";
+  // список
+  statusTabs($("bxTabs"), base, "bx", renderBx);
+  const shown = orderRows(base).filter(r => !FILT.bx || r.status === FILT.bx);
+  const LIM = 500;
+  $("bxCount").textContent = t("found") + " " + shown.length + (shown.length > LIM ? ` (${LIM})` : "");
+  $("bxT").innerHTML = `<thead><tr><th class="l">${t("ordH")}</th><th class="l">${t("accepted")}</th><th class="l">ID</th><th class="l">${t("stageH")}</th><th class="l">${t("finished")}</th><th class="l">${t("card")}</th><th class="l">${t("creator")}</th><th class="l">${t("assignedH")}</th><th class="l">${t("masterH")}</th><th class="l">${t("region")}</th><th class="l">${t("tariffH")}</th><th class="l">${t("reasonH")}</th></tr></thead><tbody>` +
+    shown.slice(0, LIM).map(r => `<tr><td class="l ord">${r._ord}</td><td class="l"><b>${tm(r.created_at)}</b><span class="sm-t">${dt(r.created_at).slice(0,10)}</span></td>
+      <td class="l mono"><a href="${BXURL(r.id)}" target="_blank" style="color:inherit"><b>${r.id}</b></a></td><td class="l"><span class="st st-${r.status}">${esc(r.stage_name)}</span></td>
+      <td class="l">${r.done_at ? `${dt(r.done_at)}<span class="sm-t">${r.status==="done" ? t("took")+" "+durTxt(new Date(r.done_at)-new Date(r.created_at)) : ""}</span>` : ""}</td>
+      <td class="l mono">${esc(r.card)}${r.card && BXDUPS.some(d => d.id === r.id) ? `<span class="dupb">×</span>` : ""}</td><td class="l">${esc(r.created_by)}</td><td class="l">${esc(r.assigned)}</td><td class="l">${esc(r.master)}</td>
+      <td class="l">${esc(r.region)}</td><td class="l">${esc(r.tariff)}</td><td class="l" style="white-space:normal;min-width:140px;color:var(--red)">${esc(r.cancel_reason)}</td></tr>`).join("") + "</tbody>";
+}
+/* синхронизация через вебхук (выполняется в браузере руководителя) */
+$("bBxSync").onclick = async () => {
+  let base = $("bxHook").value.trim(); const prog = $("bxProg");
+  if(!/^https:\/\/.+\/rest\/\d+\/[^/]+/.test(base)){ prog.textContent = t("bxNoHook"); return; }
+  base = base.replace(/\/[a-z_.]+\.json.*$/i, "/").replace(/\/?$/, "/");
+  const B = $("bBxSync"); B.disabled = true;
+  const call = async (m, p) => { const r = await fetch(base + m + ".json", {method:"POST", headers:{"Content-Type":"application/json"}, body:JSON.stringify(p||{})}); const j = await r.json(); if(j.error) throw new Error("Битрикс: " + (j.error_description || j.error)); return j; };
+  try{
+    await rpc("ofs_kv_set",{p_token:tk(), p_k:"bx_hook", p_v:base});
+    const sel = ["ID","DATE_CREATE","DATE_MODIFY","CREATED_BY_ID","ASSIGNED_BY_ID","STAGE_ID","UF_CRM_1668506017943","UF_CRM_61023CE5BF6DE","UF_CRM_61023CE5D6889","UF_CRM_6108E2BAD662A","UF_CRM_1656408121143","UF_CRM_1627497247","UF_CRM_1656329392047","UF_CRM_1660908629034","UF_CRM_1663229579353"];
+    const D = []; let start = 0;
+    for(let g = 0; g < 400; g++){ const j = await call("crm.deal.list", {filter:{CATEGORY_ID:0, ">=DATE_CREATE":$("bxSyncFrom").value + "T00:00:00"}, select:sel, order:{ID:"ASC"}, start});
+      D.push(...j.result); prog.textContent = "… " + D.length + (j.total ? " / " + j.total : ""); if(j.next === undefined) break; start = j.next; }
+    const F = (await call("crm.deal.fields")).result; const em = k => Object.fromEntries(((F[k]||{}).items||[]).map(i => [String(i.ID), i.VALUE]));
+    const REG = em("UF_CRM_6108E2BAD662A"), CT = em("UF_CRM_61023CE5BF6DE"), RSN = em("UF_CRM_1656329392047"), TAR = em("UF_CRM_1660908629034");
+    const SN = Object.fromEntries((await call("crm.dealcategory.stage.list", {id:0})).result.map(x => [x.STATUS_ID, x.NAME]));
+    const one = v => Array.isArray(v) ? v[0] : v, map = x => x==="NEW" ? "new" : x==="WON" ? "done" : x==="LOSE" ? "cancel" : "work";
+    const ids = [...new Set(D.flatMap(d => [d.CREATED_BY_ID, d.ASSIGNED_BY_ID, one(d.UF_CRM_61023CE5D6889)]).filter(Boolean).map(String))];
+    const U = {}; for(let i = 0; i < ids.length; i += 50){ const j = await call("user.get", {FILTER:{ID:ids.slice(i, i+50)}}); (j.result||[]).forEach(u => U[u.ID] = [u.LAST_NAME, u.NAME].filter(Boolean).join(" ").trim() || ("#" + u.ID)); }
+    const rows = D.map(d => ({id:d.ID, created_at:d.DATE_CREATE, created_by:U[d.CREATED_BY_ID]||"", assigned:U[d.ASSIGNED_BY_ID]||"", master:U[one(d.UF_CRM_61023CE5D6889)]||"",
+      stage_id:d.STAGE_ID, stage_name:SN[d.STAGE_ID]||d.STAGE_ID, status:map(d.STAGE_ID), modified_at:d.DATE_MODIFY||"",
+      done_at: map(d.STAGE_ID)==="done" ? (d.UF_CRM_1656408121143||d.DATE_MODIFY||"") : map(d.STAGE_ID)==="cancel" ? (d.DATE_MODIFY||"") : "",
+      card:String(d.UF_CRM_1668506017943||"").trim(), region:REG[String(one(d.UF_CRM_6108E2BAD662A))]||"", conn_type:CT[String(one(d.UF_CRM_61023CE5BF6DE))]||"",
+      cancel_reason:[RSN[String(one(d.UF_CRM_1656329392047))], d.UF_CRM_1627497247].filter(Boolean).join("; "), tariff:TAR[String(one(d.UF_CRM_1660908629034))]||"", visit_at:d.UF_CRM_1663229579353||""}));
+    let n = 0; for(let i = 0; i < rows.length; i += 400){ n += await rpc("ofs_bx_import", {p_token:tk(), rows:rows.slice(i, i+400)}); prog.textContent = "⇪ " + n + " / " + rows.length; }
+    prog.textContent = t("bxDone") + ": " + n; loadBx();
+  }catch(e){ prog.textContent = "⚠ " + e.message; }
+  B.disabled = false;
+};
+$("bBxXlsx").onclick = async () => {
+  try{ await loadXLSX(); const rg = $("bxReg").value; const rows = orderRows(BX.filter(r => !rg || r.region === rg));
+    const aoa = [["№","ID","Қабул шуд","Марҳила","Ҳолат","Анҷом/бекор","Давомнокӣ","Рақами карта","Сохт","Масъул","Устои минтақавӣ","Минтақа","Тариф","Сабаби бекоркунӣ"],
+      ...rows.map(r => [r._ord, +r.id, dt(r.created_at), r.stage_name, t("st_"+r.status), r.done_at ? dt(r.done_at) : "", r.status==="done" && r.done_at ? durTxt(new Date(r.done_at)-new Date(r.created_at)) : "", r.card, r.created_by, r.assigned, r.master, r.region, r.tariff, r.cancel_reason])];
+    const wb = XLSX.utils.book_new(); const ws = XLSX.utils.aoa_to_sheet(aoa); ws["!cols"] = [6,9,16,22,12,16,12,16,22,22,22,16,16,30].map(w => ({wch:w}));
+    XLSX.utils.book_append_sheet(wb, ws, "Битрикс");
+    const d = [["Рақами карта","№","Қабул шуд","ID","Сохт","Минтақа","Марҳила",""]]; const g = new Map(); BXDUPS.forEach(r => { if(!g.has(r.k)) g.set(r.k, []); g.get(r.k).push(r); });
+    g.forEach(l => { l.forEach((r,i) => d.push([r.k, i+1, dt(r.created_at), +r.id, r.created_by, r.region, r.stage_name, i===0 ? "Аввалин" : "Такрор"])); d.push([]); });
+    XLSX.utils.book_append_sheet(wb, XLSX.utils.aoa_to_sheet(d), "Кортҳои такрорӣ");
+    XLSX.writeFile(wb, `Bitrix_${$("bxFrom").value}_${$("bxTo").value}.xlsx`);
+  }catch(e){ alert(e.message); }
 };
 
 /* ================= СВОДКА ================= */
