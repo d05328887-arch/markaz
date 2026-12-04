@@ -246,7 +246,7 @@ tr.firstrow td{background:var(--pri-l)!important}
             <div><label data-t="date"></label><input type="date" id="c_cdate" required></div>
             <div><label><span data-t="reqId"></span> *</label><input id="c_req_id" required autocomplete="off" class="mono" data-tp="reqIdPh"></div>
             <div><label><span data-t="card"></span> <span style="font-weight:400" data-t="later"></span></label><input id="c_card" autocomplete="off" class="mono" data-tp="cardPh"></div>
-            <div><label data-t="employee"></label><input id="c_employee" list="empList" autocomplete="off" placeholder="ному насаб"></div>
+            <div><label data-t="employee"></label><input id="c_employee" list="empList" autocomplete="off" placeholder="ному насаб"><span class="sm-t" id="empHint" style="margin-top:4px"></span></div>
           </div>
           <div class="row" style="margin-top:16px;gap:18px">
             <div><label data-t="tariff"></label><div class="seg">
@@ -326,6 +326,21 @@ tr.firstrow td{background:var(--pri-l)!important}
       <div class="card"><div class="card-h"><h2 id="aCount"></h2></div><div class="tw"><table id="tAllT"></table></div></div>
     </section>
 
+    <!-- Сотрудники -->
+    <section id="tStaff" class="hidden">
+      <div class="card">
+        <div class="card-h"><h2 data-t="staffTitle"></h2></div>
+        <p class="muted" style="margin-top:-6px" data-t="staffHint"></p>
+        <form class="row" id="fEmp" style="margin-bottom:16px">
+          <div style="flex:2"><label data-t="empName"></label><input id="eName" required placeholder="ному насаб"></div>
+          <div style="flex:1"><label data-t="office"></label><select id="eOffice"></select></div>
+          <div><button class="btn" data-t="addEmp"></button></div>
+        </form>
+        <div id="eMsg"></div>
+        <div class="tw"><table id="tStaffT"></table></div>
+      </div>
+    </section>
+
     <!-- Логины -->
     <section id="tUsers" class="hidden">
       <div class="share"><b>🔗 <span data-t="linkFor"></span>:</b><code class="shareUrl"></code><button class="btn sm gold bShare" data-t="copy"></button></div>
@@ -371,7 +386,7 @@ const I18N = {
 ru:{lgSub:"Учёт заявок на подключение по всем офисам — в одном месте.",lgP1:"Каждый офис входит под своим логином",lgP2:"Вносит заявки: ID, вид, сотрудник, карта",lgP3:"Руководитель видит сводку по всем 10 офисам",
  login:"Вход",loginSub:"Введите логин и пароль, которые выдал руководитель.",lLogin:"Логин",lPass:"Пароль",show:"показать",hide:"скрыть",enter:"Войти",
  loginHint:"Не входит? Проверьте раскладку клавиатуры. Забыли пароль — обратитесь к руководителю.",appSub:"Заявки на подключение",logout:"Выйти",
- pSum:"Сводка",pAll:"Все заявки",pEntry:"Внести заявку",pDup:"Совпадения карт",pUsers:"Логины и пароли",boss:"Руководитель",officeR:"Офис",
+ pSum:"Сводка",pAll:"Все заявки",pEntry:"Внести заявку",pDup:"Совпадения карт",pUsers:"Логины и пароли",pStaff:"Сотрудники",staffTitle:"Сотрудники и их офисы",staffHint:"Укажите, в каком офисе работает каждый сотрудник. Тогда при выборе сотрудника в заявке офис подставится сам.",empName:"Ф.И.О. сотрудника",addEmp:"+ Добавить",noOffice:"— офис не указан —",empOffice:"Офис сотрудника",empSaved:"✓ Сохранено",confirmDelEmp:"Удалить сотрудника",e_NONAME:"Введите имя сотрудника",e_EMPDUP:"Такой сотрудник уже есть",boss:"Руководитель",officeR:"Офис",
  waitTitle:"Ожидают номер карты",waitHint:"Впишите номер карты и нажмите «Сохранить»",newReq:"Новая заявка",editReq:"Изменение заявки",cancelEdit:"✕ Отменить изменение",
  office:"Офис",date:"Дата",reqId:"ID заявки",reqIdPh:"например 458812",card:"Номер карты",later:"(можно позже)",cardPh:"если уже есть",cardPh2:"номер карты",
  employee:"Сотрудник",tariff:"Вид подключения",payment:"Оплата",amount:"Сумма, сом.",tuner:"Прошивка тюнера",note:"Комментарий",saveReq:"Сохранить заявку",
@@ -394,7 +409,7 @@ ru:{lgSub:"Учёт заявок на подключение по всем оф�
 tj:{lgSub:"Ҳисоби дархостҳои пайвастшавӣ дар ҳамаи офисҳо — дар як ҷо.",lgP1:"Ҳар офис бо логини худ ворид мешавад",lgP2:"Дархостҳоро сабт мекунад: ID, намуд, корманд, карта",lgP3:"Роҳбар ҷамъбасти ҳамаи 10 офисро мебинад",
  login:"Воридшавӣ",loginSub:"Логин ва рамзеро, ки роҳбар додааст, ворид кунед.",lLogin:"Логин",lPass:"Рамз",show:"нишон додан",hide:"пинҳон",enter:"Ворид шудан",
  loginHint:"Ворид намешавад? Забони клавиатураро санҷед. Рамзро фаромӯш кардед — ба роҳбар муроҷиат кунед.",appSub:"Дархостҳои пайвастшавӣ",logout:"Баромад",
- pSum:"Ҷамъбаст",pAll:"Ҳамаи дархостҳо",pEntry:"Сабти дархост",pDup:"Кортҳои такрорӣ",pUsers:"Логин ва рамзҳо",boss:"Роҳбар",officeR:"Офис",
+ pSum:"Ҷамъбаст",pAll:"Ҳамаи дархостҳо",pEntry:"Сабти дархост",pDup:"Кортҳои такрорӣ",pUsers:"Логин ва рамзҳо",pStaff:"Кормандон",staffTitle:"Кормандон ва офисҳои онҳо",staffHint:"Нишон диҳед, ки ҳар корманд дар кадом офис кор мекунад. Он гоҳ ҳангоми интихоби корманд офис худкор гузошта мешавад.",empName:"Ному насаби корманд",addEmp:"+ Илова кардан",noOffice:"— офис нишон дода нашуд —",empOffice:"Офиси корманд",empSaved:"✓ Сабт шуд",confirmDelEmp:"Кормандро нест кунем",e_NONAME:"Номи кормандро ворид кунед",e_EMPDUP:"Чунин корманд аллакай ҳаст",boss:"Роҳбар",officeR:"Офис",
  waitTitle:"Интизори рақами карта",waitHint:"Рақами картаро нависед ва «Сабт»-ро пахш кунед",newReq:"Дархости нав",editReq:"Тағйири дархост",cancelEdit:"✕ Бекор кардан",
  office:"Офис",date:"Сана",reqId:"ID-и дархост",reqIdPh:"масалан 458812",card:"Рақами карта",later:"(метавон баъдтар)",cardPh:"агар бошад",cardPh2:"рақами карта",
  employee:"Корманд",tariff:"Намуди пайвастшавӣ",payment:"Пардохт",amount:"Маблағ, сом.",tuner:"Прошивкаи тюнер",note:"Шарҳ",saveReq:"Сабти дархост",
@@ -426,6 +441,7 @@ const TARIFFS = ["Стандарт","Иҷтимоӣ","Симо"];
 const SHARE = "https://d05328887-arch.github.io/markaz/";
 const $ = id => document.getElementById(id);
 let S = null; try{ S = JSON.parse(localStorage.getItem("mx_s") || "null"); }catch(e){}
+let EMPS = [];
 let OFFICES = [], LAST = [], USERS = [], EDIT = null, ALLROWS = [], CARDROW = null, CUR = "", DUPS = [], DUPSET = new Set(), RELOAD = null;
 
 /* ================= ЯЗЫК И ТЕМА ================= */
@@ -491,10 +507,10 @@ const doOut = async () => { try{ await rpc("ofs_logout",{p_token:tk()}); }catch(
 $("bOut").onclick = doOut; $("bOut2").onclick = doOut;
 function logout(expired){ S = null; localStorage.removeItem("mx_s"); $("vApp").classList.add("hidden"); $("vLogin").classList.remove("hidden"); if(expired) msg("lMsg", t("e_AUTH")); }
 
-const PAGES = {tSum:["📊","pSum"], tAll:["📋","pAll"], tDup:["🔁","pDup"], tEntry:["➕","pEntry"], tUsers:["🔑","pUsers"]};
+const PAGES = {tSum:["📊","pSum"], tAll:["📋","pAll"], tDup:["🔁","pDup"], tEntry:["➕","pEntry"], tStaff:["👥","pStaff"], tUsers:["🔑","pUsers"]};
 function buildNav(){
   const admin = S.role === "admin";
-  const tabs = admin ? ["tSum","tAll","tDup","tEntry","tUsers"] : ["tEntry"];
+  const tabs = admin ? ["tSum","tAll","tDup","tEntry","tStaff","tUsers"] : ["tEntry"];
   const nb = tabs.map(id => `<button data-tab="${id}" class="${id===CUR?"on":""}"><i>${PAGES[id][0]}</i>${t(PAGES[id][1])}${id==="tDup" && DUPSET.size ? `<span class="cnt">${DUPSET.size}</span>` : ""}</button>`).join("");
   $("nav").innerHTML = nb; $("mnav").innerHTML = admin ? nb : "";
   document.querySelectorAll("#nav button,#mnav button").forEach(b => b.onclick = () => show(b.dataset.tab));
@@ -511,7 +527,7 @@ async function start(){
   $("officeSelBox").classList.toggle("hidden", !admin);
   $("myBox").classList.toggle("hidden", admin);
   $("cOffice").innerHTML = OFFICES.map(o => `<option value="${o.id}">${esc(o.name)}</option>`).join("");
-  $("empList").innerHTML = EMPLOYEES.map(n => `<option value="${esc(n)}">`).join("");
+  await loadEmps();
   $("c_cdate").max = today(1);
   document.querySelectorAll(".shareUrl").forEach(c => c.textContent = SHARE);
   document.querySelectorAll(".bShare").forEach(b => b.onclick = () => copy(SHARE, b));
@@ -527,7 +543,7 @@ function show(tab){
   Object.keys(PAGES).forEach(x => $(x).classList.toggle("hidden", x !== tab));
   document.querySelectorAll("#nav button,#mnav button").forEach(b => b.classList.toggle("on", b.dataset.tab === tab));
   $("pTitle").textContent = S.role === "admin" ? t(PAGES[tab][1]) : t("myReqs") + " — " + S.office_name;
-  if(tab==="tSum") loadSum(); if(tab==="tAll") loadAll(); if(tab==="tUsers") loadUsers(); if(tab==="tEntry") loadMy(); if(tab==="tDup") loadDups();
+  if(tab==="tSum") loadSum(); if(tab==="tAll") loadAll(); if(tab==="tUsers") loadUsers(); if(tab==="tEntry") loadMy(); if(tab==="tDup") loadDups(); if(tab==="tStaff") loadStaff();
 }
 
 /* ================= ФОРМА ЗАЯВКИ ================= */
@@ -535,6 +551,7 @@ function resetForm(keep){
   EDIT = null; $("fConn").classList.remove("editing"); $("fTitle").textContent = t("newReq"); $("bCancel").classList.add("hidden");
   $("c_req_id").value = ""; $("c_card").value = ""; $("c_amount").value = ""; $("c_note").value = ""; $("c_tuner").checked = false;
   if(!keep){ $("c_cdate").value = today(); $("c_employee").value = localStorage.getItem("mx_emp") || ""; setRadio("tariff","Стандарт"); setRadio("period","моҳона"); }
+  empPicked(true);
 }
 function editRow(r){
   if(CUR !== "tEntry") show("tEntry");
@@ -542,7 +559,7 @@ function editRow(r){
   if(S.role==="admin") $("cOffice").value = r.office_id;
   ["cdate","req_id","card","employee","note"].forEach(k => $("c_"+k).value = r[k] ?? "");
   $("c_amount").value = +r.amount ? r.amount : ""; $("c_tuner").checked = !!r.tuner;
-  setRadio("tariff", r.tariff); setRadio("period", r.period); msg("cMsg","");
+  setRadio("tariff", r.tariff); setRadio("period", r.period); msg("cMsg",""); fillEmpList(); empPicked(true);
   scrollTo({top:0, behavior:"smooth"});
 }
 $("bCancel").onclick = () => { resetForm(); msg("cMsg",""); };
@@ -651,6 +668,42 @@ function renderDups(){
   $("dupList").querySelectorAll("[data-e]").forEach(b => b.onclick = () => editRow(DUPS.find(x => x.id === +b.dataset.e)));
 }
 
+/* ================= СОТРУДНИКИ ================= */
+async function loadEmps(){ try{ EMPS = await rpc("ofs_emp_list",{p_token:tk()}); }catch(e){ EMPS = []; } fillEmpList(); }
+const empByName = n => EMPS.find(e => e.name.trim().toLowerCase() === String(n||"").trim().toLowerCase());
+function fillEmpList(){
+  const list = EMPS.length ? EMPS : EMPLOYEES.map(n => ({name:n}));
+  $("empList").innerHTML = list.map(e => `<option value="${esc(e.name)}">${e.office_name ? esc(e.office_name) : ""}</option>`).join("");
+}
+function empPicked(quiet){
+  const e = empByName($("c_employee").value);
+  if(e && e.office_id && S && S.role === "admin"){ $("cOffice").value = e.office_id; }
+  $("empHint").innerHTML = e ? (e.office_name ? `🏢 ${t("empOffice")}: <b>${esc(e.office_name)}</b>` : t("noOffice")) : "";
+}
+$("c_employee").addEventListener("input", () => empPicked());
+$("c_employee").addEventListener("change", () => empPicked());
+
+
+async function loadStaff(){
+  await loadEmps();
+  const opts = sel => `<option value="">${t("noOffice")}</option>` + OFFICES.map(o => `<option value="${o.id}" ${o.id===sel?"selected":""}>${esc(o.name)}</option>`).join("");
+  $("eOffice").innerHTML = opts(null);
+  $("tStaffT").innerHTML = `<thead><tr><th class="l">${t("empName")}</th><th class="l">${t("office")}</th><th></th></tr></thead><tbody>` +
+    EMPS.map(e => `<tr data-id="${e.id}"><td class="l"><input value="${esc(e.name)}" style="min-width:240px"></td><td class="l"><select style="min-width:180px">${opts(e.office_id)}</select></td>
+      <td><button class="btn sm" data-s>${t("save")}</button> <button class="btn red sm" data-d>${t("del")}</button></td></tr>`).join("") + "</tbody>";
+  $("tStaffT").querySelectorAll("tr[data-id]").forEach(tr => {
+    const id = +tr.dataset.id, inp = tr.querySelector("input"), sel = tr.querySelector("select"), b = tr.querySelector("[data-s]");
+    const save = async () => { try{ await rpc("ofs_emp_save",{p_token:tk(), p_id:id, p_name:inp.value, p_office: sel.value ? +sel.value : null}); b.textContent = t("empSaved"); setTimeout(()=>b.textContent=t("save"),1200); await loadEmps(); }catch(e){ msg("eMsg", e.message); } };
+    b.onclick = save; sel.onchange = save;
+    tr.querySelector("[data-d]").onclick = async () => { if(!confirm(t("confirmDelEmp") + " " + inp.value + "?")) return; try{ await rpc("ofs_emp_delete",{p_token:tk(), p_id:id}); loadStaff(); }catch(e){ msg("eMsg", e.message); } };
+  });
+}
+$("fEmp").onsubmit = async e => {
+  e.preventDefault(); msg("eMsg","");
+  try{ await rpc("ofs_emp_save",{p_token:tk(), p_id:null, p_name:$("eName").value, p_office: $("eOffice").value ? +$("eOffice").value : null}); $("eName").value = ""; loadStaff(); }
+  catch(er){ msg("eMsg", er.message); }
+};
+
 /* ================= СВОДКА ================= */
 function setPeriod(){
   const p = $("sPer").value, td = today(); let f = td, to = td;
@@ -678,7 +731,7 @@ function bigTable(title, groups){
     `<tfoot><tr>${cells("ҲАМАГӢ", agg(groups.flatMap(g => g.rows)))}</tr></tfoot>`;
 }
 function empGroups(rows){
-  const m = new Map(); EMPLOYEES.forEach(n => m.set(n.toLowerCase(), {name:n, rows:[]}));
+  const m = new Map(); (EMPS.length ? EMPS.map(e => e.name) : EMPLOYEES).forEach(n => m.set(n.trim().toLowerCase(), {name:n, rows:[]}));
   rows.forEach(r => { const nm = (r.employee||"").trim() || t("nobody"); const k = nm.toLowerCase(); if(!m.has(k)) m.set(k, {name:nm, rows:[]}); m.get(k).rows.push(r); });
   return [...m.values()];
 }
