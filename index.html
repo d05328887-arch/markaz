@@ -291,6 +291,19 @@ tr.firstrow td{background:var(--pri-l)!important}
 
     <!-- Сводка -->
     <section id="tSum" class="hidden">
+      <div class="card" style="border:2px solid var(--gold)">
+        <div class="card-h"><h2>📥 <span data-t="allTitle"></span></h2><span class="muted" data-t="allHint"></span></div>
+        <div class="row">
+          <div><label data-t="period"></label><select id="gaPer">
+            <option value="today" data-t="pToday"></option><option value="yest" data-t="pYest"></option><option value="week" data-t="pWeek"></option>
+            <option value="month" selected data-t="pMonth"></option><option value="prev" data-t="pPrev"></option><option value="year" data-t="pYear"></option>
+            <option value="all" data-t="pAll"></option><option value="custom" data-t="pCustom"></option></select></div>
+          <div><label data-t="from"></label><input type="date" id="gaFrom"></div>
+          <div><label data-t="to"></label><input type="date" id="gaTo"></div>
+          <div><button class="btn gold" id="bGetAll" style="padding:13px 22px;font-size:16px" data-t="allBtn"></button></div>
+        </div>
+        <div id="gaProg" class="muted" style="margin-top:10px"></div>
+      </div>
       <div class="share"><b>🔗 <span data-t="linkFor"></span>:</b><code class="shareUrl"></code><button class="btn sm gold bShare" data-t="copy"></button></div>
       <div class="card">
         <div class="row">
@@ -503,7 +516,9 @@ const I18N = {
 ru:{lgSub:"Учёт заявок на подключение по всем офисам — в одном месте.",lgP1:"Каждый офис входит под своим логином",lgP2:"Вносит заявки: ID, вид, сотрудник, карта",lgP3:"Руководитель видит сводку по всем 10 офисам",
  login:"Вход",loginSub:"Введите логин и пароль, которые выдал руководитель.",lLogin:"Логин",lPass:"Пароль",show:"показать",hide:"скрыть",enter:"Войти",
  loginHint:"Не входит? Проверьте раскладку клавиатуры. Забыли пароль — обратитесь к руководителю.",appSub:"Заявки на подключение",logout:"Выйти",
- pSum:"Сводка",pAll:"Все заявки",pEntry:"Внести заявку",pDup:"Совпадения карт",pCtrl:"Контроль",pAna:"Аналитика",pPlan:"План",pTg:"Telegram",autoSync:"Автообновление из Битрикса каждые 10 минут (пока сайт открыт)",autoLast:"последнее:",
+ pSum:"Сводка",pAll:"Все заявки",pEntry:"Внести заявку",pDup:"Совпадения карт",allTitle:"Получить всё одной кнопкой",allHint:"Обновит данные из Битрикса и скачает один Excel со всей информацией",allBtn:"📥 Получить всё",pYear:"Этот год",pAll:"Всё время",
+ gaSync:"1/3 Обновляю данные из Битрикса…",gaSyncOld:"1/3 Загружаю из Битрикса заявки за выбранный период (может занять несколько минут)…",gaCollect:"2/3 Собираю информацию…",gaBuild:"3/3 Создаю Excel…",gaDone:"✓ Готово, файл скачан",gaNoHook:"(вебхук Битрикса не указан — данные Битрикса без обновления)",
+ pCtrl:"Контроль",pAna:"Аналитика",pPlan:"План",pTg:"Telegram",autoSync:"Автообновление из Битрикса каждые 10 минут (пока сайт открыт)",autoLast:"последнее:",
  overTitle:"Просроченные заявки Битрикса",overDays:"Дольше, дней",days:"дн.",overSite:"Незавершённые заявки офисов (сайт) дольше 3 дней",overAll:"Все стадии",
  matchTitle:"Сверка: заявки сайта ↔ Битрикс",matchHint:"Сравнение заявок, внесённых офисами на сайте, со сделками Битрикса по ID и номеру карты.",
  mOk:"✓ Совпало по ID",mCard:"✓ Найдено по карте",mDiff:"⚠ Карта отличается",mNone:"✗ Нет в Битриксе",inBx:"В Битриксе",
@@ -545,7 +560,9 @@ ru:{lgSub:"Учёт заявок на подключение по всем оф�
 tj:{lgSub:"Ҳисоби дархостҳои пайвастшавӣ дар ҳамаи офисҳо — дар як ҷо.",lgP1:"Ҳар офис бо логини худ ворид мешавад",lgP2:"Дархостҳоро сабт мекунад: ID, намуд, корманд, карта",lgP3:"Роҳбар ҷамъбасти ҳамаи 10 офисро мебинад",
  login:"Воридшавӣ",loginSub:"Логин ва рамзеро, ки роҳбар додааст, ворид кунед.",lLogin:"Логин",lPass:"Рамз",show:"нишон додан",hide:"пинҳон",enter:"Ворид шудан",
  loginHint:"Ворид намешавад? Забони клавиатураро санҷед. Рамзро фаромӯш кардед — ба роҳбар муроҷиат кунед.",appSub:"Дархостҳои пайвастшавӣ",logout:"Баромад",
- pSum:"Ҷамъбаст",pAll:"Ҳамаи дархостҳо",pEntry:"Сабти дархост",pDup:"Кортҳои такрорӣ",pCtrl:"Назорат",pAna:"Таҳлил",pPlan:"Нақша",pTg:"Telegram",autoSync:"Навсозии худкор аз Битрикс ҳар 10 дақиқа (то сомона кушода аст)",autoLast:"охирин:",
+ pSum:"Ҷамъбаст",pAll:"Ҳамаи дархостҳо",pEntry:"Сабти дархост",pDup:"Кортҳои такрорӣ",allTitle:"Ҳама чиз бо як тугма",allHint:"Маълумотро аз Битрикс нав мекунад ва як Excel бо ҳама маълумот боргирӣ мекунад",allBtn:"📥 Гирифтани ҳама",pYear:"Ҳамин сол",pAll:"Тамоми вақт",
+ gaSync:"1/3 Навсозӣ аз Битрикс…",gaSyncOld:"1/3 Боргирии дархостҳо аз Битрикс барои давраи интихобшуда (чанд дақиқа)…",gaCollect:"2/3 Ҷамъоварии маълумот…",gaBuild:"3/3 Сохтани Excel…",gaDone:"✓ Тайёр, файл боргирӣ шуд",gaNoHook:"(вебхуки Битрикс нест — маълумоти Битрикс нав нашуд)",
+ pCtrl:"Назорат",pAna:"Таҳлил",pPlan:"Нақша",pTg:"Telegram",autoSync:"Навсозии худкор аз Битрикс ҳар 10 дақиқа (то сомона кушода аст)",autoLast:"охирин:",
  overTitle:"Дархостҳои мӯҳлатгузаштаи Битрикс",overDays:"Зиёда аз, рӯз",days:"рӯз",overSite:"Дархостҳои анҷомнаёфтаи офисҳо (сомона) зиёда аз 3 рӯз",overAll:"Ҳамаи марҳилаҳо",
  matchTitle:"Муқоиса: дархостҳои сомона ↔ Битрикс",matchHint:"Муқоисаи дархостҳои офисҳо дар сомона бо дархостҳои Битрикс аз рӯи ID ва рақами карта.",
  mOk:"✓ Аз рӯи ID мувофиқ",mCard:"✓ Аз рӯи карта ёфт шуд",mDiff:"⚠ Карта фарқ мекунад",mNone:"✗ Дар Битрикс нест",inBx:"Дар Битрикс",
@@ -692,7 +709,7 @@ async function start(){
   setPeriod(); $("aFrom").value = today(-6); $("aTo").value = today();
   applyLang(); resetForm();
   CUR = admin ? "tSum" : "tEntry";
-  if(admin){ await loadDups(true); setupAuto(); }
+  if(admin){ await loadDups(true); setupAuto(); gaPeriod(); }
   buildNav(); show(CUR);
 }
 function show(tab){
@@ -974,7 +991,7 @@ async function bxSyncRun(auto){
       filter = {CATEGORY_ID:0, ">=DATE_MODIFY": new Date(new Date(info.synced).getTime() - 2*3600e3).toISOString(), ">=DATE_CREATE": new Date(new Date(info.min).getTime()).toISOString()}; }
     const sel = ["ID","DATE_CREATE","DATE_MODIFY","CREATED_BY_ID","ASSIGNED_BY_ID","STAGE_ID","UF_CRM_1668506017943","UF_CRM_61023CE5BF6DE","UF_CRM_61023CE5D6889","UF_CRM_6108E2BAD662A","UF_CRM_1656408121143","UF_CRM_1627497247","UF_CRM_1656329392047","UF_CRM_1660908629034","UF_CRM_1663229579353"];
     const D = []; let start = 0;
-    for(let g = 0; g < 400; g++){ const j = await call("crm.deal.list", {filter, select:sel, order:{ID:"ASC"}, start});
+    for(let g = 0; g < 3000; g++){ const j = await call("crm.deal.list", {filter, select:sel, order:{ID:"ASC"}, start});
       D.push(...j.result); prog.textContent = "… " + D.length + (j.total ? " / " + j.total : ""); if(j.next === undefined) break; start = j.next; }
     let n = 0;
     if(D.length){
@@ -1016,6 +1033,112 @@ $("bBxXlsx").onclick = async () => {
     XLSX.utils.book_append_sheet(wb, XLSX.utils.aoa_to_sheet(d), "Кортҳои такрорӣ");
     XLSX.writeFile(wb, `Bitrix_${$("bxFrom").value}_${$("bxTo").value}.xlsx`);
   }catch(e){ alert(e.message); }
+};
+
+/* ================= ПОЛУЧИТЬ ВСЁ ================= */
+function gaPeriod(){
+  const p = $("gaPer").value, td = today(); let f = td, to = td;
+  if(p==="yest"){ f = to = today(-1); } if(p==="week"){ f = today(-6); } if(p==="month"){ f = td.slice(0,8)+"01"; }
+  if(p==="prev"){ const [y,m] = td.split("-").map(Number); const py = m===1?y-1:y, pm = m===1?12:m-1; f = `${py}-${String(pm).padStart(2,"0")}-01`; to = new Date(Date.UTC(py,pm,0)).toISOString().slice(0,10); }
+  if(p==="year"){ f = td.slice(0,4)+"-01-01"; } if(p==="all"){ f = "2021-01-01"; }
+  if(p!=="custom"){ $("gaFrom").value = f; $("gaTo").value = to; }
+}
+$("gaPer").onchange = gaPeriod; $("gaFrom").onchange = $("gaTo").onchange = () => $("gaPer").value = "custom";
+$("bGetAll").onclick = async () => {
+  const B = $("bGetAll"), P = $("gaProg"), f = $("gaFrom").value, to = $("gaTo").value; if(!f || !to) return;
+  B.disabled = true; let note = "";
+  try{
+    // 1. Битрикс
+    const hook = ($("bxHook").value || "").trim() || await rpc("ofs_kv_get",{p_token:tk(), p_k:"bx_hook"}).catch(() => "");
+    if(hook){
+      if(!$("bxHook").value) $("bxHook").value = hook;
+      const info = await rpc("ofs_bx_info",{p_token:tk()});
+      if(!info || !info.min || f < tdDate(info.min)){ P.textContent = t("gaSyncOld"); $("bxSyncFrom").value = f; await bxSyncRun(false); }
+      else { P.textContent = t("gaSync"); await bxSyncRun(true); }
+      if(String($("bxProg").textContent).startsWith("⚠")) note = " " + $("bxProg").textContent;
+    } else note = " " + t("gaNoHook");
+    // 2. данные
+    P.textContent = t("gaCollect") + note;
+    const len0 = Math.round((new Date(to)-new Date(f))/864e5)+1, pf0 = new Date(new Date(f).getTime()-len0*864e5).toISOString().slice(0,10);
+    ALLBX = null;
+    const [bxAll, site, match, dups] = await Promise.all([rpc("ofs_bx_range",{p_token:tk(), p_from:pf0, p_to:to}), rpc("ofs_conn_get",{p_token:tk(), p_from:f, p_to:to}),
+      rpc("ofs_conn_match",{p_token:tk(), p_from:f, p_to:to}), rpc("ofs_bx_dups",{p_token:tk()})]);
+    await loadXLSX();
+    P.textContent = t("gaBuild") + note;
+    const inP = d => d && d >= f && d <= to;
+    const created = bxAll.filter(r => inP(tdDate(r.created_at)));
+    const fin = bxAll.filter(r => r.done_at && (r.status==="done"||r.status==="cancel") && inP(tdDate(r.done_at)));
+    const dn = fin.filter(r => r.status==="done"), cn = fin.filter(r => r.status==="cancel");
+    const open = bxAll.filter(r => r.status==="new"||r.status==="work");
+    const over = open.filter(r => Date.now() - new Date(r.created_at) > 3*864e5).sort((a,b) => new Date(a.created_at)-new Date(b.created_at));
+    const avg = rs => rs.length ? durTxt(rs.reduce((a,r)=>a+(new Date(r.done_at)-new Date(r.created_at)),0)/rs.length) : "—";
+    const len = Math.round((new Date(to)-new Date(f))/864e5)+1, pf = new Date(new Date(f).getTime()-len*864e5).toISOString().slice(0,10), pt = new Date(new Date(f).getTime()-864e5).toISOString().slice(0,10);
+    const pC = bxAll.filter(r => { const d = tdDate(r.created_at); return d >= pf && d <= pt; }).length, pD = bxAll.filter(r => r.status==="done" && r.done_at && tdDate(r.done_at) >= pf && tdDate(r.done_at) <= pt).length;
+    const pct = (a,b) => b ? Math.round((a-b)/b*100) + "%" : "—";
+    const wb = XLSX.utils.book_new();
+    const add = (name, aoa, cols) => { const ws = XLSX.utils.aoa_to_sheet(aoa); if(cols) ws["!cols"] = cols.map(w => ({wch:w})); XLSX.utils.book_append_sheet(wb, ws, name.slice(0,31)); };
+    const STT = {new:"Нав",work:"Дар кор",done:"Анҷом ёфт",cancel:"Бекор шуд"};
+    // Сводка
+    const byStage = {}; open.forEach(r => byStage[r.stage_name] = (byStage[r.stage_name]||0)+1);
+    const regs = [...new Set(bxAll.map(r => r.region||"—"))].sort();
+    add("Ҷамъбаст", [["Марказҳои Хизматрасонӣ — ҳисоботи умумӣ"], [`Давра: ${dRu(f)} – ${dRu(to)}`, "", `Сохта шуд: ${dt(new Date().toISOString())}`], [],
+      ["БИТРИКС · ПОДКЛЮЧЕНИЕ", "Шумора", "Давраи гузашта", "Тағйир"],
+      ["Дархостҳои нав (сохта шуд)", created.length, pC, pct(created.length, pC)], ["Пайваст шуд (Выполнено)", dn.length, pD, pct(dn.length, pD)], ["Бекор шуд (Отменено)", cn.length],
+      ["% бекоркунӣ", fin.length ? Math.round(cn.length/fin.length*100) + "%" : "0%"], ["Вақти миёнаи пайвастшавӣ", avg(dn)],
+      ["Ҳоло кушода (ҳамагӣ)", open.length], ["Аз 3 рӯз зиёд кушода", over.length], [],
+      ["КУШОДА АЗ РӮИ МАРҲИЛА", "Шумора"], ...Object.entries(byStage).sort((a,b)=>b[1]-a[1]), [],
+      ["АЗ РӮИ МИНТАҚА", "Сохта шуд", "Пайваст шуд", "Бекор шуд", "Кушода", "Аз 3 рӯз зиёд", "Вақти миёна"],
+      ...regs.map(g => [g, created.filter(r=>(r.region||"—")===g).length, dn.filter(r=>(r.region||"—")===g).length, cn.filter(r=>(r.region||"—")===g).length,
+        open.filter(r=>(r.region||"—")===g).length, over.filter(r=>(r.region||"—")===g).length, avg(dn.filter(r=>(r.region||"—")===g))]), [],
+      ["ОФИСҲО (СОМОНА)", "Дархост", "Бе карта", "Анҷом ёфт", "Бекор шуд"],
+      ...OFFICES.map(o => { const rs = site.filter(r => r.office_id === o.id); return [o.name, rs.length, rs.filter(r=>!r.card).length, rs.filter(r=>r.status==="done").length, rs.filter(r=>r.status==="cancel").length]; }),
+      ["Ҳамагӣ", site.length, site.filter(r=>!r.card).length, site.filter(r=>r.status==="done").length, site.filter(r=>r.status==="cancel").length]], [34,14,16,12,12,14,14]);
+    // Битрикс — все заявки периода
+    const ord = [...created].sort((a,b) => new Date(a.created_at)-new Date(b.created_at));
+    add("Битрикс", [["№","ID","Қабул шуд","Марҳила","Ҳолат","Анҷом/бекор","Давомнокӣ","Рақами карта","Сохт","Масъул","Устои минтақавӣ","Минтақа","Тариф","Сабаби бекоркунӣ"],
+      ...ord.map((r,i) => [i+1, +r.id, dt(r.created_at), r.stage_name, STT[r.status], r.done_at && r.status!=="work" && r.status!=="new" ? dt(r.done_at) : "", r.status==="done" && r.done_at ? durTxt(new Date(r.done_at)-new Date(r.created_at)) : "", r.card, r.created_by, r.assigned, r.master, r.region, r.tariff, r.cancel_reason])],
+      [6,9,16,22,11,16,12,16,22,22,22,16,16,30]);
+    // Просроченные
+    add("Мӯҳлатгузашта (>3 рӯз)", [["Рӯз","Қабул шуд","ID","Марҳила","Минтақа","Устои минтақавӣ","Масъул","Сохт","Карта"],
+      ...over.map(r => [Math.floor((Date.now()-new Date(r.created_at))/864e5), dt(r.created_at), +r.id, r.stage_name, r.region, r.master, r.assigned, r.created_by, r.card])], [6,16,9,22,16,22,22,22,16]);
+    // Повторяющиеся карты (группы, где хотя бы одна заявка в периоде)
+    const g = new Map(); dups.forEach(r => { if(!g.has(r.k)) g.set(r.k, []); g.get(r.k).push(r); });
+    const dd = [["Рақами карта","№","Қабул шуд","ID","Сохт","Минтақа","Марҳила",""]];
+    g.forEach(l => { if(!l.some(r => inP(tdDate(r.created_at)))) return; l.sort((a,b) => new Date(a.created_at)-new Date(b.created_at));
+      l.forEach((r,i) => dd.push([r.k, i+1, dt(r.created_at), +r.id, r.created_by, r.region, r.stage_name, i===0 ? "АВВАЛИН" : "Такрор"])); dd.push([]); });
+    add("Кортҳои такрорӣ", dd, [16,4,16,9,22,16,22,10]);
+    // Рейтинг
+    const rate = key => { const m = new Map(); const a = (k, fn) => { k = k||"—"; if(!m.has(k)) m.set(k, {c:0,d:0,x:0,dur:0}); fn(m.get(k)); };
+      created.forEach(r => a(r[key], o => o.c++)); dn.forEach(r => a(r[key], o => { o.d++; o.dur += new Date(r.done_at)-new Date(r.created_at); })); cn.forEach(r => a(r[key], o => o.x++));
+      return [...m.entries()].sort((x,y) => (y[1].d-x[1].d)||(y[1].c-x[1].c)).map(([k,o],i) => [i+1, k, o.c, o.d, o.x, (o.d+o.x) ? Math.round(o.x/(o.d+o.x)*100)+"%" : "0%", o.d ? durTxt(o.dur/o.d) : "—"]); };
+    const rh = n => [[], [n], ["#","Ном","Сохта шуд","Пайваст шуд","Бекор шуд","% бекор","Вақти миёна"]];
+    add("Рейтинг", [...rh("КӢ ДАРХОСТ МЕСОЗАД").slice(1), ...rate("created_by"), ...rh("УСТОҲО"), ...rate("master"), ...rh("МИНТАҚАҲО"), ...rate("region")], [5,28,12,12,12,10,12]);
+    // Причины отмен
+    const rs = {}; cn.forEach(r => (r.cancel_reason||"—").split(/;\s*/).filter(Boolean).forEach(x => { x = x.trim()||"—"; const k = x + "||" + (r.region||"—"); rs[k] = (rs[k]||0)+1; }));
+    const rsn = {}; Object.entries(rs).forEach(([k,v]) => { const [a,b] = k.split("||"); rsn[a] = rsn[a]||{t:0}; rsn[a].t += v; rsn[a][b] = v; });
+    add("Сабабҳои бекоркунӣ", [["Сабаб","Ҳамагӣ",...regs], ...Object.entries(rsn).sort((a,b)=>b[1].t-a[1].t).map(([k,o]) => [k, o.t, ...regs.map(x => o[x]||"")])], [40,10,...regs.map(()=>12)]);
+    // План по месяцам периода (до 12)
+    const months = []; for(let d = new Date(f.slice(0,7)+"-01"); d <= new Date(to) && months.length < 12; d = new Date(d.getFullYear(), d.getMonth()+1, 1)) months.push(`${d.getFullYear()}-${String(d.getMonth()+1).padStart(2,"0")}`);
+    const pl = [["Моҳ","Навъ","Ном","Нақша","Факт","%"]];
+    for(const mo of months){ const plans = await rpc("ofs_plan_get",{p_token:tk(), p_month:mo}); if(!plans.length) continue;
+      const [y,m] = mo.split("-").map(Number), last = mo + "-" + String(new Date(y,m,0).getDate()).padStart(2,"0");
+      const siteMo = await rpc("ofs_conn_get",{p_token:tk(), p_from:mo+"-01", p_to:last});
+      plans.forEach(p => { const fact = p.scope === "region" ? bxAll.filter(r => r.region===p.key && r.status==="done" && r.done_at && tdDate(r.done_at).slice(0,7)===mo).length
+        : siteMo.filter(r => (OFFICES.find(o => o.id===r.office_id)||{}).name === p.key).length;
+        pl.push([mo, p.scope==="region" ? "Минтақа (Битрикс)" : "Офис (сомона)", p.key, p.target, fact, Math.round(fact/p.target*100)+"%"]); }); }
+    if(pl.length === 1) pl.push(["—"]);
+    add("Нақша", pl, [10,18,22,10,10,8]);
+    // Заявки офисов и сверка
+    add("Дархостҳои офисҳо", [["Қабул шуд","Сана","Офис","ID дархост","Ҳолат","Рақами карта","Карта илова шуд","Намуд","Пардохт","Маблағ","Ному насаб","Тюнер","Шарҳ","Сабаби бекор"],
+      ...[...site].sort((a,b) => new Date(a.created_at)-new Date(b.created_at)).map(r => [dt(r.created_at), dRu(r.cdate), r.office_name, r.req_id, STT[r.status]||r.status, r.card||"—", r.card_at ? dt(r.card_at) : "", r.tariff, r.period, +r.amount||0, r.employee, r.tuner?"ҳа":"", r.note, r.cancel_reason||""])],
+      [16,10,14,14,11,16,16,11,9,9,24,6,24,20]);
+    const V = r => r.bx_id ? ((String(r.card||"").replace(/\D/g,"") && r.bx_card && !String(r.bx_card).replace(/\s/g,"").includes(String(r.card).replace(/\D/g,""))) ? "Карта фарқ мекунад" : "Аз рӯи ID мувофиқ") : ((r.bx_by_card||[]).length ? "Аз рӯи карта ёфт шуд" : "Дар Битрикс нест");
+    add("Муқоиса бо Битрикс", [["Қабул шуд","Офис","ID дархост","Карта","Натиҷа","ID дар Битрикс","Марҳила дар Битрикс","Карта дар Битрикс"],
+      ...match.map(r => [dt(r.created_at), r.office_name, r.req_id, r.card||"—", V(r), r.bx_id || (r.bx_by_card||[]).map(b => b.id).join(", "), r.bx_stage || (r.bx_by_card||[]).map(b => b.stage).join(", "), r.bx_card||""])], [16,14,14,16,20,16,22,16]);
+    XLSX.writeFile(wb, `Markazho_hama_${f}_${to}.xlsx`);
+    P.textContent = t("gaDone") + note;
+  }catch(e){ P.textContent = "⚠ " + e.message; }
+  B.disabled = false;
 };
 
 /* ================= ОБЩЕЕ ДЛЯ АНАЛИТИКИ ================= */
