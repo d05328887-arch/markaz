@@ -158,6 +158,13 @@ tfoot td{font-weight:800;background:var(--pri-l);border-bottom:0}
 .stabs select{width:auto;margin-left:auto;padding:7px 10px;font-size:13px}
 .ord{font-weight:800;color:var(--mut)}
 .hist{display:grid;gap:8px}.hist div{display:flex;gap:10px;align-items:center;font-size:14px;border-bottom:1px solid var(--ln);padding-bottom:8px}
+body.viewer .adm{display:none!important}
+.stars{display:inline-flex;gap:2px;cursor:pointer;color:var(--gold);font-size:16px;letter-spacing:1px;white-space:nowrap}
+.stars .off{color:var(--ln)}
+.qbtn{background:var(--blue-l);color:var(--blue);border:1px dashed var(--blue);border-radius:8px;padding:3px 8px;font-size:12px;font-weight:700;cursor:pointer;margin-top:4px;display:inline-block}
+.qpick{display:flex;gap:6px;margin:10px 0}.qpick button{font-size:30px;border:0;background:none;cursor:pointer;color:var(--ln);padding:0 2px}.qpick button.on{color:var(--gold)}
+#map{height:520px;border-radius:12px;overflow:hidden;border:1px solid var(--ln)}
+.low{background:var(--red-l);color:var(--red);font-weight:800}
 .mono{font-family:ui-monospace,Consolas,Menlo,monospace}
 .editing{box-shadow:0 0 0 3px var(--gold),var(--sh)}
 .days{display:flex;gap:8px;flex-wrap:wrap;margin-bottom:12px}
@@ -250,6 +257,11 @@ tr.firstrow td{background:var(--pri-l)!important}
         <div class="card-h"><h2>⏳ <span data-t="waitTitle"></span> · <span id="waitCnt"></span></h2><span class="muted" data-t="waitHint"></span></div>
         <div class="wlist" id="waitList"></div>
       </div>
+      <div class="card low hidden" id="lowStock" style="padding:14px 18px"></div>
+      <div class="card wait hidden" id="qBox">
+        <div class="card-h"><h2>☎️ <span data-t="qWaitTitle"></span> · <span id="qCnt"></span></h2><span class="muted" data-t="qWaitHint"></span></div>
+        <div class="wlist" id="qList"></div>
+      </div>
       <div class="entry">
         <form class="card" id="fConn" style="margin:0">
           <div class="card-h"><h2 id="fTitle"></h2><button type="button" class="btn ghost sm hidden" id="bCancel" data-t="cancelEdit"></button></div>
@@ -297,7 +309,7 @@ tr.firstrow td{background:var(--pri-l)!important}
           <div><label data-t="period"></label><select id="gaPer">
             <option value="today" data-t="pToday"></option><option value="yest" data-t="pYest"></option><option value="week" data-t="pWeek"></option>
             <option value="month" selected data-t="pMonth"></option><option value="prev" data-t="pPrev"></option><option value="year" data-t="pYear"></option>
-            <option value="all" data-t="pAll"></option><option value="custom" data-t="pCustom"></option></select></div>
+            <option value="all" data-t="pAllTime"></option><option value="custom" data-t="pCustom"></option></select></div>
           <div><label data-t="from"></label><input type="date" id="gaFrom"></div>
           <div><label data-t="to"></label><input type="date" id="gaTo"></div>
           <div><button class="btn gold" id="bGetAll" style="padding:13px 22px;font-size:16px" data-t="allBtn"></button></div>
@@ -355,7 +367,7 @@ tr.firstrow td{background:var(--pri-l)!important}
 
     <!-- Битрикс -->
     <section id="tBx" class="hidden">
-      <div class="card">
+      <div class="card adm">
         <div class="card-h"><h2>🔗 Битрикс · «Подключение»</h2><span class="muted" id="bxInfo"></span></div>
         <div class="row">
           <div style="flex:2;min-width:260px"><label data-t="bxHook"></label><input id="bxHook" type="password" autocomplete="off" placeholder="https://bitrix.ant.tj/rest/…/…/"></div>
@@ -384,6 +396,7 @@ tr.firstrow td{background:var(--pri-l)!important}
 
     <!-- Контроль -->
     <section id="tCtrl" class="hidden">
+      <div class="card" style="padding:14px 20px"><label class="chk" style="padding:0"><input type="checkbox" id="ntOn"><span>🔔 <span data-t="ntOn"></span></span></label><span class="muted" data-t="ntHint"></span></div>
       <div class="card">
         <div class="card-h"><h2>⏰ <span data-t="overTitle"></span></h2>
           <div class="row"><div><label data-t="overDays"></label><select id="ovDays"><option>1</option><option>2</option><option selected>3</option><option>5</option><option>7</option><option>14</option></select></div>
@@ -392,11 +405,11 @@ tr.firstrow td{background:var(--pri-l)!important}
         <div class="kpis" id="ovKpis"></div>
         <div class="tw"><table id="ovT"></table></div>
       </div>
-      <div class="card">
+      <div class="card adm">
         <h2>🏢 <span data-t="overSite"></span></h2>
         <div class="tw"><table id="ovSite"></table></div>
       </div>
-      <div class="card">
+      <div class="card adm">
         <div class="card-h"><h2>🔍 <span data-t="matchTitle"></span></h2>
           <div class="row"><div><label data-t="from"></label><input type="date" id="mtFrom"></div><div><label data-t="to"></label><input type="date" id="mtTo"></div><div><button class="btn" id="bMt" data-t="showBtn"></button></div></div></div>
         <p class="muted" style="margin-top:-6px" data-t="matchHint"></p>
@@ -418,7 +431,7 @@ tr.firstrow td{background:var(--pri-l)!important}
       <div class="kpis" id="anKpis"></div>
       <div class="card"><h2>📈 <span data-t="chartDays"></span></h2><div style="height:320px"><canvas id="chDays"></canvas></div></div>
       <div class="card"><h2>📊 <span data-t="chartRegions"></span></h2><div style="height:320px"><canvas id="chReg"></canvas></div></div>
-      <div class="card"><div class="card-h"><h2>🏆 <span data-t="rating"></span></h2><div class="stabs" id="rtTabs" style="margin:0"></div></div><div class="tw"><table id="rtT"></table></div></div>
+      <div class="card"><div class="card-h"><h2>🏆 <span data-t="rating"></span></h2><div class="stabs" id="rtTabs" style="margin:0"></div></div><div class="tw"><table id="rtT"></table></div><p class="muted" style="margin:8px 0 0" data-t="rtClick"></p><div id="rtDetail" style="margin-top:14px"></div></div>
       <div class="card"><h2>🚫 <span data-t="reasonsTitle"></span></h2><div style="height:300px"><canvas id="chRsn"></canvas></div><div class="tw" style="margin-top:14px"><table id="rsT"></table></div></div>
     </section>
 
@@ -448,6 +461,61 @@ tr.firstrow td{background:var(--pri-l)!important}
       </div>
     </section>
 
+    <!-- Карта -->
+    <section id="tMap" class="hidden">
+      <div class="card">
+        <div class="row">
+          <div><label data-t="from"></label><input type="date" id="mpFrom"></div>
+          <div><label data-t="to"></label><input type="date" id="mpTo"></div>
+          <div><label data-t="mpShow"></label><select id="mpWhat"><option value="created" data-t="created2"></option><option value="open" data-t="open2"></option><option value="over" data-t="mpOver"></option><option value="done" data-t="done2"></option><option value="cancel" data-t="cancel2"></option></select></div>
+          <div><button class="btn" id="bMp" data-t="showBtn"></button></div>
+        </div>
+      </div>
+      <div class="card"><div id="map"></div><p class="muted" style="margin:10px 0 0" data-t="mpHint"></p></div>
+      <div class="card"><h2>🏘 <span data-t="mpJamoat"></span></h2><div class="tw"><table id="mpT"></table></div></div>
+    </section>
+
+    <!-- Оборудование -->
+    <section id="tStock" class="hidden">
+      <div class="card">
+        <h2>📦 <span data-t="stkTitle"></span></h2>
+        <p class="muted" style="margin-top:-6px" data-t="stkHint"></p>
+        <div class="tw"><table id="stkT"></table></div>
+      </div>
+      <div class="card">
+        <h2 id="stkFormT"></h2>
+        <form class="row" id="fStk">
+          <div class="adminOnly"><label data-t="office"></label><select id="skOffice"></select></div>
+          <div class="adminOnly"><label data-t="stkKind"></label><select id="skKind"><option value="issue" data-t="stkIssue"></option><option value="return" data-t="stkReturn"></option><option value="writeoff" data-t="stkWriteoff"></option></select></div>
+          <div><label data-t="stkItem"></label><input id="skItem" list="itemList" required value="Приставка"></div>
+          <div style="max-width:110px"><label data-t="stkQty"></label><input type="number" id="skQty" min="1" value="1" required></div>
+          <div style="flex:1"><label data-t="note"></label><input id="skNote" maxlength="300"></div>
+          <div><button class="btn" data-t="save"></button></div>
+        </form>
+        <div id="skMsg"></div>
+      </div>
+      <div class="card"><h2>🕓 <span data-t="stkHist"></span></h2><div class="tw"><table id="stkH"></table></div></div>
+    </section>
+
+    <!-- Журнал -->
+    <section id="tLog" class="hidden">
+      <div class="card">
+        <div class="row">
+          <div><label data-t="from"></label><input type="date" id="lgFrom"></div>
+          <div><label data-t="to"></label><input type="date" id="lgTo"></div>
+          <div><label data-t="lgWho"></label><select id="lgWho"></select></div>
+          <div><label data-t="lgType"></label><select id="lgType"></select></div>
+          <div><button class="btn" id="bLg" data-t="showBtn"></button></div>
+        </div>
+      </div>
+      <div class="card"><h2>📝 <span data-t="pLog"></span> · <span id="lgCnt"></span></h2><div class="tw"><table id="lgT"></table></div></div>
+      <div class="card">
+        <div class="card-h"><h2>💾 <span data-t="bkTitle"></span></h2><button class="btn gold" id="bBkNow" data-t="bkNow"></button></div>
+        <p class="muted" style="margin-top:-6px" data-t="bkHint"></p>
+        <div class="tw"><table id="bkT"></table></div>
+      </div>
+    </section>
+
     <!-- Сотрудники -->
     <section id="tStaff" class="hidden">
       <div class="card">
@@ -471,12 +539,34 @@ tr.firstrow td{background:var(--pri-l)!important}
         <p class="muted" style="margin-top:-6px" data-t="usersHint"></p>
         <div class="tw"><table id="tUsersT"></table></div>
       </div>
+      <div class="card">
+        <h2>👁 <span data-t="vwTitle"></span></h2>
+        <p class="muted" style="margin-top:-6px" data-t="vwHint"></p>
+        <form class="row" id="fVw" style="margin-bottom:14px">
+          <div style="flex:1"><label data-t="vwName"></label><input id="vwName" required></div>
+          <div><label data-t="region"></label><select id="vwReg" required></select></div>
+          <div><label data-t="lLogin"></label><input id="vwLogin" required minlength="3"></div>
+          <div><label data-t="lPass"></label><input id="vwPass" required minlength="6"></div>
+          <div><button class="btn" data-t="addEmp"></button></div>
+        </form>
+        <div id="vwMsg"></div><div id="vwOut" class="hidden"><div class="cred" id="vwCred"></div><div class="row" style="margin-top:8px"><button type="button" class="btn sec sm" id="bVwCopy" data-t="copy"></button><a class="btn sec sm" id="bVwWa" target="_blank" data-t="sendWa"></a></div></div>
+        <div class="tw" style="margin-top:12px"><table id="vwT"></table></div>
+      </div>
     </section>
     </main>
   </div>
 </div>
 
 <datalist id="empList"></datalist>
+<datalist id="itemList"><option value="Приставка"><option value="Карта"><option value="Антенна"><option value="Кабель"><option value="Пульт"></datalist>
+
+<div class="modal hidden" id="mQ">
+  <div class="card"><h2>☎️ <span data-t="qTitle"></span></h2><p class="muted" id="mqInfo" style="margin-top:-6px"></p>
+    <div class="qpick" id="mqStars"></div>
+    <div class="fld"><label data-t="note"></label><input id="mqComment" maxlength="500"></div>
+    <div class="row"><button class="btn" id="bQSave" data-t="save"></button><button class="btn ghost" id="bQClear" data-t="qClear"></button><button class="btn ghost" id="bQClose" data-t="cancel"></button></div>
+    <div id="mqMsg"></div></div>
+</div>
 
 <div class="modal hidden" id="mCred">
   <form class="card" id="fCred">
@@ -516,7 +606,17 @@ const I18N = {
 ru:{lgSub:"Учёт заявок на подключение по всем офисам — в одном месте.",lgP1:"Каждый офис входит под своим логином",lgP2:"Вносит заявки: ID, вид, сотрудник, карта",lgP3:"Руководитель видит сводку по всем 10 офисам",
  login:"Вход",loginSub:"Введите логин и пароль, которые выдал руководитель.",lLogin:"Логин",lPass:"Пароль",show:"показать",hide:"скрыть",enter:"Войти",
  loginHint:"Не входит? Проверьте раскладку клавиатуры. Забыли пароль — обратитесь к руководителю.",appSub:"Заявки на подключение",logout:"Выйти",
- pSum:"Сводка",pAll:"Все заявки",pEntry:"Внести заявку",pDup:"Совпадения карт",allTitle:"Получить всё одной кнопкой",allHint:"Обновит данные из Битрикса и скачает один Excel со всей информацией",allBtn:"📥 Получить всё",pYear:"Этот год",pAll:"Всё время",
+ pSum:"Сводка",pAll:"Все заявки",pEntry:"Внести заявку",pDup:"Совпадения карт",rtClick:"👆 Нажмите на строку, чтобы увидеть все заявки этого человека: ID, когда создана и процесс работы.",rtDetT:"Заявки",procBtn:"Процесс",procT:"Процесс работы заявки",procNow:"сейчас",procNoHook:"Подробная история стадий доступна руководителю при подключённом вебхуке Битрикса.",visitH:"Выезд",finishedH:"Завершена / отменена",
+ pMap:"Карта",pStock:"Оборудование",pLog:"Журнал",viewerR:"Руководитель региона",
+ ntOn:"Уведомления на этом устройстве",ntHint:"Сообщит, когда появятся новые просроченные заявки или повторяющиеся карты (пока сайт или приложение открыто).",ntOver:"Новые просроченные заявки",ntDup:"Новые повторяющиеся карты",ntDenied:"Браузер запретил уведомления — разрешите их в настройках сайта (значок 🔒 слева от адреса).",
+ mpShow:"Показать",mpOver:"Просроченные (>3 дн.)",mpHint:"Размер круга — количество заявок, цвет — доля просроченных (зелёный → красный). Нажмите на круг, чтобы увидеть цифры. Джамоаты появятся после следующего обновления из Битрикса.",mpJamoat:"По регионам и джамоатам",jamoat:"Джамоат",
+ stkTitle:"Остатки оборудования по офисам",stkHint:"Остаток = выдано − возвращено − списано − использовано. «Приставка» списывается за каждую заявку (кроме отменённых), «Карта» — за заявку с номером карты. Красным — осталось 5 и меньше.",
+ stkKind:"Действие",stkIssue:"Выдать офису",stkReturn:"Вернуть на склад",stkWriteoff:"Списать (брак/потеря)",stkItem:"Оборудование",stkQty:"Кол-во",stkIssued:"Выдано",stkUsed:"Использовано",stkReturned:"Возвращено",stkWrote:"Списано",stkLeft:"Остаток",stkHist:"Движение оборудования",stkFormAdmin:"Выдать / вернуть / списать",stkFormOffice:"Списать оборудование (брак, потеря)",stkLow:"⚠ Заканчивается оборудование:",stkNone:"Оборудование ещё не выдавалось",stkSaved:"✓ Сохранено",
+ qWaitTitle:"Ожидают звонка контроля качества",qWaitHint:"Позвоните клиенту и поставьте оценку",qTitle:"Оценка качества",qRate:"☆ Оценить",qClear:"Убрать оценку",qAvg:"Ср. оценка",qBx:"Оценка (Битрикс)",
+ lgWho:"Кто",lgType:"Действие",lgAll:"Все",lgLogin:"Вход",lgFail:"Неудачный вход",lgNewReq:"Новая заявка",lgEdit:"Изменение",lgDel:"Удаление",lgSync:"Обновление из Битрикса",lgUser:"Пользователи",lgStock:"Оборудование",lgStaff:"Сотрудники",lgPlan:"План",lgReq:"Заявка",
+ bkTitle:"Резервные копии",bkNow:"💾 Сделать копию сейчас",bkHint:"Копия всех данных сайта (заявки, история, сотрудники, логины, план, оборудование) делается автоматически каждый день в 23:30 и хранится 31 день. Скачанный файл храните в надёжном месте.",bkDl:"⬇ Скачать",bkMade:"✓ Копия создана",size:"Размер",
+ vwTitle:"Руководители регионов (только просмотр)",vwHint:"Видят только свой регион: Битрикс, просроченные, аналитику и карту. Ничего не могут менять.",vwName:"Ф.И.О.",e_NOREGION:"Выберите регион",
+ allTitle:"Получить всё одной кнопкой",allHint:"Обновит данные из Битрикса и скачает один Excel со всей информацией",allBtn:"📥 Получить всё",pYear:"Этот год",pAllTime:"Всё время",
  gaSync:"1/3 Обновляю данные из Битрикса…",gaSyncOld:"1/3 Загружаю из Битрикса заявки за выбранный период (может занять несколько минут)…",gaCollect:"2/3 Собираю информацию…",gaBuild:"3/3 Создаю Excel…",gaDone:"✓ Готово, файл скачан",gaNoHook:"(вебхук Битрикса не указан — данные Битрикса без обновления)",
  pCtrl:"Контроль",pAna:"Аналитика",pPlan:"План",pTg:"Telegram",autoSync:"Автообновление из Битрикса каждые 10 минут (пока сайт открыт)",autoLast:"последнее:",
  overTitle:"Просроченные заявки Битрикса",overDays:"Дольше, дней",days:"дн.",overSite:"Незавершённые заявки офисов (сайт) дольше 3 дней",overAll:"Все стадии",
@@ -560,7 +660,17 @@ ru:{lgSub:"Учёт заявок на подключение по всем оф�
 tj:{lgSub:"Ҳисоби дархостҳои пайвастшавӣ дар ҳамаи офисҳо — дар як ҷо.",lgP1:"Ҳар офис бо логини худ ворид мешавад",lgP2:"Дархостҳоро сабт мекунад: ID, намуд, корманд, карта",lgP3:"Роҳбар ҷамъбасти ҳамаи 10 офисро мебинад",
  login:"Воридшавӣ",loginSub:"Логин ва рамзеро, ки роҳбар додааст, ворид кунед.",lLogin:"Логин",lPass:"Рамз",show:"нишон додан",hide:"пинҳон",enter:"Ворид шудан",
  loginHint:"Ворид намешавад? Забони клавиатураро санҷед. Рамзро фаромӯш кардед — ба роҳбар муроҷиат кунед.",appSub:"Дархостҳои пайвастшавӣ",logout:"Баромад",
- pSum:"Ҷамъбаст",pAll:"Ҳамаи дархостҳо",pEntry:"Сабти дархост",pDup:"Кортҳои такрорӣ",allTitle:"Ҳама чиз бо як тугма",allHint:"Маълумотро аз Битрикс нав мекунад ва як Excel бо ҳама маълумот боргирӣ мекунад",allBtn:"📥 Гирифтани ҳама",pYear:"Ҳамин сол",pAll:"Тамоми вақт",
+ pSum:"Ҷамъбаст",pAll:"Ҳамаи дархостҳо",pEntry:"Сабти дархост",pDup:"Кортҳои такрорӣ",rtClick:"👆 Сатрро пахш кунед, то ҳамаи дархостҳои ин шахсро бинед: ID, кай сохта шуд ва раванди кор.",rtDetT:"Дархостҳо",procBtn:"Раванд",procT:"Раванди кори дархост",procNow:"ҳозир",procNoHook:"Таърихи муфассали марҳилаҳо барои роҳбар бо вебхуки Битрикс дастрас аст.",visitH:"Рафтан",finishedH:"Анҷом / бекор",
+ pMap:"Харита",pStock:"Таҷҳизот",pLog:"Журнал",viewerR:"Роҳбари минтақа",
+ ntOn:"Огоҳиномаҳо дар ин дастгоҳ",ntHint:"Ҳангоми пайдо шудани дархостҳои нави мӯҳлатгузашта ё кортҳои такрорӣ хабар медиҳад (то сомона кушода аст).",ntOver:"Дархостҳои нави мӯҳлатгузашта",ntDup:"Кортҳои нави такрорӣ",ntDenied:"Браузер огоҳиномаҳоро манъ кард — дар танзимоти сомона иҷозат диҳед (аломати 🔒).",
+ mpShow:"Нишон додан",mpOver:"Мӯҳлатгузашта (>3 рӯз)",mpHint:"Андозаи доира — шумораи дархостҳо, ранг — ҳиссаи мӯҳлатгузашта. Доираро пахш кунед. Ҷамоатҳо баъди навсозии навбатӣ аз Битрикс пайдо мешаванд.",mpJamoat:"Аз рӯи минтақаҳо ва ҷамоатҳо",jamoat:"Ҷамоат",
+ stkTitle:"Бақияи таҷҳизот аз рӯи офисҳо",stkHint:"Бақия = дода шуд − баргардонида шуд − хориҷ шуд − истифода шуд. «Приставка» барои ҳар дархост (ба ҷуз бекоршуда), «Карта» — барои дархост бо рақами карта. Сурх — 5 ва камтар.",
+ stkKind:"Амал",stkIssue:"Ба офис додан",stkReturn:"Ба анбор баргардондан",stkWriteoff:"Хориҷ кардан (вайрон/гум)",stkItem:"Таҷҳизот",stkQty:"Шумора",stkIssued:"Дода шуд",stkUsed:"Истифода шуд",stkReturned:"Баргардонида шуд",stkWrote:"Хориҷ шуд",stkLeft:"Бақия",stkHist:"Ҳаракати таҷҳизот",stkFormAdmin:"Додан / баргардондан / хориҷ кардан",stkFormOffice:"Хориҷ кардани таҷҳизот (вайрон, гум)",stkLow:"⚠ Таҷҳизот тамом шуда истодааст:",stkNone:"Таҷҳизот ҳанӯз дода нашудааст",stkSaved:"✓ Сабт шуд",
+ qWaitTitle:"Интизори занги назорати сифат",qWaitHint:"Ба мизоҷ занг занед ва баҳо гузоред",qTitle:"Баҳои сифат",qRate:"☆ Баҳо додан",qClear:"Баҳоро тоза кардан",qAvg:"Баҳои миёна",qBx:"Баҳо (Битрикс)",
+ lgWho:"Кӣ",lgType:"Амал",lgAll:"Ҳама",lgLogin:"Воридшавӣ",lgFail:"Воридшавии ноком",lgNewReq:"Дархости нав",lgEdit:"Тағйир",lgDel:"Нест кардан",lgSync:"Навсозӣ аз Битрикс",lgUser:"Корбарон",lgStock:"Таҷҳизот",lgStaff:"Кормандон",lgPlan:"Нақша",lgReq:"Дархост",
+ bkTitle:"Нусхаҳои эҳтиётӣ",bkNow:"💾 Ҳозир нусха гирифтан",bkHint:"Нусхаи ҳамаи маълумот ҳар рӯз соати 23:30 худкор гирифта мешавад ва 31 рӯз нигоҳ дошта мешавад. Файли боргиришударо дар ҷои бехатар нигоҳ доред.",bkDl:"⬇ Боргирӣ",bkMade:"✓ Нусха сохта шуд",size:"Андоза",
+ vwTitle:"Роҳбарони минтақаҳо (танҳо дидан)",vwHint:"Танҳо минтақаи худро мебинанд: Битрикс, мӯҳлатгузашта, таҳлил ва харита. Чизе тағйир дода наметавонанд.",vwName:"Ному насаб",e_NOREGION:"Минтақаро интихоб кунед",
+ allTitle:"Ҳама чиз бо як тугма",allHint:"Маълумотро аз Битрикс нав мекунад ва як Excel бо ҳама маълумот боргирӣ мекунад",allBtn:"📥 Гирифтани ҳама",pYear:"Ҳамин сол",pAllTime:"Тамоми вақт",
  gaSync:"1/3 Навсозӣ аз Битрикс…",gaSyncOld:"1/3 Боргирии дархостҳо аз Битрикс барои давраи интихобшуда (чанд дақиқа)…",gaCollect:"2/3 Ҷамъоварии маълумот…",gaBuild:"3/3 Сохтани Excel…",gaDone:"✓ Тайёр, файл боргирӣ шуд",gaNoHook:"(вебхуки Битрикс нест — маълумоти Битрикс нав нашуд)",
  pCtrl:"Назорат",pAna:"Таҳлил",pPlan:"Нақша",pTg:"Telegram",autoSync:"Навсозии худкор аз Битрикс ҳар 10 дақиқа (то сомона кушода аст)",autoLast:"охирин:",
  overTitle:"Дархостҳои мӯҳлатгузаштаи Битрикс",overDays:"Зиёда аз, рӯз",days:"рӯз",overSite:"Дархостҳои анҷомнаёфтаи офисҳо (сомона) зиёда аз 3 рӯз",overAll:"Ҳамаи марҳилаҳо",
@@ -681,16 +791,16 @@ const doOut = async () => { try{ await rpc("ofs_logout",{p_token:tk()}); }catch(
 $("bOut").onclick = doOut; $("bOut2").onclick = doOut;
 function logout(expired){ S = null; localStorage.removeItem("mx_s"); $("vApp").classList.add("hidden"); $("vLogin").classList.remove("hidden"); if(expired) msg("lMsg", t("e_AUTH")); }
 
-const PAGES = {tSum:["📊","pSum"], tBx:["🟦","pBx"], tCtrl:["⏰","pCtrl"], tAna:["📈","pAna"], tPlan:["🎯","pPlan"], tAll:["📋","pAll"], tDup:["🔁","pDup"], tEntry:["➕","pEntry"], tStaff:["👥","pStaff"], tTg:["✈️","pTg"], tUsers:["🔑","pUsers"]};
+const PAGES = {tSum:["📊","pSum"], tBx:["🟦","pBx"], tCtrl:["⏰","pCtrl"], tAna:["📈","pAna"], tPlan:["🎯","pPlan"], tAll:["📋","pAll"], tDup:["🔁","pDup"], tEntry:["➕","pEntry"], tStaff:["👥","pStaff"], tStock:["📦","pStock"], tTg:["✈️","pTg"], tMap:["🗺","pMap"], tLog:["📝","pLog"], tUsers:["🔑","pUsers"]};
 function buildNav(){
-  const admin = S.role === "admin";
-  const tabs = admin ? ["tSum","tBx","tCtrl","tAna","tPlan","tAll","tDup","tEntry","tStaff","tTg","tUsers"] : ["tEntry"];
+  const admin = S.role === "admin", viewer = S.role === "viewer";
+  const tabs = admin ? ["tSum","tBx","tCtrl","tAna","tMap","tPlan","tAll","tDup","tEntry","tStaff","tStock","tTg","tLog","tUsers"] : viewer ? ["tBx","tCtrl","tAna","tMap"] : ["tEntry","tStock"];
   const nb = tabs.map(id => `<button data-tab="${id}" class="${id===CUR?"on":""}"><i>${PAGES[id][0]}</i>${t(PAGES[id][1])}${id==="tDup" && DUPSET.size ? `<span class="cnt">${DUPSET.size}</span>` : ""}</button>`).join("");
-  $("nav").innerHTML = nb; $("mnav").innerHTML = admin ? nb : "";
+  $("nav").innerHTML = nb; $("mnav").innerHTML = nb;
   document.querySelectorAll("#nav button,#mnav button").forEach(b => b.onclick = () => show(b.dataset.tab));
   $("meName").textContent = admin ? S.login : S.office_name;
-  $("meRole").textContent = admin ? t("boss") : t("officeR") + " · " + S.login;
-  $("mSub").textContent = admin ? t("boss") + ": " + S.login : S.office_name;
+  $("meRole").textContent = admin ? t("boss") : viewer ? t("viewerR") + " · " + S.region : t("officeR") + " · " + S.login;
+  $("mSub").textContent = admin ? t("boss") + ": " + S.login : viewer ? S.office_name + " · " + S.region : S.office_name;
 }
 async function start(){
   applyLang();
@@ -708,16 +818,19 @@ async function start(){
   $("mFrom").value = today(-6); $("mTo").value = today();
   setPeriod(); $("aFrom").value = today(-6); $("aTo").value = today();
   applyLang(); resetForm();
-  CUR = admin ? "tSum" : "tEntry";
+  document.body.classList.toggle("viewer", S.role === "viewer");
+  document.querySelectorAll(".adminOnly").forEach(el => el.classList.toggle("hidden", !admin));
+  CUR = admin ? "tSum" : S.role === "viewer" ? "tBx" : "tEntry";
   if(admin){ await loadDups(true); setupAuto(); gaPeriod(); }
+  if(admin || S.role === "viewer") setupNotify();
   buildNav(); show(CUR);
 }
 function show(tab){
   CUR = tab;
   Object.keys(PAGES).forEach(x => $(x).classList.toggle("hidden", x !== tab));
   document.querySelectorAll("#nav button,#mnav button").forEach(b => b.classList.toggle("on", b.dataset.tab === tab));
-  $("pTitle").textContent = S.role === "admin" ? t(PAGES[tab][1]) : t("myReqs") + " — " + S.office_name;
-  if(tab==="tSum") loadSum(); if(tab==="tAll") loadAll(); if(tab==="tUsers") loadUsers(); if(tab==="tEntry") loadMy(); if(tab==="tDup") loadDups(); if(tab==="tStaff") loadStaff(); if(tab==="tBx") loadBx(); if(tab==="tCtrl") loadCtrl(); if(tab==="tAna") loadAna(); if(tab==="tPlan") loadPlan(); if(tab==="tTg") loadTg();
+  $("pTitle").textContent = S.role === "office" && tab === "tEntry" ? t("myReqs") + " — " + S.office_name : t(PAGES[tab][1]) + (S.role === "viewer" ? " · " + S.region : "");
+  if(tab==="tSum") loadSum(); if(tab==="tAll") loadAll(); if(tab==="tUsers") loadUsers(); if(tab==="tEntry") loadMy(); if(tab==="tDup") loadDups(); if(tab==="tStaff") loadStaff(); if(tab==="tBx") loadBx(); if(tab==="tCtrl") loadCtrl(); if(tab==="tAna") loadAna(); if(tab==="tPlan") loadPlan(); if(tab==="tTg") loadTg(); if(tab==="tMap") loadMap(); if(tab==="tStock") loadStock(); if(tab==="tLog") loadLog();
 }
 
 /* ================= ФОРМА ЗАЯВКИ ================= */
@@ -762,8 +875,23 @@ function stCell(r){
   if(r.status==="done" && r.done_at) extra = `<span class="sm-t">✓ ${dt(r.done_at)} · ${t("took")} ${durTxt(new Date(r.done_at)-new Date(r.created_at))}</span>`;
   if(r.status==="cancel") extra = `<span class="sm-t" style="color:var(--red)">${esc(r.cancel_reason)} · ${dt(r.cancel_at)}</span>`;
   if(r.status==="work" && r.work_at) extra = `<span class="sm-t">${dt(r.work_at)}</span>`;
+  if(r.status==="done") extra += `<div>${qCell(r)}</div>`;
   return sel + ` <button class="btn ghost sm" data-h="${r.id}" title="${t("historyT")}">🕓</button>` + extra;
 }
+const starsTxt = n => `<span class="stars">${[1,2,3,4,5].map(i => i <= n ? "★" : `<span class="off">★</span>`).join("")}</span>`;
+const qCell = r => r.q_score ? `<span data-q="${r.id}" title="${esc(r.q_comment||"")}" style="cursor:pointer">${starsTxt(r.q_score)}</span>` : `<span class="qbtn" data-q="${r.id}">${t("qRate")}</span>`;
+let QROW = null, QRELOAD = null, QSC = 0;
+function openQ(r, reload){
+  QROW = r; QRELOAD = reload; QSC = r.q_score || 0;
+  $("mqInfo").textContent = `${t("reqId")}: ${r.req_id}${r.office_name ? " · " + r.office_name : ""}${r.employee ? " · " + r.employee : ""}`;
+  $("mqComment").value = r.q_comment || ""; msg("mqMsg",""); drawQ(); $("mQ").classList.remove("hidden");
+}
+function drawQ(){ $("mqStars").innerHTML = [1,2,3,4,5].map(i => `<button type="button" data-s="${i}" class="${i<=QSC?"on":""}">★</button>`).join("");
+  $("mqStars").querySelectorAll("button").forEach(b => b.onclick = () => { QSC = +b.dataset.s; drawQ(); }); }
+$("bQClose").onclick = () => $("mQ").classList.add("hidden");
+$("bQSave").onclick = async () => { if(!QSC){ msg("mqMsg", t("qTitle") + ": 1–5"); return; }
+  try{ await rpc("ofs_conn_quality",{p_token:tk(), p_id:QROW.id, p_score:QSC, p_comment:$("mqComment").value}); $("mQ").classList.add("hidden"); QRELOAD && QRELOAD(); }catch(e){ msg("mqMsg", e.message); } };
+$("bQClear").onclick = async () => { try{ await rpc("ofs_conn_quality",{p_token:tk(), p_id:QROW.id, p_score:null, p_comment:""}); $("mQ").classList.add("hidden"); QRELOAD && QRELOAD(); }catch(e){ msg("mqMsg", e.message); } };
 function statusTabs(el, rows, key, rerender){
   const c = {}; rows.forEach(r => c[r.status] = (c[r.status]||0)+1);
   const items = [["", t("stAll"), rows.length], ["new", t("stNewP"), c.new||0], ["work", t("stWorkP"), c.work||0], ["done", t("stDoneP"), c.done||0], ["cancel", t("stCancelP"), c.cancel||0]];
@@ -794,6 +922,7 @@ function bindRows(table, rows, reload){
     if(sel.value === "cancel"){ reason = prompt(t("reasonAsk"), r.cancel_reason || "") || ""; if(reason.trim().length < 2){ sel.value = r.status; alert(t("e_NOREASON")); return; } }
     try{ await rpc("ofs_conn_status",{p_token:tk(), p_id:r.id, p_status:sel.value, p_reason:reason}); reload(); }catch(e){ alert(e.message); sel.value = r.status; } });
   table.querySelectorAll("[data-h]").forEach(b => b.onclick = () => openHist(rows.find(x => x.id === +b.dataset.h)));
+  table.querySelectorAll("[data-q]").forEach(b => b.onclick = () => openQ(rows.find(x => x.id === +b.dataset.q), reload));
   table.querySelectorAll("[data-dup]").forEach(b => b.onclick = () => { show("tDup"); $("dQ").value = b.dataset.dup; renderDups(); });
   table.querySelectorAll("[data-x]").forEach(b => b.onclick = async () => {
     const r = rows.find(x => x.id === +b.dataset.x);
@@ -820,6 +949,23 @@ $("fCard").onsubmit = async e => {
   catch(er){ msg("mcdMsg", er.message); }
 };
 
+/* ожидают звонка контроля качества (офис) */
+async function loadQWait(){
+  try{ const rows = (await rpc("ofs_conn_get",{p_token:tk(), p_from:today(-30), p_to:today(1)})).filter(r => r.status === "done" && !r.q_score);
+    $("qBox").classList.toggle("hidden", !rows.length); $("qCnt").textContent = rows.length;
+    $("qList").innerHTML = rows.map(r => `<div class="witem" style="grid-template-columns:minmax(110px,1fr) minmax(90px,.8fr) minmax(120px,1fr) auto"><div><b class="mono">${esc(r.req_id)}</b><span class="sm-t">✓ ${dt(r.done_at)}</span></div>
+      <div><span class="${tcls(r.tariff)}">${esc(r.tariff)}</span><span class="sm-t">${esc(r.employee)}</span></div><div class="mono">${esc(r.card)||"—"}</div><button class="btn sm" data-q="${r.id}">${t("qRate")}</button></div>`).join("");
+    $("qList").querySelectorAll("[data-q]").forEach(b => b.onclick = () => openQ(rows.find(x => x.id === +b.dataset.q), loadMy));
+  }catch(e){}
+}
+const LOWMIN = 5;
+async function loadLowStock(){
+  try{ const bal = await rpc("ofs_stock_balance",{p_token:tk()}); const low = bal.filter(b => (b.issued - b.returned - b.writeoff - b.used) <= LOWMIN);
+    $("lowStock").classList.toggle("hidden", !low.length);
+    $("lowStock").innerHTML = t("stkLow") + " " + low.map(b => `${esc(b.item)}: <b>${b.issued - b.returned - b.writeoff - b.used}</b>`).join(" · ");
+  }catch(e){}
+}
+
 /* ожидают карту (офис) */
 async function loadWait(){
   const rows = (await rpc("ofs_conn_get",{p_token:tk(), p_from:today(-90), p_to:today(1)})).filter(r => !r.card);
@@ -845,7 +991,8 @@ async function loadMy(){
     $("todayCnt").textContent = tod.length;
     const bt = {}; tod.forEach(r => bt[r.tariff] = (bt[r.tariff]||0)+1);
     $("todayInfo").innerHTML = TARIFFS.map(x => `<div>${x}: <b>${bt[x]||0}</b></div>`).join("") + `<div>${t("noCard")}: <b>${tod.filter(r=>!r.card).length}</b></div>`;
-    if(S.role==="admin"){ $("waitBox").classList.add("hidden"); return; }
+    if(S.role==="admin"){ $("waitBox").classList.add("hidden"); $("qBox").classList.add("hidden"); $("lowStock").classList.add("hidden"); return; }
+    loadQWait(); loadLowStock();
     await loadWait();
     const rows = await rpc("ofs_conn_get",{p_token:tk(), p_from:$("mFrom").value, p_to:$("mTo").value});
     const byDay = {}; rows.forEach(r => byDay[r.cdate] = (byDay[r.cdate]||0)+1);
@@ -929,7 +1076,7 @@ async function loadBx(){
     const [y,m] = td.split("-").map(Number); $("bxSyncFrom").value = `${m===1?y-1:y}-${String(m===1?12:m-1).padStart(2,"0")}-01`; }
   try{
     const [rows, dups, info, hook] = await Promise.all([rpc("ofs_bx_get",{p_token:tk(), p_from:$("bxFrom").value, p_to:$("bxTo").value}),
-      rpc("ofs_bx_dups",{p_token:tk()}), rpc("ofs_bx_info",{p_token:tk()}), rpc("ofs_kv_get",{p_token:tk(), p_k:"bx_hook"})]);
+      rpc("ofs_bx_dups",{p_token:tk()}), rpc("ofs_bx_info",{p_token:tk()}), S.role === "admin" ? rpc("ofs_kv_get",{p_token:tk(), p_k:"bx_hook"}) : null]);
     BX = rows; BXDUPS = dups;
     if(hook && !$("bxHook").value) $("bxHook").value = hook;
     $("bxInfo").textContent = info && info.count ? `${t("bxLoaded")}: ${info.count} · ${t("bxPeriod")} ${dt(info.min).slice(0,10)} – ${dt(info.max).slice(0,10)} · ${t("bxLast")} ${dt(info.synced)}` : "";
@@ -989,14 +1136,14 @@ async function bxSyncRun(auto){
     let filter = {CATEGORY_ID:0, ">=DATE_CREATE":$("bxSyncFrom").value + "T00:00:00"};
     if(auto){ const info = await rpc("ofs_bx_info",{p_token:tk()}); if(!info || !info.synced) { SYNCING = false; B.disabled = false; return; }
       filter = {CATEGORY_ID:0, ">=DATE_MODIFY": new Date(new Date(info.synced).getTime() - 2*3600e3).toISOString(), ">=DATE_CREATE": new Date(new Date(info.min).getTime()).toISOString()}; }
-    const sel = ["ID","DATE_CREATE","DATE_MODIFY","CREATED_BY_ID","ASSIGNED_BY_ID","STAGE_ID","UF_CRM_1668506017943","UF_CRM_61023CE5BF6DE","UF_CRM_61023CE5D6889","UF_CRM_6108E2BAD662A","UF_CRM_1656408121143","UF_CRM_1627497247","UF_CRM_1656329392047","UF_CRM_1660908629034","UF_CRM_1663229579353"];
+    const sel = ["ID","DATE_CREATE","DATE_MODIFY","CREATED_BY_ID","ASSIGNED_BY_ID","STAGE_ID","UF_CRM_1668506017943","UF_CRM_61023CE5BF6DE","UF_CRM_61023CE5D6889","UF_CRM_6108E2BAD662A","UF_CRM_1656408121143","UF_CRM_1627497247","UF_CRM_1656329392047","UF_CRM_1660908629034","UF_CRM_1663229579353","UF_CRM_6108E2BAEC212","UF_CRM_1656408581212"];
     const D = []; let start = 0;
     for(let g = 0; g < 3000; g++){ const j = await call("crm.deal.list", {filter, select:sel, order:{ID:"ASC"}, start});
       D.push(...j.result); prog.textContent = "… " + D.length + (j.total ? " / " + j.total : ""); if(j.next === undefined) break; start = j.next; }
     let n = 0;
     if(D.length){
       const F = (await call("crm.deal.fields")).result; const em = k => Object.fromEntries(((F[k]||{}).items||[]).map(i => [String(i.ID), i.VALUE]));
-      const REG = em("UF_CRM_6108E2BAD662A"), CT = em("UF_CRM_61023CE5BF6DE"), RSN = em("UF_CRM_1656329392047"), TAR = em("UF_CRM_1660908629034");
+      const REG = em("UF_CRM_6108E2BAD662A"), CT = em("UF_CRM_61023CE5BF6DE"), RSN = em("UF_CRM_1656329392047"), TAR = em("UF_CRM_1660908629034"), JAM = em("UF_CRM_6108E2BAEC212"), QL = em("UF_CRM_1656408581212");
       const SN = Object.fromEntries((await call("crm.dealcategory.stage.list", {id:0})).result.map(x => [x.STATUS_ID, x.NAME]));
       const one = v => Array.isArray(v) ? v[0] : v, map = x => x==="NEW" ? "new" : x==="WON" ? "done" : x==="LOSE" ? "cancel" : "work";
       const ids = [...new Set(D.flatMap(d => [d.CREATED_BY_ID, d.ASSIGNED_BY_ID, one(d.UF_CRM_61023CE5D6889)]).filter(Boolean).map(String))];
@@ -1005,7 +1152,8 @@ async function bxSyncRun(auto){
         stage_id:d.STAGE_ID, stage_name:SN[d.STAGE_ID]||d.STAGE_ID, status:map(d.STAGE_ID), modified_at:d.DATE_MODIFY||"",
         done_at: map(d.STAGE_ID)==="done" ? (d.UF_CRM_1656408121143||d.DATE_MODIFY||"") : map(d.STAGE_ID)==="cancel" ? (d.DATE_MODIFY||"") : "",
         card:String(d.UF_CRM_1668506017943||"").trim(), region:REG[String(one(d.UF_CRM_6108E2BAD662A))]||"", conn_type:CT[String(one(d.UF_CRM_61023CE5BF6DE))]||"",
-        cancel_reason:[RSN[String(one(d.UF_CRM_1656329392047))], d.UF_CRM_1627497247].filter(Boolean).join("; "), tariff:TAR[String(one(d.UF_CRM_1660908629034))]||"", visit_at:d.UF_CRM_1663229579353||""}));
+        cancel_reason:[RSN[String(one(d.UF_CRM_1656329392047))], d.UF_CRM_1627497247].filter(Boolean).join("; "), tariff:TAR[String(one(d.UF_CRM_1660908629034))]||"", visit_at:d.UF_CRM_1663229579353||"",
+        jamoat:JAM[String(one(d.UF_CRM_6108E2BAEC212))]||"", quality:QL[String(one(d.UF_CRM_1656408581212))]||""}));
       for(let i = 0; i < rows.length; i += 400){ n += await rpc("ofs_bx_import", {p_token:tk(), rows:rows.slice(i, i+400)}); prog.textContent = "⇪ " + n + " / " + rows.length; }
     } else if(auto){ await rpc("ofs_bx_import", {p_token:tk(), rows:[]}); }
     prog.textContent = (auto ? "⟳ " : "") + t("bxDone") + ": " + n + " · " + tm(new Date().toISOString());
@@ -1141,6 +1289,139 @@ $("bGetAll").onclick = async () => {
   B.disabled = false;
 };
 
+/* ================= КАРТА ================= */
+const RC = {"Худжанд":[40.2826,69.6222],"Б.Гафуров":[40.2170,69.7300],"Бустон":[40.2370,69.6950],"Гулистон":[40.2760,69.8170],"Дж.Расулов":[40.3500,69.5900],
+  "Истаравшан":[39.9108,69.0064],"Исфара":[40.1264,70.6250],"Канибадам":[40.2944,70.4167],"Матчинский район":[40.4300,69.1300],"Спитаменский район":[40.1450,69.3700],
+  "Панджшанбе":[40.2900,69.6300],"Хистеварз":[40.2500,69.7700],"Х. Усмон":[40.3000,69.6800]};
+let LMAP = null, LLAYER = null;
+function loadLeaflet(){ if(window.L) return Promise.resolve();
+  return new Promise((ok, no) => { const c = document.createElement("link"); c.rel = "stylesheet"; c.href = "https://cdn.jsdelivr.net/npm/leaflet@1.9.4/dist/leaflet.css"; document.head.appendChild(c);
+    const sc = document.createElement("script"); sc.src = "https://cdn.jsdelivr.net/npm/leaflet@1.9.4/dist/leaflet.js"; sc.onload = ok; sc.onerror = () => no(new Error("Map")); document.head.appendChild(sc); }); }
+$("bMp").onclick = () => renderMap(); $("mpWhat").onchange = () => renderMap();
+async function loadMap(){
+  if(!$("mpFrom").value){ $("mpFrom").value = today().slice(0,8) + "01"; $("mpTo").value = today(); }
+  try{ await Promise.all([getAllBx(), loadLeaflet()]); renderMap(); }catch(e){ alert(e.message); }
+}
+function mapStats(rows){ const f = $("mpFrom").value, to = $("mpTo").value, inP = d => d && d >= f && d <= to;
+  const o = {created:0, open:0, over:0, done:0, cancel:0};
+  rows.forEach(r => { if(inP(tdDate(r.created_at))) o.created++; if(r.status==="new"||r.status==="work"){ o.open++; if(Date.now()-new Date(r.created_at) > 3*864e5) o.over++; }
+    if(r.status==="done" && inP(tdDate(r.done_at))) o.done++; if(r.status==="cancel" && inP(tdDate(r.done_at))) o.cancel++; });
+  return o; }
+function renderMap(){
+  if(!window.L || !ALLBX) return;
+  if(!LMAP){ LMAP = L.map("map").setView([40.18, 69.7], 9);
+    L.tileLayer("https://{s}.tile.openstreetmap.org/{z}/{x}/{y}.png", {maxZoom:18, attribution:"© OpenStreetMap"}).addTo(LMAP); }
+  setTimeout(() => LMAP.invalidateSize(), 100);
+  if(LLAYER) LLAYER.remove(); LLAYER = L.layerGroup().addTo(LMAP);
+  const what = $("mpWhat").value, byReg = new Map();
+  ALLBX.forEach(r => { const k = r.region || "—"; if(!byReg.has(k)) byReg.set(k, []); byReg.get(k).push(r); });
+  const stats = [...byReg.entries()].map(([k, rs]) => [k, mapStats(rs), rs]); const mx = Math.max(1, ...stats.map(x => x[1][what]));
+  stats.forEach(([k, o]) => { const c = RC[k]; if(!c) return; const v = o[what]; const share = o.open ? o.over/o.open : 0;
+    const col = share > .6 ? "#c23b2e" : share > .3 ? "#f2a33a" : "#2a9d82";
+    L.circleMarker(c, {radius: 8 + 32*Math.sqrt(v/mx), color:col, fillColor:col, fillOpacity:.45, weight:2}).addTo(LLAYER)
+      .bindPopup(`<b>${esc(k)}</b><br>${t("created2")}: <b>${o.created}</b><br>${t("done2")}: <b>${o.done}</b><br>${t("cancel2")}: <b>${o.cancel}</b><br>${t("open2")}: <b>${o.open}</b><br>${t("mpOver")}: <b style="color:#c23b2e">${o.over}</b>`)
+      .bindTooltip(`${k}: ${v}`, {permanent:true, direction:"top", offset:[0,-6]}); });
+  // таблица регион → джамоат
+  const rowsT = []; stats.sort((a,b) => b[1].created - a[1].created).forEach(([k, o, rs]) => {
+    rowsT.push(`<tr style="background:var(--pri-l)"><td class="l"><b>${esc(k)}</b></td><td class="l"></td><td><b>${o.created}</b></td><td><b>${o.done}</b></td><td><b>${o.cancel}</b></td><td><b>${o.open}</b></td><td><b style="color:var(--red)">${o.over}</b></td></tr>`);
+    const bj = new Map(); rs.forEach(r => { const j = r.jamoat || ""; if(!j) return; if(!bj.has(j)) bj.set(j, []); bj.get(j).push(r); });
+    [...bj.entries()].map(([j, x]) => [j, mapStats(x)]).sort((a,b) => b[1].created - a[1].created).forEach(([j, s2]) =>
+      rowsT.push(`<tr><td class="l"></td><td class="l">${esc(j)}</td><td>${s2.created}</td><td>${s2.done}</td><td>${s2.cancel}</td><td>${s2.open}</td><td style="color:var(--red)">${s2.over}</td></tr>`)); });
+  $("mpT").innerHTML = `<thead><tr><th class="l">${t("region")}</th><th class="l">${t("jamoat")}</th><th>${t("created2")}</th><th>${t("done2")}</th><th>${t("cancel2")}</th><th>${t("open2")}</th><th>${t("mpOver")}</th></tr></thead><tbody>${rowsT.join("")}</tbody>`;
+}
+
+/* ================= УВЕДОМЛЕНИЯ ================= */
+let NTT = null;
+function setupNotify(){
+  $("ntOn").checked = localStorage.getItem("mx_nt") === "1" && "Notification" in window && Notification.permission === "granted";
+  clearInterval(NTT); NTT = setInterval(notifyCheck, 10*60*1000); setTimeout(notifyCheck, 8000);
+}
+$("ntOn").onchange = async e => {
+  if(e.target.checked){ if(!("Notification" in window)){ e.target.checked = false; return; }
+    const p = await Notification.requestPermission(); if(p !== "granted"){ e.target.checked = false; alert(t("ntDenied")); return; }
+    localStorage.setItem("mx_nt", "1"); notifyCheck(true); }
+  else localStorage.setItem("mx_nt", "0");
+};
+async function pushNote(title, body){
+  try{ const reg = navigator.serviceWorker && await navigator.serviceWorker.getRegistration();
+    if(reg) reg.showNotification(title, {body, icon:"icon-192.png", badge:"icon-192.png", tag:"mx-" + title});
+    else new Notification(title, {body, icon:"icon-192.png"}); }catch(e){}
+}
+async function notifyCheck(first){
+  if(localStorage.getItem("mx_nt") !== "1" || !("Notification" in window) || Notification.permission !== "granted") return;
+  try{ const rows = await getAllBx(true);
+    const over = rows.filter(r => (r.status==="new"||r.status==="work") && Date.now()-new Date(r.created_at) > 3*864e5);
+    const ids = new Set(over.map(r => String(r.id))); const prev = new Set(JSON.parse(localStorage.getItem("mx_nt_over") || "[]"));
+    const fresh = [...ids].filter(i => !prev.has(i));
+    localStorage.setItem("mx_nt_over", JSON.stringify([...ids].slice(-5000)));
+    if(!first && prev.size && fresh.length) pushNote("⏰ " + t("ntOver") + ": " + fresh.length, "Марказҳои Хизматрасонӣ · " + t("total") + ": " + over.length);
+    const dups = await rpc("ofs_bx_dups",{p_token:tk()}); const dk = new Set(dups.map(d => d.k)); const pd = new Set(JSON.parse(localStorage.getItem("mx_nt_dup") || "[]"));
+    const fd = [...dk].filter(k => !pd.has(k)); localStorage.setItem("mx_nt_dup", JSON.stringify([...dk]));
+    if(!first && pd.size && fd.length) pushNote("🔁 " + t("ntDup") + ": " + fd.length, fd.slice(0,5).join(", "));
+    if(first) pushNote("🔔 Марказҳои Хизматрасонӣ", t("ntOn") + " ✓");
+  }catch(e){}
+}
+
+/* ================= ОБОРУДОВАНИЕ ================= */
+async function loadStock(){
+  const admin = S.role === "admin";
+  $("stkFormT").textContent = t(admin ? "stkFormAdmin" : "stkFormOffice");
+  if(admin) $("skOffice").innerHTML = OFFICES.map(o => `<option value="${o.id}">${esc(o.name)}</option>`).join("");
+  else $("skKind").value = "writeoff";
+  try{ const [bal, hist] = await Promise.all([rpc("ofs_stock_balance",{p_token:tk()}), rpc("ofs_stock_hist",{p_token:tk(), p_office:null})]);
+    $("stkT").innerHTML = `<thead><tr><th class="l">${t("office")}</th><th class="l">${t("stkItem")}</th><th>${t("stkIssued")}</th><th>${t("stkUsed")}</th><th>${t("stkReturned")}</th><th>${t("stkWrote")}</th><th>${t("stkLeft")}</th></tr></thead><tbody>` +
+      (bal.length ? bal.map(b => { const left = b.issued - b.returned - b.writeoff - b.used; return `<tr><td class="l"><b>${esc(b.office_name)}</b></td><td class="l">${esc(b.item)}</td><td>${b.issued}</td><td>${b.used}</td><td>${b.returned}</td><td>${b.writeoff}</td><td class="${left <= LOWMIN ? "low" : ""}"><b>${left}</b></td></tr>`; }).join("")
+        : `<tr><td colspan="7" class="muted l" style="padding:16px">${t("stkNone")}</td></tr>`) + "</tbody>";
+    const K = {issue:t("stkIssue"), return:t("stkReturn"), writeoff:t("stkWriteoff")};
+    $("stkH").innerHTML = `<thead><tr><th class="l">${t("date")}</th><th class="l">${t("office")}</th><th class="l">${t("stkKind")}</th><th class="l">${t("stkItem")}</th><th>${t("stkQty")}</th><th class="l">${t("note")}</th><th class="l">${t("lgWho")}</th></tr></thead><tbody>` +
+      hist.map(h => `<tr><td class="l">${dt(h.at)}</td><td class="l">${esc(h.office_name)}</td><td class="l"><span class="st st-${h.kind==="issue"?"done":h.kind==="return"?"work":"cancel"}">${K[h.kind]}</span></td><td class="l">${esc(h.item)}</td><td><b>${h.kind==="issue"?"+":"−"}${h.qty}</b></td><td class="l">${esc(h.note)}</td><td class="l muted">${esc(h.by_login)}</td></tr>`).join("") + "</tbody>";
+  }catch(e){ msg("skMsg", e.message); }
+}
+$("fStk").onsubmit = async e => { e.preventDefault(); msg("skMsg","");
+  try{ await rpc("ofs_stock_add",{p_token:tk(), p_office:+$("skOffice").value||0, p_item:$("skItem").value, p_qty:+$("skQty").value, p_kind:S.role==="admin" ? $("skKind").value : "writeoff", p_note:$("skNote").value});
+    msg("skMsg", t("stkSaved"), true); $("skNote").value = ""; $("skQty").value = 1; loadStock(); }catch(er){ msg("skMsg", er.message); } };
+
+/* ================= ЖУРНАЛ И РЕЗЕРВНЫЕ КОПИИ ================= */
+let LOGS = [];
+$("bLg").onclick = () => loadLog(); $("lgWho").onchange = $("lgType").onchange = () => renderLog();
+const LGTYPE = a => a.tbl==="login" ? (a.op==="ok" ? "lgLogin" : "lgFail") : a.tbl==="ofs_bx" ? "lgSync" : a.tbl==="ofs_conn" ? (a.op==="insert" ? "lgNewReq" : a.op==="delete" ? "lgDel" : "lgEdit")
+  : a.tbl==="ofs_users" ? "lgUser" : a.tbl==="ofs_stock" ? "lgStock" : a.tbl==="ofs_employees" ? "lgStaff" : a.tbl==="ofs_plan" ? "lgPlan" : a.tbl;
+const FLD = {req_id:"ID",card:t("card"),status:t("statusH"),employee:t("employee"),tariff:t("kind"),amount:t("sumH"),note:t("note"),cdate:t("date"),q_score:"★",q_comment:"★ "+t("note"),office_id:t("office"),login:t("login2"),active:t("status"),office_name:t("office"),region:t("region"),target:t("plan"),name:t("employee")};
+function lgDesc(a){ const i = a.info || {};
+  if(a.tbl==="login") return "";
+  if(a.tbl==="ofs_bx") return (i["сделок"]||"") + " " + t("reqsH");
+  if(a.op==="insert" || a.op==="delete"){ if(a.tbl==="ofs_conn") return `${t("lgReq")} <b class="mono">${esc(i.req_id)}</b>${i.card ? " · " + esc(i.card) : ""}`;
+    if(a.tbl==="ofs_stock") return `${esc(i.kind)} ${esc(i.item)} × ${i.qty}`; if(a.tbl==="ofs_users") return `${esc(i.office_name||"")} · ${esc(i.login||"")}`;
+    if(a.tbl==="ofs_plan") return `${esc(i.key)} · ${esc(i.month)} · ${i.target}`; return esc(i.name || i.id || ""); }
+  const fv = (k,v) => v===null||v===undefined||v==="" ? "—" : k==="status" ? t("st_"+v) : k==="office_id" ? ((OFFICES.find(o => o.id===v)||{}).name || v) : v;
+  return Object.entries(i).map(([k,v]) => Array.isArray(v) ? `${esc(FLD[k]||k)}: <span class="muted">${esc(fv(k,v[0]))}</span> → <b>${esc(fv(k,v[1]))}</b>` : `${esc(k)}: ${esc(v)}`).join("<br>") + (a.tbl==="ofs_conn" ? ` <span class="muted">(#${esc(a.rec_id)})</span>` : "");
+}
+async function loadLog(){
+  if(!$("lgFrom").value){ $("lgFrom").value = today(-6); $("lgTo").value = today(); }
+  try{ LOGS = await rpc("ofs_audit_get",{p_token:tk(), p_from:$("lgFrom").value, p_to:$("lgTo").value});
+    const who = [...new Set(LOGS.map(a => a.login))].sort(), ty = [...new Set(LOGS.map(LGTYPE))];
+    const cw = $("lgWho").value, ct = $("lgType").value;
+    $("lgWho").innerHTML = `<option value="">${t("lgAll")}</option>` + who.map(w => `<option ${w===cw?"selected":""}>${esc(w)}</option>`).join("");
+    $("lgType").innerHTML = `<option value="">${t("lgAll")}</option>` + ty.map(x => `<option value="${x}" ${x===ct?"selected":""}>${t(x)}</option>`).join("");
+    renderLog(); loadBackups(); }catch(e){ alert(e.message); }
+}
+function renderLog(){
+  const w = $("lgWho").value, ty = $("lgType").value; const rows = LOGS.filter(a => (!w || a.login === w) && (!ty || LGTYPE(a) === ty));
+  $("lgCnt").textContent = rows.length;
+  $("lgT").innerHTML = `<thead><tr><th class="l">${t("date")}</th><th class="l">${t("lgWho")}</th><th class="l">${t("lgType")}</th><th class="l"></th></tr></thead><tbody>` +
+    rows.slice(0, 1500).map(a => { const ty2 = LGTYPE(a); const c = ty2==="lgFail"||ty2==="lgDel" ? "cancel" : ty2==="lgNewReq" ? "done" : ty2==="lgSync" ? "work" : "new";
+      return `<tr><td class="l">${dt(a.at)}</td><td class="l"><b>${esc(a.login)}</b></td><td class="l"><span class="st st-${c}">${t(ty2)}</span></td><td class="l" style="white-space:normal">${lgDesc(a)}</td></tr>`; }).join("") + "</tbody>";
+}
+async function loadBackups(){
+  try{ const list = await rpc("ofs_backup_list",{p_token:tk()});
+    $("bkT").innerHTML = `<thead><tr><th class="l">${t("date")}</th><th>${t("size")}</th><th></th></tr></thead><tbody>` +
+      list.map(b => `<tr><td class="l"><b>${dt(b.made_at)}</b></td><td>${(b.size/1024).toFixed(0)} KB</td><td><button class="btn sec sm" data-bk="${b.slot}" data-d="${tdDate(b.made_at)}">${t("bkDl")}</button></td></tr>`).join("") + "</tbody>";
+    $("bkT").querySelectorAll("[data-bk]").forEach(b => b.onclick = async () => { try{ const data = await rpc("ofs_backup_get",{p_token:tk(), p_slot:b.dataset.bk});
+      const a = document.createElement("a"); a.href = URL.createObjectURL(new Blob([JSON.stringify(data, null, 1)], {type:"application/json"})); a.download = `Markazho_backup_${b.dataset.d}.json`; a.click(); }catch(e){ alert(e.message); } });
+  }catch(e){}
+}
+$("bBkNow").onclick = async () => { $("bBkNow").disabled = true; try{ await rpc("ofs_backup_now",{p_token:tk()}); await loadBackups(); }catch(e){ alert(e.message); } $("bBkNow").disabled = false; };
+
 /* ================= ОБЩЕЕ ДЛЯ АНАЛИТИКИ ================= */
 let ALLBX = null, ALLBX_AT = 0;
 async function getAllBx(force){
@@ -1166,6 +1447,7 @@ $("ovDays").onchange = () => renderOv(); $("ovReg").onchange = () => renderOv();
 async function loadCtrl(){
   if(!$("mtFrom").value){ $("mtFrom").value = today(-30); $("mtTo").value = today(); }
   try{ const rows = await getAllBx(); fillRegSel($("ovReg"), rows); renderOv();
+    if(S.role !== "admin") return;
     const site = await rpc("ofs_conn_get",{p_token:tk(), p_from:today(-120), p_to:today(1)});
     const old = site.filter(r => (r.status==="new"||r.status==="work") && Date.now() - new Date(r.created_at) > 3*864e5).sort((a,b) => new Date(a.created_at)-new Date(b.created_at));
     $("ovSite").innerHTML = `<thead><tr><th class="l">${t("days")}</th><th class="l">${t("accepted")}</th><th class="l">${t("office")}</th><th class="l">${t("reqId")}</th><th class="l">${t("statusH")}</th><th class="l">${t("card")}</th><th class="l">${t("employee")}</th></tr></thead><tbody>` +
@@ -1261,19 +1543,24 @@ function renderAna(){
     {label:t("done2"), data:regs.map(g => dn.filter(r=>(r.region||"—")===g).length), backgroundColor:COL.done},
     {label:t("cancel2"), data:regs.map(g => cn.filter(r=>(r.region||"—")===g).length), backgroundColor:COL.cancel}]}});
   // рейтинг
-  const tabs = [["cre", t("rtCreators")], ["mas", t("rtMasters")], ["reg", t("rtRegions")], ["stf", t("rtStaff")]];
+  const tabs = [["cre", t("rtCreators")], ["mas", t("rtMasters")], ["reg", t("rtRegions")]].concat(S.role === "admin" ? [["stf", t("rtStaff")]] : []);
   $("rtTabs").innerHTML = tabs.map(([k,n]) => `<button data-r="${k}" class="${RT===k?"on":""}">${n}</button>`).join("");
   $("rtTabs").querySelectorAll("[data-r]").forEach(b => b.onclick = () => { RT = b.dataset.r; renderAna(); });
   if(RT === "stf"){ renderStaffRating(f, to); }
   else {
     const key = {cre:"created_by", mas:"master", reg:"region"}[RT];
-    const m = new Map(); const add = (k, f2) => { k = k || "—"; if(!m.has(k)) m.set(k, {c:0, d:0, x:0, dur:0}); f2(m.get(k)); };
-    created.forEach(r => add(r[key], o => o.c++)); dn.forEach(r => add(r[key], o => { o.d++; o.dur += new Date(r.done_at)-new Date(r.created_at); })); cn.forEach(r => add(r[key], o => o.x++));
+    const m = new Map(); const add = (k, f2) => { k = k || "—"; if(!m.has(k)) m.set(k, {c:0, d:0, x:0, dur:0, qs:0, qn:0}); f2(m.get(k)); };
+    const qv = r => { const mm = String(r.quality||"").match(/[1-5]/); return mm ? +mm[0] : 0; };
+    created.forEach(r => add(r[key], o => o.c++)); dn.forEach(r => add(r[key], o => { o.d++; o.dur += new Date(r.done_at)-new Date(r.created_at); const q = qv(r); if(q){ o.qs += q; o.qn++; } })); cn.forEach(r => add(r[key], o => o.x++));
     const list = [...m.entries()].sort((a,b) => (b[1].d - a[1].d) || (b[1].c - a[1].c));
     const medal = i => i===0?"🥇":i===1?"🥈":i===2?"🥉":(i+1);
-    $("rtT").innerHTML = `<thead><tr><th class="l">#</th><th class="l"></th><th>${t("created2")}</th><th>${t("done2")}</th><th>${t("cancel2")}</th><th>% ${t("cancel2")}</th><th>${t("avgT")}</th></tr></thead><tbody>` +
-      list.map(([k,o],i) => `<tr><td class="l" style="font-size:16px">${medal(i)}</td><td class="l"><b>${esc(k)}</b></td><td>${o.c}</td><td><b>${o.d}</b></td><td>${o.x}</td><td>${(o.d+o.x) ? Math.round(o.x/(o.d+o.x)*100) : 0}%</td><td>${o.d ? durTxt(o.dur/o.d) : "—"}</td></tr>`).join("") + "</tbody>";
+    window.__RT = {key, created, fin};
+    $("rtT").innerHTML = `<thead><tr><th class="l">#</th><th class="l"></th><th>${t("created2")}</th><th>${t("done2")}</th><th>${t("cancel2")}</th><th>% ${t("cancel2")}</th><th>${t("avgT")}</th><th>⭐ ${t("qBx")}</th></tr></thead><tbody>` +
+      list.map(([k,o],i) => `<tr data-p="${esc(k)}" style="cursor:pointer"><td class="l" style="font-size:16px">${medal(i)}</td><td class="l"><b style="text-decoration:underline dotted">${esc(k)}</b></td><td>${o.c}</td><td><b>${o.d}</b></td><td>${o.x}</td><td>${(o.d+o.x) ? Math.round(o.x/(o.d+o.x)*100) : 0}%</td><td>${o.d ? durTxt(o.dur/o.d) : "—"}</td><td>${o.qn ? (o.qs/o.qn).toFixed(1) + " (" + o.qn + ")" : "—"}</td></tr>`).join("") + "</tbody>";
   }
+  $("rtT").querySelectorAll("[data-p]").forEach(tr => tr.onclick = () => showPerson(tr.dataset.p));
+  if(RT === "stf") $("rtDetail").innerHTML = "";
+  else if(window.__RTP) showPerson(window.__RTP, true);
   // причины отмен
   const rs = {}; const rr = {};
   cn.forEach(r => { (r.cancel_reason || "—").split(/;\s*/).filter(Boolean).forEach(x => { x = x.trim().slice(0,60) || "—"; rs[x] = (rs[x]||0)+1; const g = r.region||"—"; rr[x] = rr[x]||{}; rr[x][g] = (rr[x][g]||0)+1; }); });
@@ -1283,13 +1570,49 @@ function renderAna(){
   $("rsT").innerHTML = `<thead><tr><th class="l">${t("reason")}</th><th>${t("count")}</th>${rgs.map(g => `<th>${esc(g)}</th>`).join("")}</tr></thead><tbody>` +
     top.map(([k,v]) => `<tr><td class="l" style="white-space:normal;min-width:200px">${esc(k)}</td><td><b>${v}</b></td>${rgs.map(g => `<td>${(rr[k]||{})[g]||""}</td>`).join("")}</tr>`).join("") + "</tbody>";
 }
+function showPerson(name, quiet){
+  const R = window.__RT; if(!R) return;
+  window.__RTP = name;
+  const seen = new Set(); const rows = R.created.concat(R.fin).filter(r => (r[R.key] || "—") === name && !seen.has(r.id) && seen.add(r.id))
+    .sort((a,b) => new Date(a.created_at) - new Date(b.created_at));
+  if(!rows.length){ $("rtDetail").innerHTML = ""; return; }
+  $("rtDetail").innerHTML = `<div class="card-h" style="margin:0 0 8px"><h2 style="margin:0">📋 ${t("rtDetT")}: ${esc(name)} · ${rows.length}</h2><button class="btn ghost sm" id="bRtClose">✕</button></div>
+    <div class="tw"><table><thead><tr><th class="l">№</th><th class="l">ID</th><th class="l">${t("accepted")}</th><th class="l">${t("creator")}</th><th class="l">${t("stageH")}</th><th class="l">${t("region")}</th><th class="l">${t("masterH")}</th><th class="l">${t("card")}</th><th class="l">${t("visitH")}</th><th class="l">${t("finishedH")}</th><th class="l">${t("took")}</th><th></th></tr></thead><tbody>` +
+    rows.map((r,i) => `<tr><td class="l ord">${i+1}</td><td class="l mono"><a href="${BXURL(r.id)}" target="_blank" style="color:inherit"><b>${r.id}</b></a></td><td class="l"><b>${dt(r.created_at)}</b></td><td class="l">${esc(r.created_by)}</td>
+      <td class="l"><span class="st st-${r.status}">${esc(r.stage_name)}</span></td><td class="l">${esc(r.region)}</td><td class="l">${esc(r.master)}</td><td class="l mono">${esc(r.card)}</td>
+      <td class="l">${r.visit_at ? dt(r.visit_at).slice(0,10) : ""}</td><td class="l">${(r.status==="done"||r.status==="cancel") && r.done_at ? dt(r.done_at) : ""}${r.status==="cancel" && r.cancel_reason ? `<span class="sm-t" style="color:var(--red)">${esc(r.cancel_reason)}</span>` : ""}</td>
+      <td class="l">${durTxt(((r.status==="done"||r.status==="cancel") && r.done_at ? new Date(r.done_at) : new Date()) - new Date(r.created_at))}${(r.status==="new"||r.status==="work") ? ` <span class="muted">(${t("procNow")})</span>` : ""}</td>
+      <td><button class="btn sec sm" data-pr="${r.id}">⏱ ${t("procBtn")}</button></td></tr>`).join("") + "</tbody></table></div>";
+  $("bRtClose").onclick = () => { $("rtDetail").innerHTML = ""; window.__RTP = null; };
+  $("rtDetail").querySelectorAll("[data-pr]").forEach(b => b.onclick = () => showProcess(rows.find(x => String(x.id) === b.dataset.pr)));
+  if(!quiet) $("rtDetail").scrollIntoView({behavior:"smooth", block:"start"});
+}
+async function showProcess(r){
+  $("mhTitle").textContent = t("procT") + ": " + r.id;
+  const SN = {}; (ALLBX||[]).forEach(x => SN[x.stage_id] = x.stage_name);
+  let steps = null;
+  if(S.role === "admin"){
+    try{ let base = ($("bxHook").value || "").trim() || await rpc("ofs_kv_get",{p_token:tk(), p_k:"bx_hook"});
+      if(base){ base = base.replace(/\/[a-z_.]+\.json.*$/i, "/").replace(/\/?$/, "/");
+        const j = await (await fetch(base + "crm.stagehistory.list.json", {method:"POST", headers:{"Content-Type":"application/json"}, body:JSON.stringify({entityTypeId:2, filter:{OWNER_ID:r.id}, order:{ID:"ASC"}})})).json();
+        if(!j.error) steps = ((j.result && j.result.items) || []).map(x => ({stage:x.STAGE_ID, at:x.CREATED_TIME})); }
+    }catch(e){}
+  }
+  if(!steps || !steps.length) steps = [{stage:"NEW", at:r.created_at}].concat(r.stage_id !== "NEW" ? [{stage:r.stage_id, at:(r.status==="done"||r.status==="cancel") ? r.done_at : r.modified_at}] : []);
+  const stCls = id => id==="NEW" ? "new" : id==="WON" ? "done" : id==="LOSE" ? "cancel" : "work";
+  $("mhList").innerHTML = `<div class="muted">${t("creator")}: <b>${esc(r.created_by)}</b> · ${t("masterH")}: <b>${esc(r.master)||"—"}</b> · ${esc(r.region)}</div>` +
+    steps.map((x,i) => { const next = steps[i+1] ? new Date(steps[i+1].at) : ((r.status==="new"||r.status==="work") ? new Date() : null);
+      return `<div><span class="st st-${stCls(x.stage)}">${esc(SN[x.stage] || (x.stage==="NEW" ? t("st_new") : x.stage))}</span><b>${dt(x.at)}</b><span class="muted">${next ? "⏱ " + durTxt(next - new Date(x.at)) + (steps[i+1] ? "" : " (" + t("procNow") + ")") : ""}</span></div>`; }).join("") +
+    (S.role !== "admin" ? `<p class="muted">${t("procNoHook")}</p>` : "");
+  $("mHist").classList.remove("hidden");
+}
 async function renderStaffRating(f, to){
   try{ const rows = await rpc("ofs_conn_get",{p_token:tk(), p_from:f, p_to:to});
-    const m = new Map(); rows.forEach(r => { const k = (r.employee||"").trim() || "—"; if(!m.has(k)) m.set(k, {c:0,d:0,x:0,nc:0}); const o = m.get(k); o.c++; if(r.status==="done") o.d++; if(r.status==="cancel") o.x++; if(!r.card) o.nc++; });
+    const m = new Map(); rows.forEach(r => { const k = (r.employee||"").trim() || "—"; if(!m.has(k)) m.set(k, {c:0,d:0,x:0,nc:0,qs:0,qn:0}); const o = m.get(k); o.c++; if(r.status==="done") o.d++; if(r.status==="cancel") o.x++; if(!r.card) o.nc++; if(r.q_score){ o.qs += r.q_score; o.qn++; } });
     const list = [...m.entries()].sort((a,b) => (b[1].c - a[1].c));
     const medal = i => i===0?"🥇":i===1?"🥈":i===2?"🥉":(i+1);
-    $("rtT").innerHTML = `<thead><tr><th class="l">#</th><th class="l">${t("employee")}</th><th>${t("reqsH")}</th><th>${t("stDoneP")}</th><th>${t("stCancelP")}</th><th>${t("noCard")}</th></tr></thead><tbody>` +
-      (list.length ? list.map(([k,o],i) => `<tr><td class="l" style="font-size:16px">${medal(i)}</td><td class="l"><b>${esc(k)}</b></td><td><b>${o.c}</b></td><td>${o.d}</td><td>${o.x}</td><td>${o.nc}</td></tr>`).join("") : `<tr><td colspan="6" class="muted l" style="padding:18px">${t("noData")}</td></tr>`) + "</tbody>";
+    $("rtT").innerHTML = `<thead><tr><th class="l">#</th><th class="l">${t("employee")}</th><th>${t("reqsH")}</th><th>${t("stDoneP")}</th><th>${t("stCancelP")}</th><th>${t("noCard")}</th><th>⭐ ${t("qAvg")}</th></tr></thead><tbody>` +
+      (list.length ? list.map(([k,o],i) => `<tr><td class="l" style="font-size:16px">${medal(i)}</td><td class="l"><b>${esc(k)}</b></td><td><b>${o.c}</b></td><td>${o.d}</td><td>${o.x}</td><td>${o.nc}</td><td>${o.qn ? (o.qs/o.qn).toFixed(1) + " (" + o.qn + ")" : "—"}</td></tr>`).join("") : `<tr><td colspan="7" class="muted l" style="padding:18px">${t("noData")}</td></tr>`) + "</tbody>";
   }catch(e){ alert(e.message); }
 }
 
@@ -1382,7 +1705,8 @@ async function loadSum(){
     $("todayTotal").innerHTML = `${t("todayTotal")}: <b>${tod.length}</b> · ${t("submitted")} ${Object.keys(tc).length} ${t("of")} ${OFFICES.length}`;
     const a = agg(rows);
     const scA = {}; rows.forEach(r => scA[r.status] = (scA[r.status]||0)+1);
-    $("kpis").innerHTML = [[t("kTotal"), a.n, "var(--pri)"],[t("stNewP"), scA.new||0, "var(--gold)"],[t("stWorkP"), scA.work||0, "var(--blue)"],[t("stDoneP"), scA.done||0, "var(--pri2)"],[t("stCancelP"), scA.cancel||0, "var(--red)"],["Стандарт", a["Стандарт"].n, "var(--blue)"],["Иҷтимоӣ", a["Иҷтимоӣ"].n, "var(--gold)"],["Симо", a["Симо"].n, "var(--vio)"],
+    const qr = rows.filter(r => r.q_score); const qAvgTxt = qr.length ? (qr.reduce((x,r)=>x+r.q_score,0)/qr.length).toFixed(1) + " ★" : "—";
+    $("kpis").innerHTML = [["⭐ " + t("qAvg"), qAvgTxt, "var(--gold)"],[t("kTotal"), a.n, "var(--pri)"],[t("stNewP"), scA.new||0, "var(--gold)"],[t("stWorkP"), scA.work||0, "var(--blue)"],[t("stDoneP"), scA.done||0, "var(--pri2)"],[t("stCancelP"), scA.cancel||0, "var(--red)"],["Стандарт", a["Стандарт"].n, "var(--blue)"],["Иҷтимоӣ", a["Иҷтимоӣ"].n, "var(--gold)"],["Симо", a["Симо"].n, "var(--vio)"],
       [t("noCard"), a.nocard, "var(--gold-d)"],[t("kDup"), DUPSET.size, "var(--red)"],[t("kTuner"), a.tuner, "var(--pri2)"],[t("kSum"), fmt(a.sum), "var(--pri)"]]
       .map(([l,v,c]) => `<div class="kpi" style="--c:${c}"><div class="l">${l}</div><div class="v">${v}</div></div>`).join("");
     const byDay = {}; rows.forEach(r => byDay[r.cdate] = (byDay[r.cdate]||0)+1);
@@ -1455,8 +1779,10 @@ function renderAll(){
 async function loadUsers(){
   try{
     USERS = await rpc("ofs_admin_users",{p_token:tk()});
+    renderViewers();
+    const VIEW = USERS; const USERS_MAIN = USERS.filter(u => u.role !== "viewer");
     $("tUsersT").innerHTML = `<thead><tr><th class="l">${t("office")}</th><th class="l">${t("login2")}</th><th class="l">${t("status")}</th><th class="l">${t("lastLogin")}</th><th></th></tr></thead><tbody>` +
-      USERS.map(u => `<tr><td class="l"><b>${esc(u.role==="admin" ? t("boss") : u.name)}</b></td><td class="l mono">${esc(u.login)}</td>
+      USERS_MAIN.map(u => `<tr><td class="l"><b>${esc(u.role==="admin" ? t("boss") : u.name)}</b></td><td class="l mono">${esc(u.login)}</td>
         <td class="l"><span class="tag ${u.active?"on":"off"}">${t(u.active?"active":"blocked")}</span></td>
         <td class="l muted">${u.last_login ? dt(u.last_login) : t("never")}</td>
         <td><button class="btn sm" data-c="${u.id}">${t("newCred")}</button>
@@ -1467,11 +1793,36 @@ async function loadUsers(){
       try{ await rpc("ofs_admin_set_active",{p_token:tk(), p_user:+b.dataset.a, p_active:on}); loadUsers(); }catch(e){ alert(e.message); } });
   }catch(e){ alert(e.message); }
 }
+async function renderViewers(){
+  const vs = USERS.filter(u => u.role === "viewer");
+  try{ const regs = [...new Set((await getAllBx()).map(r => r.region).filter(Boolean))].sort(); const cur = $("vwReg").value;
+    $("vwReg").innerHTML = regs.map(r => `<option ${r===cur?"selected":""}>${esc(r)}</option>`).join("");
+    if(!$("vwPass").value) $("vwPass").value = genPass();
+    $("vwT").innerHTML = `<thead><tr><th class="l">${t("vwName")}</th><th class="l">${t("region")}</th><th class="l">${t("login2")}</th><th class="l">${t("status")}</th><th class="l">${t("lastLogin")}</th><th></th></tr></thead><tbody>` +
+      (vs.length ? vs.map(u => `<tr><td class="l"><b>${esc(u.name)}</b></td><td class="l"><select data-rg="${u.id}" style="width:auto;padding:6px 8px">${regs.map(r => `<option ${r===u.region?"selected":""}>${esc(r)}</option>`).join("")}</select></td>
+        <td class="l mono">${esc(u.login)}</td><td class="l"><span class="tag ${u.active?"on":"off"}">${t(u.active?"active":"blocked")}</span></td><td class="l muted">${u.last_login ? dt(u.last_login) : t("never")}</td>
+        <td><button class="btn sm" data-vc="${u.id}">${t("newCred")}</button> <button class="btn ${u.active?"red":"sec"} sm" data-va="${u.id}" data-v="${!u.active}">${t(u.active?"block":"unblock")}</button></td></tr>`).join("")
+       : `<tr><td colspan="6" class="muted l" style="padding:16px">—</td></tr>`) + "</tbody>";
+    $("vwT").querySelectorAll("[data-rg]").forEach(sl => sl.onchange = async () => { try{ await rpc("ofs_admin_set_region",{p_token:tk(), p_user:+sl.dataset.rg, p_region:sl.value}); }catch(e){ alert(e.message); } });
+    $("vwT").querySelectorAll("[data-vc]").forEach(b => b.onclick = () => openCred(+b.dataset.vc));
+    $("vwT").querySelectorAll("[data-va]").forEach(b => b.onclick = async () => { const on = b.dataset.v === "true"; if(!on && !confirm(t("confirmBlock"))) return;
+      try{ await rpc("ofs_admin_set_active",{p_token:tk(), p_user:+b.dataset.va, p_active:on}); loadUsers(); }catch(e){ alert(e.message); } });
+  }catch(e){ msg("vwMsg", e.message); }
+}
+$("fVw").onsubmit = async e => {
+  e.preventDefault(); msg("vwMsg","");
+  try{ await rpc("ofs_admin_add_viewer",{p_token:tk(), p_name:$("vwName").value, p_login:$("vwLogin").value, p_password:$("vwPass").value.trim(), p_region:$("vwReg").value});
+    const txt = `Марказҳои Хизматрасонӣ — ${t("viewerR")} (${$("vwReg").value})\n${SHARE}\n${t("lLogin")}: ${$("vwLogin").value.trim()}\n${t("lPass")}: ${$("vwPass").value.trim()}`;
+    $("vwCred").textContent = txt; $("bVwWa").href = "https://wa.me/?text=" + encodeURIComponent(txt); $("vwOut").classList.remove("hidden");
+    $("vwName").value = ""; $("vwLogin").value = ""; $("vwPass").value = genPass(); loadUsers();
+  }catch(er){ msg("vwMsg", er.message); }
+};
+$("bVwCopy").onclick = () => copy($("vwCred").textContent, $("bVwCopy"));
 let CU = null;
 function genPass(){ const r = crypto.getRandomValues(new Uint32Array(6)); return [...r].map(x => x % 10).join(""); }
 function openCred(id){
   CU = USERS.find(u => u.id === id);
-  $("mcTitle").textContent = t("newCred") + " — " + (CU.role==="admin" ? t("boss") : CU.name);
+  $("mcTitle").textContent = t("newCred") + " — " + (CU.role==="admin" ? t("boss") : CU.name + (CU.role==="viewer" ? " (" + CU.region + ")" : ""));
   $("mcName").value = CU.role==="office" ? CU.name : ""; $("mcNameBox").classList.toggle("hidden", CU.role!=="office");
   $("mcLogin").value = CU.login; $("mcPass").value = genPass();
   msg("mcMsg",""); $("mcOut").classList.add("hidden"); $("mCred").classList.remove("hidden");
