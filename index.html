@@ -473,6 +473,7 @@ tr.firstrow td{background:var(--pri-l)!important}
           <div><button class="btn sec" id="bDyX" data-t="xlsx"></button></div>
         </div>
         <p class="muted" style="margin:10px 0 0" data-t="dyHint"></p>
+        <div id="dyFresh" style="margin-top:8px;font-size:14px"></div>
       </div>
       <div class="kpis" id="dyKpis"></div>
       <div id="dyGrid" class="grid" style="grid-template-columns:repeat(auto-fill,minmax(330px,1fr))"></div>
@@ -652,7 +653,7 @@ ru:{lgSub:"Учёт заявок на подключение по всем оф�
  loginHint:"Не входит? Проверьте раскладку клавиатуры. Забыли пароль — обратитесь к руководителю.",appSub:"Заявки на подключение",logout:"Выйти",
  pSum:"Сводка",pAll:"Все заявки",pEntry:"Внести заявку",pDup:"Совпадения карт",pDays:"Офисы по дням",pMoves:"Движение по стадиям",dyView:"Вид",dyDay:"Один день",dyMonth:"Месяц (таблица)",callc:"Колл-центр",myant:"Мой АНТ (клиенты сами)",noOffice2:"Офис не указан",
  dyHint:"Новые заявки «Подключения», которые колл-центр и каждый офис открыли в этот день. Каждый день сохраняется в архив и не меняется. Офис определяется по тому, кто создал заявку — привязку задайте в «Сотрудники» → «Кто создаёт заявки в Битриксе».",
- dyOpened:"открыто",dyNone:"За день заявок нет",dyMoved:"переходов",dyTotal:"Всего за день",dyNow:"Стадия сейчас",
+ dyOpened:"открыто",dyFresh:"Данные из Битрикса на",dyUpdating:"обновляю…",dyNone:"За день заявок нет",dyMoved:"переходов",dyTotal:"Всего за день",dyNow:"Стадия сейчас",
  mvFromSt:"Из стадии",mvToSt:"В стадию",mvMatrix:"Откуда → куда",mvMatrixHint:"Строки — из какой стадии, столбцы — в какую. Нажмите на число, чтобы отфильтровать список.",mvList:"Переходы",mvWas:"Было в стадии",
  ppMine:"Показывать на сайте только заявки колл-центра и моих офисов (остальные скрыть)",ppTitle:"Кто создаёт заявки в Битриксе",ppGuess:"✨ Подставить подсказки",ppHint:"Выберите для каждого человека его офис или «Колл-центр». Это нужно для раздела «Офисы по дням». «Подставить подсказки» заполнит пустые по имени и региону — проверьте результат.",ppCount:"Заявок (30 дн.)",ppRegions:"Регионы",
  rtClick:"👆 Нажмите на строку, чтобы увидеть все заявки этого человека: ID, когда создана и процесс работы.",rtDetT:"Заявки",procBtn:"Процесс",procT:"Процесс работы заявки",procNow:"сейчас",procNoHook:"Подробная история стадий доступна руководителю при подключённом вебхуке Битрикса.",visitH:"Выезд",finishedH:"Завершена / отменена",
@@ -667,7 +668,7 @@ ru:{lgSub:"Учёт заявок на подключение по всем оф�
  vwTitle:"Руководители регионов (только просмотр)",vwHint:"Видят только свой регион: Битрикс, просроченные, аналитику и карту. Ничего не могут менять.",vwName:"Ф.И.О.",e_NOREGION:"Выберите регион",
  allTitle:"Получить всё одной кнопкой",allHint:"Обновит данные из Битрикса и скачает один Excel со всей информацией",allBtn:"📥 Получить всё",pYear:"Этот год",pAllTime:"Всё время",
  gaSync:"1/3 Обновляю данные из Битрикса…",gaSyncOld:"1/3 Загружаю из Битрикса заявки за выбранный период (может занять несколько минут)…",gaCollect:"2/3 Собираю информацию…",gaBuild:"3/3 Создаю Excel…",gaDone:"✓ Готово, файл скачан",gaNoHook:"(вебхук Битрикса не указан — данные Битрикса без обновления)",
- pCtrl:"Контроль",pAna:"Аналитика",pPlan:"План",pTg:"Telegram",autoSync:"Автообновление из Битрикса каждые 10 минут (пока сайт открыт)",autoLast:"последнее:",
+ pCtrl:"Контроль",pAna:"Аналитика",pPlan:"План",pTg:"Telegram",autoSync:"Автообновление из Битрикса каждые 5 минут (пока сайт открыт)",autoLast:"последнее:",
  overTitle:"Просроченные заявки Битрикса",overDays:"Дольше, дней",days:"дн.",overSite:"Незавершённые заявки офисов (сайт) дольше 3 дней",overAll:"Все стадии",
  matchTitle:"Сверка: заявки сайта ↔ Битрикс",matchHint:"Сравнение заявок, внесённых офисами на сайте, со сделками Битрикса по ID и номеру карты.",
  mOk:"✓ Совпало по ID",mCard:"✓ Найдено по карте",mDiff:"⚠ Карта отличается",mNone:"✗ Нет в Битриксе",inBx:"В Битриксе",
@@ -711,7 +712,7 @@ tj:{lgSub:"Ҳисоби дархостҳои пайвастшавӣ дар ҳа�
  loginHint:"Ворид намешавад? Забони клавиатураро санҷед. Рамзро фаромӯш кардед — ба роҳбар муроҷиат кунед.",appSub:"Дархостҳои пайвастшавӣ",logout:"Баромад",
  pSum:"Ҷамъбаст",pAll:"Ҳамаи дархостҳо",pEntry:"Сабти дархост",pDup:"Кортҳои такрорӣ",pDays:"Офисҳо аз рӯи рӯзҳо",pMoves:"Ҳаракат аз рӯи марҳилаҳо",dyView:"Намуд",dyDay:"Як рӯз",dyMonth:"Моҳ (ҷадвал)",callc:"Колл-марказ",myant:"Мой АНТ (худи мизоҷон)",noOffice2:"Офис нишон дода нашуд",
  dyHint:"Дархостҳои «Пайвастшавӣ», ки ҳар офис дар Битрикс кушодааст. Ҳар рӯз ба бойгонӣ сабт мешавад ва тағйир намеёбад. Офис аз рӯи сохтори дархост муайян мешавад — дар «Кормандон» танзим кунед.",
- dyOpened:"кушода",dyNone:"Дар рӯз дархост нест",dyMoved:"гузариш",dyTotal:"Ҳамагӣ дар рӯз",dyNow:"Марҳилаи ҳозира",
+ dyOpened:"кушода",dyFresh:"Маълумоти Битрикс то",dyUpdating:"навсозӣ…",dyNone:"Дар рӯз дархост нест",dyMoved:"гузариш",dyTotal:"Ҳамагӣ дар рӯз",dyNow:"Марҳилаи ҳозира",
  mvFromSt:"Аз марҳила",mvToSt:"Ба марҳила",mvMatrix:"Аз куҷо → ба куҷо",mvMatrixHint:"Сатрҳо — аз кадом марҳила, сутунҳо — ба кадом. Рақамро пахш кунед.",mvList:"Гузаришҳо",mvWas:"Дар марҳила буд",
  ppMine:"Дар сомона танҳо дархостҳои колл-марказ ва офисҳои ман (боқимонда пинҳон)",ppTitle:"Кӣ дар Битрикс дархост месозад",ppGuess:"✨ Пешниҳодҳоро гузоштан",ppHint:"Барои ҳар шахс офис ё «Колл-марказ»-ро интихоб кунед. Ин барои «Офисҳо аз рӯи рӯзҳо» лозим аст.",ppCount:"Дархост (30 рӯз)",ppRegions:"Минтақаҳо",
  rtClick:"👆 Сатрро пахш кунед, то ҳамаи дархостҳои ин шахсро бинед: ID, кай сохта шуд ва раванди кор.",rtDetT:"Дархостҳо",procBtn:"Раванд",procT:"Раванди кори дархост",procNow:"ҳозир",procNoHook:"Таърихи муфассали марҳилаҳо барои роҳбар бо вебхуки Битрикс дастрас аст.",visitH:"Рафтан",finishedH:"Анҷом / бекор",
@@ -726,7 +727,7 @@ tj:{lgSub:"Ҳисоби дархостҳои пайвастшавӣ дар ҳа�
  vwTitle:"Роҳбарони минтақаҳо (танҳо дидан)",vwHint:"Танҳо минтақаи худро мебинанд: Битрикс, мӯҳлатгузашта, таҳлил ва харита. Чизе тағйир дода наметавонанд.",vwName:"Ному насаб",e_NOREGION:"Минтақаро интихоб кунед",
  allTitle:"Ҳама чиз бо як тугма",allHint:"Маълумотро аз Битрикс нав мекунад ва як Excel бо ҳама маълумот боргирӣ мекунад",allBtn:"📥 Гирифтани ҳама",pYear:"Ҳамин сол",pAllTime:"Тамоми вақт",
  gaSync:"1/3 Навсозӣ аз Битрикс…",gaSyncOld:"1/3 Боргирии дархостҳо аз Битрикс барои давраи интихобшуда (чанд дақиқа)…",gaCollect:"2/3 Ҷамъоварии маълумот…",gaBuild:"3/3 Сохтани Excel…",gaDone:"✓ Тайёр, файл боргирӣ шуд",gaNoHook:"(вебхуки Битрикс нест — маълумоти Битрикс нав нашуд)",
- pCtrl:"Назорат",pAna:"Таҳлил",pPlan:"Нақша",pTg:"Telegram",autoSync:"Навсозии худкор аз Битрикс ҳар 10 дақиқа (то сомона кушода аст)",autoLast:"охирин:",
+ pCtrl:"Назорат",pAna:"Таҳлил",pPlan:"Нақша",pTg:"Telegram",autoSync:"Навсозии худкор аз Битрикс ҳар 5 дақиқа (то сомона кушода аст)",autoLast:"охирин:",
  overTitle:"Дархостҳои мӯҳлатгузаштаи Битрикс",overDays:"Зиёда аз, рӯз",days:"рӯз",overSite:"Дархостҳои анҷомнаёфтаи офисҳо (сомона) зиёда аз 3 рӯз",overAll:"Ҳамаи марҳилаҳо",
  matchTitle:"Муқоиса: дархостҳои сомона ↔ Битрикс",matchHint:"Муқоисаи дархостҳои офисҳо дар сомона бо дархостҳои Битрикс аз рӯи ID ва рақами карта.",
  mOk:"✓ Аз рӯи ID мувофиқ",mCard:"✓ Аз рӯи карта ёфт шуд",mDiff:"⚠ Карта фарқ мекунад",mNone:"✗ Дар Битрикс нест",inBx:"Дар Битрикс",
@@ -1233,9 +1234,10 @@ $("bBxSync").onclick = () => bxSyncRun(false);
 $("bxSyncFrom").addEventListener("change", e => { if(e.target.value) localStorage.setItem("mx_syncfrom", e.target.value); });
 function setupAuto(){
   clearInterval(AUTOT); AUTOT = null;
+  if(!localStorage.getItem("mx_auto_v2")){ localStorage.setItem("mx_auto", "1"); localStorage.setItem("mx_auto_v2", "1"); }
   const on = localStorage.getItem("mx_auto") !== "0";
   $("bxAuto").checked = on;
-  if(on && S && S.role === "admin"){ AUTOT = setInterval(() => bxSyncRun(true), 10*60*1000); setTimeout(() => bxSyncRun(true), 4000); }
+  if(on && S && S.role === "admin"){ AUTOT = setInterval(() => { bxSyncRun(true).then(() => { if(CUR === "tDays") loadDays(); }); }, 5*60*1000); setTimeout(() => bxSyncRun(true), 4000); }
 }
 $("bxAuto").onchange = e => { localStorage.setItem("mx_auto", e.target.checked ? "1" : "0"); setupAuto(); };
 $("bBxXlsx").onclick = async () => {
@@ -1375,6 +1377,15 @@ async function loadDays(){
   let f = $("dyDate").value, to = f;
   if(month){ const [y,m] = $("dyMonth").value.split("-").map(Number); f = $("dyMonth").value + "-01"; to = $("dyMonth").value + "-" + String(new Date(y, m, 0).getDate()).padStart(2,"0"); }
   try{ await stageNames(); DY = await rpc("ofs_days_get",{p_token:tk(), p_from:f, p_to:to}); month ? renderMonth(f, to) : renderDay(); }catch(e){ alert(e.message); }
+  // свежие данные: если с последнего обновления из Битрикса прошло больше 2 минут — обновляем и перерисовываем
+  try{ const info = await rpc("ofs_bx_info",{p_token:tk()});
+    $("dyFresh").innerHTML = info && info.synced ? `🕓 ${t("dyFresh")}: <b>${dt(info.synced)}</b>` : "";
+    if(S.role === "admin" && !SYNCING && info && info.synced && Date.now() - new Date(info.synced) > 2*60*1000 && !window.__dySyncing){
+      window.__dySyncing = true; $("dyFresh").innerHTML += ` · ⟳ ${t("dyUpdating")}`;
+      await bxSyncRun(true); window.__dySyncing = false;
+      if(CUR === "tDays"){ DY = await rpc("ofs_days_get",{p_token:tk(), p_from:f, p_to:to}); month ? renderMonth(f, to) : renderDay();
+        const i2 = await rpc("ofs_bx_info",{p_token:tk()}); $("dyFresh").innerHTML = `🕓 ${t("dyFresh")}: <b>${dt(i2.synced)}</b>`; } }
+  }catch(e){ window.__dySyncing = false; }
 }
 const offOf = r => r.office === "Колл-центр" ? t("callc") : r.office === "Мой АНТ" ? t("myant") : (r.office || "");
 function renderDay(){
