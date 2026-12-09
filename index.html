@@ -1449,7 +1449,9 @@ $("ppQ").oninput = () => renderPeople();
 async function loadPeople(){ try{ PP = await rpc("ofs_bx_people_get",{p_token:tk()}); renderPeople(); }catch(e){} }
 function guessOffice(p){
   const n = p.name.toLowerCase(), offs = OFFICES.map(o => o.name);
-  for(const o of offs){ const key = o.toLowerCase().replace(/^[а-яё]\.\s*/,"").slice(0,6); if(key.length >= 4 && n.includes(key)) return o; }
+  // офис по явному слову в имени учётной записи («ЦО Гафуров», «Парвиз Хистеварз»), фамилии не учитываем
+  const KW = {"хистеварз":"Хистеварз","гафуров":"Б. Гафуров","панджшанбе":"Панджшанбе","исфара":"Исфара","истаравшан":"Истаравшан","спитамен":"Спитамен","худжанд":"Худжанд","расулов":"Дж. Расулов"};
+  for(const [k,o] of Object.entries(KW)){ if(n.split(/\s+/).some(w => w === k || w === "цо" && n.includes(k))) return offs.includes(o) ? o : o; }
   if(/коромуз|онлайн|administrator|консультант/i.test(p.name)) return "Колл-центр";
   if(n.includes("конибод") || n.includes("канибад")) return "Конибодом";
   const regs = (p.regions||[]).filter(Boolean);
