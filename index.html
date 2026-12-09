@@ -1073,7 +1073,7 @@ let BX = [], BXDUPS = [];
 const BXURL = id => `https://bitrix.ant.tj/crm/deal/details/${id}/`;
 async function loadBx(){
   if(!$("bxFrom").value){ const td = today(); $("bxFrom").value = td.slice(0,8) + "01"; $("bxTo").value = td;
-    const [y,m] = td.split("-").map(Number); $("bxSyncFrom").value = `${m===1?y-1:y}-${String(m===1?12:m-1).padStart(2,"0")}-01`; }
+    const [y,m] = td.split("-").map(Number); $("bxSyncFrom").value = localStorage.getItem("mx_syncfrom") || `${m===1?y-1:y}-${String(m===1?12:m-1).padStart(2,"0")}-01`; }
   try{
     const [rows, dups, info, hook] = await Promise.all([rpc("ofs_bx_get",{p_token:tk(), p_from:$("bxFrom").value, p_to:$("bxTo").value}),
       rpc("ofs_bx_dups",{p_token:tk()}), rpc("ofs_bx_info",{p_token:tk()}), S.role === "admin" ? rpc("ofs_kv_get",{p_token:tk(), p_k:"bx_hook"}) : null]);
@@ -1163,6 +1163,7 @@ async function bxSyncRun(auto){
   SYNCING = false; B.disabled = false;
 }
 $("bBxSync").onclick = () => bxSyncRun(false);
+$("bxSyncFrom").addEventListener("change", e => { if(e.target.value) localStorage.setItem("mx_syncfrom", e.target.value); });
 function setupAuto(){
   clearInterval(AUTOT); AUTOT = null;
   const on = localStorage.getItem("mx_auto") !== "0";
