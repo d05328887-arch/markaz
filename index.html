@@ -651,7 +651,7 @@ ru:{lgSub:"Учёт заявок на подключение по всем оф�
  login:"Вход",loginSub:"Введите логин и пароль, которые выдал руководитель.",lLogin:"Логин",lPass:"Пароль",show:"показать",hide:"скрыть",enter:"Войти",
  loginHint:"Не входит? Проверьте раскладку клавиатуры. Забыли пароль — обратитесь к руководителю.",appSub:"Заявки на подключение",logout:"Выйти",
  pSum:"Сводка",pAll:"Все заявки",pEntry:"Внести заявку",pDup:"Совпадения карт",pDays:"Офисы по дням",pMoves:"Движение по стадиям",dyView:"Вид",dyDay:"Один день",dyMonth:"Месяц (таблица)",callc:"Колл-центр",myant:"Мой АНТ (клиенты сами)",noOffice2:"Офис не указан",
- dyHint:"Заявки «Подключения», которые каждый офис открыл в Битриксе. Каждый день сохраняется в архив и не меняется. Офис определяется по тому, кто создал заявку — привязку задайте в «Сотрудники» → «Кто создаёт заявки в Битриксе».",
+ dyHint:"Новые заявки «Подключения», которые колл-центр и каждый офис открыли в этот день. Каждый день сохраняется в архив и не меняется. Офис определяется по тому, кто создал заявку — привязку задайте в «Сотрудники» → «Кто создаёт заявки в Битриксе».",
  dyOpened:"открыто",dyNone:"За день заявок нет",dyMoved:"переходов",dyTotal:"Всего за день",dyNow:"Стадия сейчас",
  mvFromSt:"Из стадии",mvToSt:"В стадию",mvMatrix:"Откуда → куда",mvMatrixHint:"Строки — из какой стадии, столбцы — в какую. Нажмите на число, чтобы отфильтровать список.",mvList:"Переходы",mvWas:"Было в стадии",
  ppMine:"Показывать на сайте только заявки колл-центра и моих офисов (остальные скрыть)",ppTitle:"Кто создаёт заявки в Битриксе",ppGuess:"✨ Подставить подсказки",ppHint:"Выберите для каждого человека его офис или «Колл-центр». Это нужно для раздела «Офисы по дням». «Подставить подсказки» заполнит пустые по имени и региону — проверьте результат.",ppCount:"Заявок (30 дн.)",ppRegions:"Регионы",
@@ -874,7 +874,7 @@ async function start(){
   applyLang(); resetForm();
   document.body.classList.toggle("viewer", S.role === "viewer");
   document.querySelectorAll(".adminOnly").forEach(el => el.classList.toggle("hidden", !admin));
-  CUR = admin ? "tSum" : S.role === "viewer" ? "tBx" : "tEntry";
+  CUR = admin ? "tDays" : S.role === "viewer" ? "tDays" : "tEntry";
   if(admin){ await loadDups(true); setupAuto(); gaPeriod(); }
   if(admin || S.role === "viewer") setupNotify();
   buildNav(); show(CUR);
@@ -1390,8 +1390,7 @@ function renderDay(){
     return `<div class="card" style="margin:0;${empty && isOff ? "border:2px solid var(--red)" : ""}"><div class="card-h" style="margin-bottom:8px"><h2 style="margin:0">${k ? (isOff ? "🏢 " : k === t("myant") ? "📱 " : "☎️ ") + esc(k) : "❓ " + t("noOffice2")}</h2>
       <span class="chip ${empty ? "no" : "ok"}" style="padding:4px 12px"><b style="font-size:18px">${rows.length}</b>&nbsp;${t("dyOpened")}</span></div>` +
       (empty ? `<div class="muted">${t("dyNone")}</div>` : `<div class="tw"><table><tbody>` + rows.map(r => `<tr><td class="l"><b>${tm(r.created_at)}</b></td>
-        <td class="l mono"><a href="${BXURL(r.deal_id)}" target="_blank" style="color:inherit"><b>${r.deal_id}</b></a></td><td class="l" style="white-space:normal">${esc(r.created_by)}<span class="sm-t">${esc(r.region)}</span></td>
-        <td class="l"><span class="st st-${r.now_status||"new"}">${esc(r.now_stage || r.stage_first)}</span>${r.moves ? `<br><span class="qbtn" data-pd="${r.deal_id}">🔀 ${r.moves} ${t("dyMoved")}</span>` : ""}</td></tr>`).join("") + `</tbody></table></div>`) + `</div>`; }).join("");
+        <td class="l mono"><a href="${BXURL(r.deal_id)}" target="_blank" style="color:inherit"><b>${r.deal_id}</b></a></td><td class="l" style="white-space:normal">${esc(r.created_by)}</td></tr>`).join("") + `</tbody></table></div>`) + `</div>`; }).join("");
   $("dyGrid").querySelectorAll("[data-pd]").forEach(b => b.onclick = () => showProcess(DY.find(x => String(x.deal_id) === b.dataset.pd)));
 }
 function renderMonth(f, to){
@@ -1406,8 +1405,8 @@ function renderMonth(f, to){
       return `<td data-dd="${d}" style="cursor:pointer;${!v && isOff && d <= today() ? "background:var(--red-l);color:var(--red)" : ""}">${v || (isOff && d <= today() ? "0" : "")}</td>`; }).join("")}<td><b>${tot(n)}</b></td></tr>`).join("") + "</tbody>";
   $("dyMonT").querySelectorAll("[data-dd]").forEach(c => c.onclick = () => { $("dyMode").value = "day"; $("dyDate").value = c.dataset.dd; $("dyDayBox").classList.remove("hidden"); $("dyMonBox").classList.add("hidden"); loadDays(); });
 }
-$("bDyX").onclick = async () => { try{ await loadXLSX(); const aoa = [["Сана","Офис","Вақт","ID","Сохт","Минтақа","Марҳила ҳангоми сабт","Марҳилаи ҳозира","Гузаришҳо","Карта"],
-  ...DY.map(r => [dRu(r.day), offOf(r) || "—", tm(r.created_at), +r.deal_id, r.created_by, r.region, r.stage_first, r.now_stage || "", r.moves, r.card || ""])];
+$("bDyX").onclick = async () => { try{ await loadXLSX(); const aoa = [["Сана","Офис","Вақт","ID","Кӣ кушод"],
+  ...DY.map(r => [dRu(r.day), offOf(r) || "—", tm(r.created_at), +r.deal_id, r.created_by])];
   const wb = XLSX.utils.book_new(); XLSX.utils.book_append_sheet(wb, XLSX.utils.aoa_to_sheet(aoa), "Офисҳо аз рӯи рӯзҳо"); XLSX.writeFile(wb, `Ofisho_${$("dyMode").value==="month" ? $("dyMonth").value : $("dyDate").value}.xlsx`); }catch(e){ alert(e.message); } };
 
 /* ================= ДВИЖЕНИЕ ПО СТАДИЯМ ================= */
