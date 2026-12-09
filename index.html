@@ -1358,7 +1358,8 @@ $("bGetAll").onclick = async () => {
 /* ================= ОФИСЫ ПО ДНЯМ ================= */
 let DY = [], STN = null;
 const REG2OFF = {"Худжанд":"Худжанд","Б.Гафуров":"Б. Гафуров","Исфара":"Исфара","Канибадам":"Конибодом","Дж.Расулов":"Дж. Расулов","Спитаменский район":"Спитамен","Истаравшан":"Истаравшан"};
-async function stageNames(){ if(STN) return STN; STN = {}; try{ (await getAllBx()).forEach(x => STN[x.stage_id] = x.stage_name); }catch(e){} STN.NEW = STN.NEW || "Новая заявка"; STN.WON = STN.WON || "Выполнено"; STN.LOSE = STN.LOSE || "Отменено"; return STN; }
+async function stageNames(){ if(STN) return STN; STN = {}; try{ (await getAllBx()).forEach(x => STN[x.stage_id] = x.stage_name); }catch(e){} const ALLST = {NEW:"Новая заявка","7":"Территориальный мастер",UC_Y8TMYO:"Недозвон",UC_10KD9E:"Мавҷ нест",UC_FP5UVB:"Контроль качества",UC_CR8NMJ:"Неопределенные с выбором",UC_HAZX9E:"Стадия для смены территориального мастера",LOSE:"Отменено",WON:"Выполнено"};
+  for(const [k,v] of Object.entries(ALLST)) if(!STN[k]) STN[k] = v; return STN; }
 const stC = id => id==="NEW" ? "new" : id==="WON" ? "done" : id==="LOSE" ? "cancel" : "work";
 const offList = () => (OFFICES.length ? OFFICES.map(o => o.name) : Object.values(REG2OFF)).concat([t("callc")]);
 $("dyMode").onchange = () => { const m = $("dyMode").value === "month"; $("dyDayBox").classList.toggle("hidden", m); $("dyMonBox").classList.toggle("hidden", !m); loadDays(); };
@@ -1773,7 +1774,7 @@ async function showProcess(r){
   if(!r) return;
   if(!r.id && r.deal_id) r = Object.assign({}, r, {id:r.deal_id, stage_id:"", status:r.now_status || r.status});
   $("mhTitle").textContent = t("procT") + ": " + r.id;
-  const SN = {}; (ALLBX||[]).forEach(x => SN[x.stage_id] = x.stage_name);
+  const SN = Object.assign({}, await stageNames());
   let steps = null;
   try{ const h = await rpc("ofs_bx_hist_get",{p_token:tk(), p_deal:r.id}); if(h.length) steps = h.map(x => ({stage:x.stage, at:x.at})); }catch(e){}
   if((!steps || !steps.length) && S.role === "admin"){
