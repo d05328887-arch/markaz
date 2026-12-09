@@ -649,7 +649,7 @@ const I18N = {
 ru:{lgSub:"Учёт заявок на подключение по всем офисам — в одном месте.",lgP1:"Каждый офис входит под своим логином",lgP2:"Вносит заявки: ID, вид, сотрудник, карта",lgP3:"Руководитель видит сводку по всем 10 офисам",
  login:"Вход",loginSub:"Введите логин и пароль, которые выдал руководитель.",lLogin:"Логин",lPass:"Пароль",show:"показать",hide:"скрыть",enter:"Войти",
  loginHint:"Не входит? Проверьте раскладку клавиатуры. Забыли пароль — обратитесь к руководителю.",appSub:"Заявки на подключение",logout:"Выйти",
- pSum:"Сводка",pAll:"Все заявки",pEntry:"Внести заявку",pDup:"Совпадения карт",pDays:"Офисы по дням",pMoves:"Движение по стадиям",dyView:"Вид",dyDay:"Один день",dyMonth:"Месяц (таблица)",callc:"Колл-центр",noOffice2:"Офис не указан",
+ pSum:"Сводка",pAll:"Все заявки",pEntry:"Внести заявку",pDup:"Совпадения карт",pDays:"Офисы по дням",pMoves:"Движение по стадиям",dyView:"Вид",dyDay:"Один день",dyMonth:"Месяц (таблица)",callc:"Колл-центр",myant:"Мой АНТ (клиенты сами)",noOffice2:"Офис не указан",
  dyHint:"Заявки «Подключения», которые каждый офис открыл в Битриксе. Каждый день сохраняется в архив и не меняется. Офис определяется по тому, кто создал заявку — привязку задайте в «Сотрудники» → «Кто создаёт заявки в Битриксе».",
  dyOpened:"открыто",dyNone:"За день заявок нет",dyMoved:"переходов",dyTotal:"Всего за день",dyNow:"Стадия сейчас",
  mvFromSt:"Из стадии",mvToSt:"В стадию",mvMatrix:"Откуда → куда",mvMatrixHint:"Строки — из какой стадии, столбцы — в какую. Нажмите на число, чтобы отфильтровать список.",mvList:"Переходы",mvWas:"Было в стадии",
@@ -708,7 +708,7 @@ ru:{lgSub:"Учёт заявок на подключение по всем оф�
 tj:{lgSub:"Ҳисоби дархостҳои пайвастшавӣ дар ҳамаи офисҳо — дар як ҷо.",lgP1:"Ҳар офис бо логини худ ворид мешавад",lgP2:"Дархостҳоро сабт мекунад: ID, намуд, корманд, карта",lgP3:"Роҳбар ҷамъбасти ҳамаи 10 офисро мебинад",
  login:"Воридшавӣ",loginSub:"Логин ва рамзеро, ки роҳбар додааст, ворид кунед.",lLogin:"Логин",lPass:"Рамз",show:"нишон додан",hide:"пинҳон",enter:"Ворид шудан",
  loginHint:"Ворид намешавад? Забони клавиатураро санҷед. Рамзро фаромӯш кардед — ба роҳбар муроҷиат кунед.",appSub:"Дархостҳои пайвастшавӣ",logout:"Баромад",
- pSum:"Ҷамъбаст",pAll:"Ҳамаи дархостҳо",pEntry:"Сабти дархост",pDup:"Кортҳои такрорӣ",pDays:"Офисҳо аз рӯи рӯзҳо",pMoves:"Ҳаракат аз рӯи марҳилаҳо",dyView:"Намуд",dyDay:"Як рӯз",dyMonth:"Моҳ (ҷадвал)",callc:"Колл-марказ",noOffice2:"Офис нишон дода нашуд",
+ pSum:"Ҷамъбаст",pAll:"Ҳамаи дархостҳо",pEntry:"Сабти дархост",pDup:"Кортҳои такрорӣ",pDays:"Офисҳо аз рӯи рӯзҳо",pMoves:"Ҳаракат аз рӯи марҳилаҳо",dyView:"Намуд",dyDay:"Як рӯз",dyMonth:"Моҳ (ҷадвал)",callc:"Колл-марказ",myant:"Мой АНТ (худи мизоҷон)",noOffice2:"Офис нишон дода нашуд",
  dyHint:"Дархостҳои «Пайвастшавӣ», ки ҳар офис дар Битрикс кушодааст. Ҳар рӯз ба бойгонӣ сабт мешавад ва тағйир намеёбад. Офис аз рӯи сохтори дархост муайян мешавад — дар «Кормандон» танзим кунед.",
  dyOpened:"кушода",dyNone:"Дар рӯз дархост нест",dyMoved:"гузариш",dyTotal:"Ҳамагӣ дар рӯз",dyNow:"Марҳилаи ҳозира",
  mvFromSt:"Аз марҳила",mvToSt:"Ба марҳила",mvMatrix:"Аз куҷо → ба куҷо",mvMatrixHint:"Сатрҳо — аз кадом марҳила, сутунҳо — ба кадом. Рақамро пахш кунед.",mvList:"Гузаришҳо",mvWas:"Дар марҳила буд",
@@ -1201,6 +1201,7 @@ async function bxSyncRun(auto){
       const one = v => Array.isArray(v) ? v[0] : v, map = x => x==="NEW" ? "new" : x==="WON" ? "done" : x==="LOSE" ? "cancel" : "work";
       const ids = [...new Set(D.flatMap(d => [d.CREATED_BY_ID, d.ASSIGNED_BY_ID, one(d.UF_CRM_61023CE5D6889)]).filter(Boolean).map(String))];
       const U = {}; for(let i = 0; i < ids.length; i += 50){ const j = await call("user.get", {FILTER:{ID:ids.slice(i, i+50)}}); (j.result||[]).forEach(u => U[u.ID] = [u.LAST_NAME, u.NAME].filter(Boolean).join(" ").trim() || ("#" + u.ID)); }
+      ids.forEach(i => { if(!U[i]) U[i] = i === "17078" ? "Мой АНТ (приложение клиента)" : "Пользователь #" + i; });
       const rows = D.map(d => ({id:d.ID, created_at:d.DATE_CREATE, created_by:U[d.CREATED_BY_ID]||"", assigned:U[d.ASSIGNED_BY_ID]||"", master:U[one(d.UF_CRM_61023CE5D6889)]||"",
         stage_id:d.STAGE_ID, stage_name:SN[d.STAGE_ID]||d.STAGE_ID, status:map(d.STAGE_ID), modified_at:d.DATE_MODIFY||"",
         done_at: map(d.STAGE_ID)==="done" ? (d.UF_CRM_1656408121143||d.DATE_MODIFY||"") : map(d.STAGE_ID)==="cancel" ? (d.DATE_MODIFY||"") : "",
@@ -1361,7 +1362,7 @@ const REG2OFF = {"Худжанд":"Худжанд","Б.Гафуров":"Б. Га
 async function stageNames(){ if(STN) return STN; STN = {}; try{ (await getAllBx()).forEach(x => STN[x.stage_id] = x.stage_name); }catch(e){} const ALLST = {NEW:"Новая заявка","7":"Территориальный мастер",UC_Y8TMYO:"Недозвон",UC_10KD9E:"Мавҷ нест",UC_FP5UVB:"Контроль качества",UC_CR8NMJ:"Неопределенные с выбором",UC_HAZX9E:"Стадия для смены территориального мастера",LOSE:"Отменено",WON:"Выполнено"};
   for(const [k,v] of Object.entries(ALLST)) if(!STN[k]) STN[k] = v; return STN; }
 const stC = id => id==="NEW" ? "new" : id==="WON" ? "done" : id==="LOSE" ? "cancel" : "work";
-const offList = () => (OFFICES.length ? OFFICES.map(o => o.name) : Object.values(REG2OFF)).concat([t("callc")]);
+const offList = () => (OFFICES.length ? OFFICES.map(o => o.name) : Object.values(REG2OFF)).concat([t("callc"), t("myant")]);
 $("dyMode").onchange = () => { const m = $("dyMode").value === "month"; $("dyDayBox").classList.toggle("hidden", m); $("dyMonBox").classList.toggle("hidden", !m); loadDays(); };
 $("bDy").onclick = () => loadDays(); $("dyDate").onchange = () => loadDays(); $("dyMonth").onchange = () => loadDays();
 $("dyPrev").onclick = () => shiftDay(-1); $("dyNext").onclick = () => shiftDay(1);
@@ -1374,18 +1375,18 @@ async function loadDays(){
   if(month){ const [y,m] = $("dyMonth").value.split("-").map(Number); f = $("dyMonth").value + "-01"; to = $("dyMonth").value + "-" + String(new Date(y, m, 0).getDate()).padStart(2,"0"); }
   try{ await stageNames(); DY = await rpc("ofs_days_get",{p_token:tk(), p_from:f, p_to:to}); month ? renderMonth(f, to) : renderDay(); }catch(e){ alert(e.message); }
 }
-const offOf = r => r.office === "Колл-центр" ? t("callc") : (r.office || "");
+const offOf = r => r.office === "Колл-центр" ? t("callc") : r.office === "Мой АНТ" ? t("myant") : (r.office || "");
 function renderDay(){
   $("dyMonCard").classList.add("hidden"); $("dyGrid").classList.remove("hidden");
   const groups = new Map(); offList().forEach(n => groups.set(n, [])); groups.set("", []);
   DY.forEach(r => { const k = offOf(r); if(!groups.has(k)) groups.set(k, []); groups.get(k).push(r); });
-  const offCnt = [...groups.entries()].filter(([k]) => k && k !== t("callc")).filter(([,v]) => v.length).length;
-  $("dyKpis").innerHTML = [[t("dyTotal"), DY.length, "var(--pri)"], [t("callc"), (groups.get(t("callc"))||[]).length, "var(--blue)"],
+  const offCnt = [...groups.entries()].filter(([k]) => k && k !== t("callc") && k !== t("myant")).filter(([,v]) => v.length).length;
+  $("dyKpis").innerHTML = [[t("dyTotal"), DY.length, "var(--pri)"], [t("callc"), (groups.get(t("callc"))||[]).length, "var(--blue)"], [t("myant"), (groups.get(t("myant"))||[]).length, "var(--vio)"],
     [t("office") + ": " + t("submitted"), offCnt + " " + t("of") + " " + (OFFICES.length || 10), "var(--gold)"], [t("noOffice2"), (groups.get("")||[]).length, "var(--red)"]]
     .map(([l,v,c]) => `<div class="kpi" style="--c:${c}"><div class="l">${l}</div><div class="v" style="font-size:22px">${v}</div></div>`).join("");
   $("dyGrid").innerHTML = [...groups.entries()].filter(([k,v]) => k || v.length).map(([k, rows]) => {
-    const isOff = k && k !== t("callc"); const empty = !rows.length;
-    return `<div class="card" style="margin:0;${empty && isOff ? "border:2px solid var(--red)" : ""}"><div class="card-h" style="margin-bottom:8px"><h2 style="margin:0">${k ? (isOff ? "🏢 " : "☎️ ") + esc(k) : "❓ " + t("noOffice2")}</h2>
+    const isOff = k && k !== t("callc") && k !== t("myant"); const empty = !rows.length;
+    return `<div class="card" style="margin:0;${empty && isOff ? "border:2px solid var(--red)" : ""}"><div class="card-h" style="margin-bottom:8px"><h2 style="margin:0">${k ? (isOff ? "🏢 " : k === t("myant") ? "📱 " : "☎️ ") + esc(k) : "❓ " + t("noOffice2")}</h2>
       <span class="chip ${empty ? "no" : "ok"}" style="padding:4px 12px"><b style="font-size:18px">${rows.length}</b>&nbsp;${t("dyOpened")}</span></div>` +
       (empty ? `<div class="muted">${t("dyNone")}</div>` : `<div class="tw"><table><tbody>` + rows.map(r => `<tr><td class="l"><b>${tm(r.created_at)}</b></td>
         <td class="l mono"><a href="${BXURL(r.deal_id)}" target="_blank" style="color:inherit"><b>${r.deal_id}</b></a></td><td class="l" style="white-space:normal">${esc(r.created_by)}<span class="sm-t">${esc(r.region)}</span></td>
@@ -1400,7 +1401,7 @@ function renderMonth(f, to){
   $("dyKpis").innerHTML = [[t("total"), DY.length, "var(--pri)"], [t("callc"), tot(t("callc")), "var(--blue)"], [t("noOffice2"), tot(""), "var(--red)"]]
     .map(([l,v,c]) => `<div class="kpi" style="--c:${c}"><div class="l">${l}</div><div class="v" style="font-size:22px">${v}</div></div>`).join("");
   $("dyMonT").innerHTML = `<thead><tr><th class="l">${t("office")}</th>${days.map(d => `<th>${d.slice(8)}</th>`).join("")}<th>${t("total")}</th></tr></thead><tbody>` +
-    names.filter(n => n || tot(n)).map(n => `<tr><td class="l"><b>${n ? esc(n) : t("noOffice2")}</b></td>${days.map(d => { const v = cnt[n+"|"+d]||0; const isOff = n && n !== t("callc");
+    names.filter(n => n || tot(n)).map(n => `<tr><td class="l"><b>${n ? esc(n) : t("noOffice2")}</b></td>${days.map(d => { const v = cnt[n+"|"+d]||0; const isOff = n && n !== t("callc") && n !== t("myant");
       return `<td data-dd="${d}" style="cursor:pointer;${!v && isOff && d <= today() ? "background:var(--red-l);color:var(--red)" : ""}">${v || (isOff && d <= today() ? "0" : "")}</td>`; }).join("")}<td><b>${tot(n)}</b></td></tr>`).join("") + "</tbody>";
   $("dyMonT").querySelectorAll("[data-dd]").forEach(c => c.onclick = () => { $("dyMode").value = "day"; $("dyDate").value = c.dataset.dd; $("dyDayBox").classList.remove("hidden"); $("dyMonBox").classList.add("hidden"); loadDays(); });
 }
@@ -1420,7 +1421,7 @@ async function loadMoves(){
     renderMoves(); }catch(e){ alert(e.message); }
 }
 function mvRows(){ const fs = $("mvFS").value, ts = $("mvTS").value, of = $("mvOf").value, rg = $("mvRg").value;
-  return MV.filter(m => (!fs || m.from_stage === fs) && (!ts || m.to_stage === ts) && (!of || (m.office === "Колл-центр" ? t("callc") : m.office) === of) && (!rg || m.region === rg)); }
+  return MV.filter(m => (!fs || m.from_stage === fs) && (!ts || m.to_stage === ts) && (!of || (m.office === "Колл-центр" ? t("callc") : m.office === "Мой АНТ" ? t("myant") : m.office) === of) && (!rg || m.region === rg)); }
 function renderMoves(){
   const rows = mvRows(); const sn = v => STN[v] || v;
   const pairs = {}; rows.forEach(m => { const k = m.from_stage + "→" + m.to_stage; pairs[k] = (pairs[k]||0)+1; });
@@ -1435,7 +1436,7 @@ function renderMoves(){
   $("mvT").innerHTML = `<thead><tr><th class="l">${t("date")}</th><th class="l">ID</th><th class="l">${t("mvFromSt")}</th><th class="l"></th><th class="l">${t("mvToSt")}</th><th class="l">${t("mvWas")}</th><th class="l">${t("office")}</th><th class="l">${t("creator")}</th><th class="l">${t("region")}</th><th class="l">${t("masterH")}</th><th class="l">${t("dyNow")}</th></tr></thead><tbody>` +
     rows.slice(0, 1500).map(m => `<tr><td class="l"><b>${dt(m.at)}</b></td><td class="l mono"><a href="${BXURL(m.deal_id)}" target="_blank" style="color:inherit"><b>${m.deal_id}</b></a></td>
       <td class="l"><span class="st st-${stC(m.from_stage)}">${esc(sn(m.from_stage))}</span></td><td>→</td><td class="l"><span class="st st-${stC(m.to_stage)}">${esc(sn(m.to_stage))}</span></td>
-      <td class="l">${m.from_at ? durTxt(new Date(m.at) - new Date(m.from_at)) : ""}</td><td class="l">${esc(m.office === "Колл-центр" ? t("callc") : m.office) || "—"}</td><td class="l">${esc(m.created_by)}</td><td class="l">${esc(m.region)}</td><td class="l">${esc(m.master)}</td>
+      <td class="l">${m.from_at ? durTxt(new Date(m.at) - new Date(m.from_at)) : ""}</td><td class="l">${esc(m.office === "Колл-центр" ? t("callc") : m.office === "Мой АНТ" ? t("myant") : m.office) || "—"}</td><td class="l">${esc(m.created_by)}</td><td class="l">${esc(m.region)}</td><td class="l">${esc(m.master)}</td>
       <td class="l"><span class="st st-${m.now_status||"work"}" data-pm="${m.deal_id}" style="cursor:pointer">${esc(m.now_stage||"")} ⏱</span></td></tr>`).join("") + "</tbody>";
   $("mvT").querySelectorAll("[data-pm]").forEach(b => b.onclick = () => showProcess(Object.assign({deal_id:+b.dataset.pm}, MV.find(x => String(x.deal_id) === b.dataset.pm))));
 }
@@ -1461,7 +1462,7 @@ function guessOffice(p){
   return "";
 }
 function renderPeople(){
-  const q = ck($("ppQ").value); const opts = cur => `<option value="">—</option>` + OFFICES.map(o => `<option ${o.name===cur?"selected":""}>${esc(o.name)}</option>`).join("") + `<option value="Колл-центр" ${cur==="Колл-центр"?"selected":""}>☎️ ${t("callc")}</option>`;
+  const q = ck($("ppQ").value); const opts = cur => `<option value="">—</option>` + OFFICES.map(o => `<option ${o.name===cur?"selected":""}>${esc(o.name)}</option>`).join("") + `<option value="Колл-центр" ${cur==="Колл-центр"?"selected":""}>☎️ ${t("callc")}</option><option value="Мой АНТ" ${cur==="Мой АНТ"?"selected":""}>📱 ${t("myant")}</option>`;
   const rows = PP.filter(p => !q || ck(p.name).includes(q));
   $("ppT").innerHTML = `<thead><tr><th class="l">${t("creator")}</th><th>${t("ppCount")}</th><th class="l">${t("ppRegions")}</th><th class="l">${t("office")}</th></tr></thead><tbody>` +
     rows.map(p => `<tr><td class="l"><b>${esc(p.name)}</b></td><td>${p.n30}</td><td class="l" style="white-space:normal;max-width:360px" class="muted">${esc((p.regions||[]).join(", "))}</td>
