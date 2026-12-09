@@ -461,6 +461,43 @@ tr.firstrow td{background:var(--pri-l)!important}
       </div>
     </section>
 
+    <!-- Офисы по дням -->
+    <section id="tDays" class="hidden">
+      <div class="card">
+        <div class="row">
+          <div><label data-t="dyView"></label><select id="dyMode"><option value="day" data-t="dyDay"></option><option value="month" data-t="dyMonth"></option></select></div>
+          <div id="dyDayBox"><label data-t="date"></label><input type="date" id="dyDate"></div>
+          <div id="dyMonBox" class="hidden"><label data-t="month"></label><input type="month" id="dyMonth"></div>
+          <div><button class="btn sec sm" id="dyPrev">◀</button> <button class="btn sec sm" id="dyNext">▶</button></div>
+          <div><button class="btn" id="bDy" data-t="showBtn"></button></div>
+          <div><button class="btn sec" id="bDyX" data-t="xlsx"></button></div>
+        </div>
+        <p class="muted" style="margin:10px 0 0" data-t="dyHint"></p>
+      </div>
+      <div class="kpis" id="dyKpis"></div>
+      <div id="dyGrid" class="grid" style="grid-template-columns:repeat(auto-fill,minmax(330px,1fr))"></div>
+      <div class="card hidden" id="dyMonCard"><div class="tw"><table id="dyMonT"></table></div></div>
+    </section>
+
+    <!-- Движение по стадиям -->
+    <section id="tMoves" class="hidden">
+      <div class="card">
+        <div class="row">
+          <div><label data-t="from"></label><input type="date" id="mvFrom"></div>
+          <div><label data-t="to"></label><input type="date" id="mvTo"></div>
+          <div><label data-t="mvFromSt"></label><select id="mvFS"></select></div>
+          <div><label data-t="mvToSt"></label><select id="mvTS"></select></div>
+          <div><label data-t="office"></label><select id="mvOf"></select></div>
+          <div><label data-t="region"></label><select id="mvRg"></select></div>
+          <div><button class="btn" id="bMv" data-t="showBtn"></button></div>
+          <div><button class="btn sec" id="bMvX" data-t="xlsx"></button></div>
+        </div>
+      </div>
+      <div class="kpis" id="mvKpis"></div>
+      <div class="card"><h2>🔀 <span data-t="mvMatrix"></span></h2><p class="muted" style="margin-top:-6px" data-t="mvMatrixHint"></p><div class="tw"><table id="mvMx"></table></div></div>
+      <div class="card"><h2 id="mvCnt"></h2><div class="tw"><table id="mvT"></table></div></div>
+    </section>
+
     <!-- Карта -->
     <section id="tMap" class="hidden">
       <div class="card">
@@ -528,6 +565,12 @@ tr.firstrow td{background:var(--pri-l)!important}
         </form>
         <div id="eMsg"></div>
         <div class="tw"><table id="tStaffT"></table></div>
+      </div>
+      <div class="card">
+        <div class="card-h"><h2>🟦 <span data-t="ppTitle"></span></h2><button class="btn gold sm" id="bPpGuess" data-t="ppGuess"></button></div>
+        <p class="muted" style="margin-top:-6px" data-t="ppHint"></p>
+        <div class="fld" style="max-width:320px"><input id="ppQ" data-tp="search"></div>
+        <div class="tw"><table id="ppT"></table></div>
       </div>
     </section>
 
@@ -606,7 +649,12 @@ const I18N = {
 ru:{lgSub:"Учёт заявок на подключение по всем офисам — в одном месте.",lgP1:"Каждый офис входит под своим логином",lgP2:"Вносит заявки: ID, вид, сотрудник, карта",lgP3:"Руководитель видит сводку по всем 10 офисам",
  login:"Вход",loginSub:"Введите логин и пароль, которые выдал руководитель.",lLogin:"Логин",lPass:"Пароль",show:"показать",hide:"скрыть",enter:"Войти",
  loginHint:"Не входит? Проверьте раскладку клавиатуры. Забыли пароль — обратитесь к руководителю.",appSub:"Заявки на подключение",logout:"Выйти",
- pSum:"Сводка",pAll:"Все заявки",pEntry:"Внести заявку",pDup:"Совпадения карт",rtClick:"👆 Нажмите на строку, чтобы увидеть все заявки этого человека: ID, когда создана и процесс работы.",rtDetT:"Заявки",procBtn:"Процесс",procT:"Процесс работы заявки",procNow:"сейчас",procNoHook:"Подробная история стадий доступна руководителю при подключённом вебхуке Битрикса.",visitH:"Выезд",finishedH:"Завершена / отменена",
+ pSum:"Сводка",pAll:"Все заявки",pEntry:"Внести заявку",pDup:"Совпадения карт",pDays:"Офисы по дням",pMoves:"Движение по стадиям",dyView:"Вид",dyDay:"Один день",dyMonth:"Месяц (таблица)",callc:"Колл-центр",noOffice2:"Офис не указан",
+ dyHint:"Заявки «Подключения», которые каждый офис открыл в Битриксе. Каждый день сохраняется в архив и не меняется. Офис определяется по тому, кто создал заявку — привязку задайте в «Сотрудники» → «Кто создаёт заявки в Битриксе».",
+ dyOpened:"открыто",dyNone:"За день заявок нет",dyMoved:"переходов",dyTotal:"Всего за день",dyNow:"Стадия сейчас",
+ mvFromSt:"Из стадии",mvToSt:"В стадию",mvMatrix:"Откуда → куда",mvMatrixHint:"Строки — из какой стадии, столбцы — в какую. Нажмите на число, чтобы отфильтровать список.",mvList:"Переходы",mvWas:"Было в стадии",
+ ppTitle:"Кто создаёт заявки в Битриксе",ppGuess:"✨ Подставить подсказки",ppHint:"Выберите для каждого человека его офис или «Колл-центр». Это нужно для раздела «Офисы по дням». «Подставить подсказки» заполнит пустые по имени и региону — проверьте результат.",ppCount:"Заявок (30 дн.)",ppRegions:"Регионы",
+ rtClick:"👆 Нажмите на строку, чтобы увидеть все заявки этого человека: ID, когда создана и процесс работы.",rtDetT:"Заявки",procBtn:"Процесс",procT:"Процесс работы заявки",procNow:"сейчас",procNoHook:"Подробная история стадий доступна руководителю при подключённом вебхуке Битрикса.",visitH:"Выезд",finishedH:"Завершена / отменена",
  pMap:"Карта",pStock:"Оборудование",pLog:"Журнал",viewerR:"Руководитель региона",
  ntOn:"Уведомления на этом устройстве",ntHint:"Сообщит, когда появятся новые просроченные заявки или повторяющиеся карты (пока сайт или приложение открыто).",ntOver:"Новые просроченные заявки",ntDup:"Новые повторяющиеся карты",ntDenied:"Браузер запретил уведомления — разрешите их в настройках сайта (значок 🔒 слева от адреса).",
  mpShow:"Показать",mpOver:"Просроченные (>3 дн.)",mpHint:"Размер круга — количество заявок, цвет — доля просроченных (зелёный → красный). Нажмите на круг, чтобы увидеть цифры. Джамоаты появятся после следующего обновления из Битрикса.",mpJamoat:"По регионам и джамоатам",jamoat:"Джамоат",
@@ -660,7 +708,12 @@ ru:{lgSub:"Учёт заявок на подключение по всем оф�
 tj:{lgSub:"Ҳисоби дархостҳои пайвастшавӣ дар ҳамаи офисҳо — дар як ҷо.",lgP1:"Ҳар офис бо логини худ ворид мешавад",lgP2:"Дархостҳоро сабт мекунад: ID, намуд, корманд, карта",lgP3:"Роҳбар ҷамъбасти ҳамаи 10 офисро мебинад",
  login:"Воридшавӣ",loginSub:"Логин ва рамзеро, ки роҳбар додааст, ворид кунед.",lLogin:"Логин",lPass:"Рамз",show:"нишон додан",hide:"пинҳон",enter:"Ворид шудан",
  loginHint:"Ворид намешавад? Забони клавиатураро санҷед. Рамзро фаромӯш кардед — ба роҳбар муроҷиат кунед.",appSub:"Дархостҳои пайвастшавӣ",logout:"Баромад",
- pSum:"Ҷамъбаст",pAll:"Ҳамаи дархостҳо",pEntry:"Сабти дархост",pDup:"Кортҳои такрорӣ",rtClick:"👆 Сатрро пахш кунед, то ҳамаи дархостҳои ин шахсро бинед: ID, кай сохта шуд ва раванди кор.",rtDetT:"Дархостҳо",procBtn:"Раванд",procT:"Раванди кори дархост",procNow:"ҳозир",procNoHook:"Таърихи муфассали марҳилаҳо барои роҳбар бо вебхуки Битрикс дастрас аст.",visitH:"Рафтан",finishedH:"Анҷом / бекор",
+ pSum:"Ҷамъбаст",pAll:"Ҳамаи дархостҳо",pEntry:"Сабти дархост",pDup:"Кортҳои такрорӣ",pDays:"Офисҳо аз рӯи рӯзҳо",pMoves:"Ҳаракат аз рӯи марҳилаҳо",dyView:"Намуд",dyDay:"Як рӯз",dyMonth:"Моҳ (ҷадвал)",callc:"Колл-марказ",noOffice2:"Офис нишон дода нашуд",
+ dyHint:"Дархостҳои «Пайвастшавӣ», ки ҳар офис дар Битрикс кушодааст. Ҳар рӯз ба бойгонӣ сабт мешавад ва тағйир намеёбад. Офис аз рӯи сохтори дархост муайян мешавад — дар «Кормандон» танзим кунед.",
+ dyOpened:"кушода",dyNone:"Дар рӯз дархост нест",dyMoved:"гузариш",dyTotal:"Ҳамагӣ дар рӯз",dyNow:"Марҳилаи ҳозира",
+ mvFromSt:"Аз марҳила",mvToSt:"Ба марҳила",mvMatrix:"Аз куҷо → ба куҷо",mvMatrixHint:"Сатрҳо — аз кадом марҳила, сутунҳо — ба кадом. Рақамро пахш кунед.",mvList:"Гузаришҳо",mvWas:"Дар марҳила буд",
+ ppTitle:"Кӣ дар Битрикс дархост месозад",ppGuess:"✨ Пешниҳодҳоро гузоштан",ppHint:"Барои ҳар шахс офис ё «Колл-марказ»-ро интихоб кунед. Ин барои «Офисҳо аз рӯи рӯзҳо» лозим аст.",ppCount:"Дархост (30 рӯз)",ppRegions:"Минтақаҳо",
+ rtClick:"👆 Сатрро пахш кунед, то ҳамаи дархостҳои ин шахсро бинед: ID, кай сохта шуд ва раванди кор.",rtDetT:"Дархостҳо",procBtn:"Раванд",procT:"Раванди кори дархост",procNow:"ҳозир",procNoHook:"Таърихи муфассали марҳилаҳо барои роҳбар бо вебхуки Битрикс дастрас аст.",visitH:"Рафтан",finishedH:"Анҷом / бекор",
  pMap:"Харита",pStock:"Таҷҳизот",pLog:"Журнал",viewerR:"Роҳбари минтақа",
  ntOn:"Огоҳиномаҳо дар ин дастгоҳ",ntHint:"Ҳангоми пайдо шудани дархостҳои нави мӯҳлатгузашта ё кортҳои такрорӣ хабар медиҳад (то сомона кушода аст).",ntOver:"Дархостҳои нави мӯҳлатгузашта",ntDup:"Кортҳои нави такрорӣ",ntDenied:"Браузер огоҳиномаҳоро манъ кард — дар танзимоти сомона иҷозат диҳед (аломати 🔒).",
  mpShow:"Нишон додан",mpOver:"Мӯҳлатгузашта (>3 рӯз)",mpHint:"Андозаи доира — шумораи дархостҳо, ранг — ҳиссаи мӯҳлатгузашта. Доираро пахш кунед. Ҷамоатҳо баъди навсозии навбатӣ аз Битрикс пайдо мешаванд.",mpJamoat:"Аз рӯи минтақаҳо ва ҷамоатҳо",jamoat:"Ҷамоат",
@@ -791,10 +844,10 @@ const doOut = async () => { try{ await rpc("ofs_logout",{p_token:tk()}); }catch(
 $("bOut").onclick = doOut; $("bOut2").onclick = doOut;
 function logout(expired){ S = null; localStorage.removeItem("mx_s"); $("vApp").classList.add("hidden"); $("vLogin").classList.remove("hidden"); if(expired) msg("lMsg", t("e_AUTH")); }
 
-const PAGES = {tSum:["📊","pSum"], tBx:["🟦","pBx"], tCtrl:["⏰","pCtrl"], tAna:["📈","pAna"], tPlan:["🎯","pPlan"], tAll:["📋","pAll"], tDup:["🔁","pDup"], tEntry:["➕","pEntry"], tStaff:["👥","pStaff"], tStock:["📦","pStock"], tTg:["✈️","pTg"], tMap:["🗺","pMap"], tLog:["📝","pLog"], tUsers:["🔑","pUsers"]};
+const PAGES = {tSum:["📊","pSum"], tBx:["🟦","pBx"], tCtrl:["⏰","pCtrl"], tAna:["📈","pAna"], tPlan:["🎯","pPlan"], tAll:["📋","pAll"], tDup:["🔁","pDup"], tEntry:["➕","pEntry"], tStaff:["👥","pStaff"], tStock:["📦","pStock"], tTg:["✈️","pTg"], tMap:["🗺","pMap"], tDays:["🏢","pDays"], tMoves:["🔀","pMoves"], tLog:["📝","pLog"], tUsers:["🔑","pUsers"]};
 function buildNav(){
   const admin = S.role === "admin", viewer = S.role === "viewer";
-  const tabs = admin ? ["tSum","tBx","tCtrl","tAna","tMap","tPlan","tAll","tDup","tEntry","tStaff","tStock","tTg","tLog","tUsers"] : viewer ? ["tBx","tCtrl","tAna","tMap"] : ["tEntry","tStock"];
+  const tabs = admin ? ["tSum","tBx","tDays","tMoves","tCtrl","tAna","tMap","tPlan","tAll","tDup","tEntry","tStaff","tStock","tTg","tLog","tUsers"] : viewer ? ["tBx","tDays","tMoves","tCtrl","tAna","tMap"] : ["tEntry","tStock"];
   const nb = tabs.map(id => `<button data-tab="${id}" class="${id===CUR?"on":""}"><i>${PAGES[id][0]}</i>${t(PAGES[id][1])}${id==="tDup" && DUPSET.size ? `<span class="cnt">${DUPSET.size}</span>` : ""}</button>`).join("");
   $("nav").innerHTML = nb; $("mnav").innerHTML = nb;
   document.querySelectorAll("#nav button,#mnav button").forEach(b => b.onclick = () => show(b.dataset.tab));
@@ -830,7 +883,7 @@ function show(tab){
   Object.keys(PAGES).forEach(x => $(x).classList.toggle("hidden", x !== tab));
   document.querySelectorAll("#nav button,#mnav button").forEach(b => b.classList.toggle("on", b.dataset.tab === tab));
   $("pTitle").textContent = S.role === "office" && tab === "tEntry" ? t("myReqs") + " — " + S.office_name : t(PAGES[tab][1]) + (S.role === "viewer" ? " · " + S.region : "");
-  if(tab==="tSum") loadSum(); if(tab==="tAll") loadAll(); if(tab==="tUsers") loadUsers(); if(tab==="tEntry") loadMy(); if(tab==="tDup") loadDups(); if(tab==="tStaff") loadStaff(); if(tab==="tBx") loadBx(); if(tab==="tCtrl") loadCtrl(); if(tab==="tAna") loadAna(); if(tab==="tPlan") loadPlan(); if(tab==="tTg") loadTg(); if(tab==="tMap") loadMap(); if(tab==="tStock") loadStock(); if(tab==="tLog") loadLog();
+  if(tab==="tSum") loadSum(); if(tab==="tAll") loadAll(); if(tab==="tUsers") loadUsers(); if(tab==="tEntry") loadMy(); if(tab==="tDup") loadDups(); if(tab==="tStaff") loadStaff(); if(tab==="tBx") loadBx(); if(tab==="tCtrl") loadCtrl(); if(tab==="tAna") loadAna(); if(tab==="tPlan") loadPlan(); if(tab==="tTg") loadTg(); if(tab==="tMap") loadMap(); if(tab==="tDays") loadDays(); if(tab==="tMoves") loadMoves(); if(tab==="tStock") loadStock(); if(tab==="tLog") loadLog();
 }
 
 /* ================= ФОРМА ЗАЯВКИ ================= */
@@ -1048,7 +1101,7 @@ $("c_employee").addEventListener("input", () => empPicked());
 $("c_employee").addEventListener("change", () => empPicked());
 
 
-async function loadStaff(){
+async function loadStaff(){ loadPeople();
   await loadEmps();
   const opts = sel => `<option value="">${t("noOffice")}</option>` + OFFICES.map(o => `<option value="${o.id}" ${o.id===sel?"selected":""}>${esc(o.name)}</option>`).join("");
   $("eOffice").innerHTML = opts(null);
@@ -1156,9 +1209,21 @@ async function bxSyncRun(auto){
         jamoat:JAM[String(one(d.UF_CRM_6108E2BAEC212))]||"", quality:QL[String(one(d.UF_CRM_1656408581212))]||""}));
       for(let i = 0; i < rows.length; i += 400){ n += await rpc("ofs_bx_import", {p_token:tk(), rows:rows.slice(i, i+400)}); prog.textContent = "⇪ " + n + " / " + rows.length; }
     } else if(auto){ await rpc("ofs_bx_import", {p_token:tk(), rows:[]}); }
+    // история стадий (crm.stagehistory) — только воронка «Подключение»
+    try{
+      const last = auto ? await rpc("ofs_bx_hist_last",{p_token:tk()}) : null;
+      const hf = last ? {CATEGORY_ID:0, ">ID":last} : {CATEGORY_ID:0, ">=CREATED_TIME":$("bxSyncFrom").value + "T00:00:00"};
+      let hs = 0, hn = 0, H = [];
+      for(let g = 0; g < 3000; g++){ const j = await call("crm.stagehistory.list", {entityTypeId:2, filter:hf, order:{ID:"ASC"}, select:["ID","OWNER_ID","STAGE_ID","CREATED_TIME","TYPE_ID"], start:hs});
+        H.push(...((j.result && j.result.items) || [])); prog.textContent = "🔀 " + H.length + (j.total ? " / " + j.total : "");
+        if(H.length >= 500){ hn += await rpc("ofs_bx_hist_import",{p_token:tk(), rows:H}); H = []; }
+        if(j.next === undefined) break; hs = j.next; }
+      if(H.length) hn += await rpc("ofs_bx_hist_import",{p_token:tk(), rows:H});
+      await rpc("ofs_archive_now",{p_token:tk()});
+    }catch(e){ console.log("hist", e); }
     prog.textContent = (auto ? "⟳ " : "") + t("bxDone") + ": " + n + " · " + tm(new Date().toISOString());
     $("autoInfo") && ($("autoInfo").textContent = t("autoLast") + " " + tm(new Date().toISOString()));
-    if(CUR === "tBx") loadBx(); if(CUR === "tCtrl") loadCtrl(); if(CUR === "tAna") loadAna(); if(CUR === "tPlan") loadPlan();
+    if(CUR === "tBx") loadBx(); if(CUR === "tDays") loadDays(); if(CUR === "tMoves") loadMoves(); if(CUR === "tCtrl") loadCtrl(); if(CUR === "tAna") loadAna(); if(CUR === "tPlan") loadPlan();
   }catch(e){ prog.textContent = "⚠ " + e.message; }
   SYNCING = false; B.disabled = false;
 }
@@ -1289,6 +1354,120 @@ $("bGetAll").onclick = async () => {
   }catch(e){ P.textContent = "⚠ " + e.message; }
   B.disabled = false;
 };
+
+/* ================= ОФИСЫ ПО ДНЯМ ================= */
+let DY = [], STN = null;
+const REG2OFF = {"Худжанд":"Худжанд","Б.Гафуров":"Б. Гафуров","Исфара":"Исфара","Канибадам":"Конибодом","Дж.Расулов":"Дж. Расулов","Спитаменский район":"Спитамен","Истаравшан":"Истаравшан"};
+async function stageNames(){ if(STN) return STN; STN = {}; try{ (await getAllBx()).forEach(x => STN[x.stage_id] = x.stage_name); }catch(e){} STN.NEW = STN.NEW || "Новая заявка"; STN.WON = STN.WON || "Выполнено"; STN.LOSE = STN.LOSE || "Отменено"; return STN; }
+const stC = id => id==="NEW" ? "new" : id==="WON" ? "done" : id==="LOSE" ? "cancel" : "work";
+const offList = () => (OFFICES.length ? OFFICES.map(o => o.name) : Object.values(REG2OFF)).concat([t("callc")]);
+$("dyMode").onchange = () => { const m = $("dyMode").value === "month"; $("dyDayBox").classList.toggle("hidden", m); $("dyMonBox").classList.toggle("hidden", !m); loadDays(); };
+$("bDy").onclick = () => loadDays(); $("dyDate").onchange = () => loadDays(); $("dyMonth").onchange = () => loadDays();
+$("dyPrev").onclick = () => shiftDay(-1); $("dyNext").onclick = () => shiftDay(1);
+function shiftDay(k){ if($("dyMode").value === "month"){ const [y,m] = $("dyMonth").value.split("-").map(Number); const d = new Date(y, m-1+k, 1); $("dyMonth").value = `${d.getFullYear()}-${String(d.getMonth()+1).padStart(2,"0")}`; }
+  else { const d = new Date($("dyDate").value); d.setDate(d.getDate()+k); $("dyDate").value = d.toISOString().slice(0,10); } loadDays(); }
+async function loadDays(){
+  if(!$("dyDate").value){ $("dyDate").value = today(); $("dyMonth").value = today().slice(0,7); }
+  const month = $("dyMode").value === "month";
+  let f = $("dyDate").value, to = f;
+  if(month){ const [y,m] = $("dyMonth").value.split("-").map(Number); f = $("dyMonth").value + "-01"; to = $("dyMonth").value + "-" + String(new Date(y, m, 0).getDate()).padStart(2,"0"); }
+  try{ await stageNames(); DY = await rpc("ofs_days_get",{p_token:tk(), p_from:f, p_to:to}); month ? renderMonth(f, to) : renderDay(); }catch(e){ alert(e.message); }
+}
+const offOf = r => r.office === "Колл-центр" ? t("callc") : (r.office || "");
+function renderDay(){
+  $("dyMonCard").classList.add("hidden"); $("dyGrid").classList.remove("hidden");
+  const groups = new Map(); offList().forEach(n => groups.set(n, [])); groups.set("", []);
+  DY.forEach(r => { const k = offOf(r); if(!groups.has(k)) groups.set(k, []); groups.get(k).push(r); });
+  const offCnt = [...groups.entries()].filter(([k]) => k && k !== t("callc")).filter(([,v]) => v.length).length;
+  $("dyKpis").innerHTML = [[t("dyTotal"), DY.length, "var(--pri)"], [t("callc"), (groups.get(t("callc"))||[]).length, "var(--blue)"],
+    [t("office") + ": " + t("submitted"), offCnt + " " + t("of") + " " + (OFFICES.length || 10), "var(--gold)"], [t("noOffice2"), (groups.get("")||[]).length, "var(--red)"]]
+    .map(([l,v,c]) => `<div class="kpi" style="--c:${c}"><div class="l">${l}</div><div class="v" style="font-size:22px">${v}</div></div>`).join("");
+  $("dyGrid").innerHTML = [...groups.entries()].filter(([k,v]) => k || v.length).map(([k, rows]) => {
+    const isOff = k && k !== t("callc"); const empty = !rows.length;
+    return `<div class="card" style="margin:0;${empty && isOff ? "border:2px solid var(--red)" : ""}"><div class="card-h" style="margin-bottom:8px"><h2 style="margin:0">${k ? (isOff ? "🏢 " : "☎️ ") + esc(k) : "❓ " + t("noOffice2")}</h2>
+      <span class="chip ${empty ? "no" : "ok"}" style="padding:4px 12px"><b style="font-size:18px">${rows.length}</b>&nbsp;${t("dyOpened")}</span></div>` +
+      (empty ? `<div class="muted">${t("dyNone")}</div>` : `<div class="tw"><table><tbody>` + rows.map(r => `<tr><td class="l"><b>${tm(r.created_at)}</b></td>
+        <td class="l mono"><a href="${BXURL(r.deal_id)}" target="_blank" style="color:inherit"><b>${r.deal_id}</b></a></td><td class="l" style="white-space:normal">${esc(r.created_by)}<span class="sm-t">${esc(r.region)}</span></td>
+        <td class="l"><span class="st st-${r.now_status||"new"}">${esc(r.now_stage || r.stage_first)}</span>${r.moves ? `<br><span class="qbtn" data-pd="${r.deal_id}">🔀 ${r.moves} ${t("dyMoved")}</span>` : ""}</td></tr>`).join("") + `</tbody></table></div>`) + `</div>`; }).join("");
+  $("dyGrid").querySelectorAll("[data-pd]").forEach(b => b.onclick = () => showProcess(DY.find(x => String(x.deal_id) === b.dataset.pd)));
+}
+function renderMonth(f, to){
+  $("dyGrid").classList.add("hidden"); $("dyMonCard").classList.remove("hidden");
+  const days = []; for(let d = new Date(f); d <= new Date(to); d = new Date(d.getTime()+864e5)) days.push(d.toISOString().slice(0,10));
+  const names = offList().concat([""]); const cnt = {}; DY.forEach(r => { const k = offOf(r) + "|" + r.day; cnt[k] = (cnt[k]||0)+1; });
+  const tot = n => days.reduce((a,d) => a + (cnt[n+"|"+d]||0), 0);
+  $("dyKpis").innerHTML = [[t("total"), DY.length, "var(--pri)"], [t("callc"), tot(t("callc")), "var(--blue)"], [t("noOffice2"), tot(""), "var(--red)"]]
+    .map(([l,v,c]) => `<div class="kpi" style="--c:${c}"><div class="l">${l}</div><div class="v" style="font-size:22px">${v}</div></div>`).join("");
+  $("dyMonT").innerHTML = `<thead><tr><th class="l">${t("office")}</th>${days.map(d => `<th>${d.slice(8)}</th>`).join("")}<th>${t("total")}</th></tr></thead><tbody>` +
+    names.filter(n => n || tot(n)).map(n => `<tr><td class="l"><b>${n ? esc(n) : t("noOffice2")}</b></td>${days.map(d => { const v = cnt[n+"|"+d]||0; const isOff = n && n !== t("callc");
+      return `<td data-dd="${d}" style="cursor:pointer;${!v && isOff && d <= today() ? "background:var(--red-l);color:var(--red)" : ""}">${v || (isOff && d <= today() ? "0" : "")}</td>`; }).join("")}<td><b>${tot(n)}</b></td></tr>`).join("") + "</tbody>";
+  $("dyMonT").querySelectorAll("[data-dd]").forEach(c => c.onclick = () => { $("dyMode").value = "day"; $("dyDate").value = c.dataset.dd; $("dyDayBox").classList.remove("hidden"); $("dyMonBox").classList.add("hidden"); loadDays(); });
+}
+$("bDyX").onclick = async () => { try{ await loadXLSX(); const aoa = [["Сана","Офис","Вақт","ID","Сохт","Минтақа","Марҳила ҳангоми сабт","Марҳилаи ҳозира","Гузаришҳо","Карта"],
+  ...DY.map(r => [dRu(r.day), offOf(r) || "—", tm(r.created_at), +r.deal_id, r.created_by, r.region, r.stage_first, r.now_stage || "", r.moves, r.card || ""])];
+  const wb = XLSX.utils.book_new(); XLSX.utils.book_append_sheet(wb, XLSX.utils.aoa_to_sheet(aoa), "Офисҳо аз рӯи рӯзҳо"); XLSX.writeFile(wb, `Ofisho_${$("dyMode").value==="month" ? $("dyMonth").value : $("dyDate").value}.xlsx`); }catch(e){ alert(e.message); } };
+
+/* ================= ДВИЖЕНИЕ ПО СТАДИЯМ ================= */
+let MV = [];
+$("bMv").onclick = () => loadMoves(); ["mvFS","mvTS","mvOf","mvRg"].forEach(id => $(id).onchange = () => renderMoves());
+async function loadMoves(){
+  if(!$("mvFrom").value){ $("mvFrom").value = today(); $("mvTo").value = today(); }
+  try{ await stageNames(); MV = await rpc("ofs_bx_moves",{p_token:tk(), p_from:$("mvFrom").value, p_to:$("mvTo").value});
+    const opt = (sel, vals, lab) => { const cur = sel.value; sel.innerHTML = `<option value="">${t("all")}</option>` + vals.map(v => `<option value="${esc(v)}" ${v===cur?"selected":""}>${esc(lab ? lab(v) : v)}</option>`).join(""); };
+    const st = [...new Set(MV.flatMap(m => [m.from_stage, m.to_stage]))]; opt($("mvFS"), st, v => STN[v]||v); opt($("mvTS"), st, v => STN[v]||v);
+    opt($("mvOf"), [...new Set(MV.map(m => m.office === "Колл-центр" ? t("callc") : m.office).filter(Boolean))].sort()); opt($("mvRg"), [...new Set(MV.map(m => m.region).filter(Boolean))].sort());
+    renderMoves(); }catch(e){ alert(e.message); }
+}
+function mvRows(){ const fs = $("mvFS").value, ts = $("mvTS").value, of = $("mvOf").value, rg = $("mvRg").value;
+  return MV.filter(m => (!fs || m.from_stage === fs) && (!ts || m.to_stage === ts) && (!of || (m.office === "Колл-центр" ? t("callc") : m.office) === of) && (!rg || m.region === rg)); }
+function renderMoves(){
+  const rows = mvRows(); const sn = v => STN[v] || v;
+  const pairs = {}; rows.forEach(m => { const k = m.from_stage + "→" + m.to_stage; pairs[k] = (pairs[k]||0)+1; });
+  const top = Object.entries(pairs).sort((a,b) => b[1]-a[1]).slice(0,5);
+  $("mvKpis").innerHTML = [[t("mvList"), rows.length, "var(--pri)"], ...top.map(([k,v]) => { const [a,b] = k.split("→"); return [sn(a) + " → " + sn(b), v, b==="WON" ? "var(--pri2)" : b==="LOSE" ? "var(--red)" : "var(--blue)"]; })]
+    .map(([l,v,c]) => `<div class="kpi" style="--c:${c}"><div class="l">${esc(l)}</div><div class="v" style="font-size:22px">${v}</div></div>`).join("");
+  const fr = [...new Set(rows.map(m => m.from_stage))], tos = [...new Set(rows.map(m => m.to_stage))];
+  $("mvMx").innerHTML = `<thead><tr><th class="l">${t("mvFromSt")} ↓ / ${t("mvToSt")} →</th>${tos.map(x => `<th><span class="st st-${stC(x)}">${esc(sn(x))}</span></th>`).join("")}<th>${t("total")}</th></tr></thead><tbody>` +
+    fr.map(a => `<tr><td class="l"><span class="st st-${stC(a)}">${esc(sn(a))}</span></td>${tos.map(b => { const v = pairs[a+"→"+b]||0; return `<td ${v ? `data-mf="${a}" data-mt="${b}" style="cursor:pointer;font-weight:800"` : ""}>${v||""}</td>`; }).join("")}<td><b>${rows.filter(m => m.from_stage===a).length}</b></td></tr>`).join("") + "</tbody>";
+  $("mvMx").querySelectorAll("[data-mf]").forEach(c => c.onclick = () => { $("mvFS").value = c.dataset.mf; $("mvTS").value = c.dataset.mt; renderMoves(); });
+  $("mvCnt").textContent = "🔀 " + t("mvList") + " · " + rows.length;
+  $("mvT").innerHTML = `<thead><tr><th class="l">${t("date")}</th><th class="l">ID</th><th class="l">${t("mvFromSt")}</th><th class="l"></th><th class="l">${t("mvToSt")}</th><th class="l">${t("mvWas")}</th><th class="l">${t("office")}</th><th class="l">${t("creator")}</th><th class="l">${t("region")}</th><th class="l">${t("masterH")}</th><th class="l">${t("dyNow")}</th></tr></thead><tbody>` +
+    rows.slice(0, 1500).map(m => `<tr><td class="l"><b>${dt(m.at)}</b></td><td class="l mono"><a href="${BXURL(m.deal_id)}" target="_blank" style="color:inherit"><b>${m.deal_id}</b></a></td>
+      <td class="l"><span class="st st-${stC(m.from_stage)}">${esc(sn(m.from_stage))}</span></td><td>→</td><td class="l"><span class="st st-${stC(m.to_stage)}">${esc(sn(m.to_stage))}</span></td>
+      <td class="l">${m.from_at ? durTxt(new Date(m.at) - new Date(m.from_at)) : ""}</td><td class="l">${esc(m.office === "Колл-центр" ? t("callc") : m.office) || "—"}</td><td class="l">${esc(m.created_by)}</td><td class="l">${esc(m.region)}</td><td class="l">${esc(m.master)}</td>
+      <td class="l"><span class="st st-${m.now_status||"work"}" data-pm="${m.deal_id}" style="cursor:pointer">${esc(m.now_stage||"")} ⏱</span></td></tr>`).join("") + "</tbody>";
+  $("mvT").querySelectorAll("[data-pm]").forEach(b => b.onclick = () => showProcess(Object.assign({deal_id:+b.dataset.pm}, MV.find(x => String(x.deal_id) === b.dataset.pm))));
+}
+$("bMvX").onclick = async () => { try{ await loadXLSX(); const sn = v => STN[v] || v;
+  const aoa = [["Вақт","ID","Аз марҳила","Ба марҳила","Дар марҳила буд","Офис","Сохт","Минтақа","Устои минтақавӣ","Марҳилаи ҳозира"],
+    ...mvRows().map(m => [dt(m.at), +m.deal_id, sn(m.from_stage), sn(m.to_stage), m.from_at ? durTxt(new Date(m.at)-new Date(m.from_at)) : "", m.office, m.created_by, m.region, m.master, m.now_stage])];
+  const wb = XLSX.utils.book_new(); XLSX.utils.book_append_sheet(wb, XLSX.utils.aoa_to_sheet(aoa), "Гузаришҳо"); XLSX.writeFile(wb, `Harakat_${$("mvFrom").value}_${$("mvTo").value}.xlsx`); }catch(e){ alert(e.message); } };
+
+/* ================= ЛЮДИ БИТРИКСА → ОФИСЫ ================= */
+let PP = [];
+$("ppQ").oninput = () => renderPeople();
+async function loadPeople(){ try{ PP = await rpc("ofs_bx_people_get",{p_token:tk()}); renderPeople(); }catch(e){} }
+function guessOffice(p){
+  const n = p.name.toLowerCase(), offs = OFFICES.map(o => o.name);
+  for(const o of offs){ const key = o.toLowerCase().replace(/^[а-яё]\.\s*/,"").slice(0,6); if(key.length >= 4 && n.includes(key)) return o; }
+  if(/коромуз|онлайн|administrator|консультант/i.test(p.name)) return "Колл-центр";
+  if(n.includes("конибод") || n.includes("канибад")) return "Конибодом";
+  const regs = (p.regions||[]).filter(Boolean);
+  if(regs.length >= 4) return "Колл-центр";
+  if(regs.length === 1 && REG2OFF[regs[0]]) return REG2OFF[regs[0]];
+  return "";
+}
+function renderPeople(){
+  const q = ck($("ppQ").value); const opts = cur => `<option value="">—</option>` + OFFICES.map(o => `<option ${o.name===cur?"selected":""}>${esc(o.name)}</option>`).join("") + `<option value="Колл-центр" ${cur==="Колл-центр"?"selected":""}>☎️ ${t("callc")}</option>`;
+  const rows = PP.filter(p => !q || ck(p.name).includes(q));
+  $("ppT").innerHTML = `<thead><tr><th class="l">${t("creator")}</th><th>${t("ppCount")}</th><th class="l">${t("ppRegions")}</th><th class="l">${t("office")}</th></tr></thead><tbody>` +
+    rows.map(p => `<tr><td class="l"><b>${esc(p.name)}</b></td><td>${p.n30}</td><td class="l" style="white-space:normal;max-width:360px" class="muted">${esc((p.regions||[]).join(", "))}</td>
+      <td class="l"><select data-pp="${esc(p.name)}" style="width:auto;padding:6px 8px;${p.office ? "" : "border-color:var(--gold)"}">${opts(p.office)}</select></td></tr>`).join("") + "</tbody>";
+  $("ppT").querySelectorAll("[data-pp]").forEach(sl => sl.onchange = async () => { try{ await rpc("ofs_bx_people_set",{p_token:tk(), p_name:sl.dataset.pp, p_office:sl.value}); const p = PP.find(x => x.name === sl.dataset.pp); if(p) p.office = sl.value; sl.style.borderColor = ""; }catch(e){ alert(e.message); } });
+}
+$("bPpGuess").onclick = async () => { const b = $("bPpGuess"); b.disabled = true; let n = 0;
+  for(const p of PP){ if(p.office) continue; const g = guessOffice(p); if(!g) continue; try{ await rpc("ofs_bx_people_set",{p_token:tk(), p_name:p.name, p_office:g}); p.office = g; n++; }catch(e){} }
+  renderPeople(); b.disabled = false; b.textContent = "✓ " + n; setTimeout(() => b.textContent = t("ppGuess"), 2000); };
 
 /* ================= КАРТА ================= */
 const RC = {"Худжанд":[40.2826,69.6222],"Б.Гафуров":[40.2170,69.7300],"Бустон":[40.2370,69.6950],"Гулистон":[40.2760,69.8170],"Дж.Расулов":[40.3500,69.5900],
@@ -1589,10 +1768,13 @@ function showPerson(name, quiet){
   if(!quiet) $("rtDetail").scrollIntoView({behavior:"smooth", block:"start"});
 }
 async function showProcess(r){
+  if(!r) return;
+  if(!r.id && r.deal_id) r = Object.assign({}, r, {id:r.deal_id, stage_id:"", status:r.now_status || r.status});
   $("mhTitle").textContent = t("procT") + ": " + r.id;
   const SN = {}; (ALLBX||[]).forEach(x => SN[x.stage_id] = x.stage_name);
   let steps = null;
-  if(S.role === "admin"){
+  try{ const h = await rpc("ofs_bx_hist_get",{p_token:tk(), p_deal:r.id}); if(h.length) steps = h.map(x => ({stage:x.stage, at:x.at})); }catch(e){}
+  if((!steps || !steps.length) && S.role === "admin"){
     try{ let base = ($("bxHook").value || "").trim() || await rpc("ofs_kv_get",{p_token:tk(), p_k:"bx_hook"});
       if(base){ base = base.replace(/\/[a-z_.]+\.json.*$/i, "/").replace(/\/?$/, "/");
         const j = await (await fetch(base + "crm.stagehistory.list.json", {method:"POST", headers:{"Content-Type":"application/json"}, body:JSON.stringify({entityTypeId:2, filter:{OWNER_ID:r.id}, order:{ID:"ASC"}})})).json();
