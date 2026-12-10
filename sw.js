@@ -1,5 +1,5 @@
 // Марказҳои Хизматрасонӣ — service worker: страница всегда свежая из сети, при отсутствии сети — последняя сохранённая
-const C = "mx-v10";
+const C = "mx-v11";
 self.addEventListener("install", e => { self.skipWaiting(); e.waitUntil(caches.open(C).then(c => c.addAll(["./", "./manifest.webmanifest", "./icon-192.png", "./icon-512.png"]))); });
 self.addEventListener("activate", e => e.waitUntil(self.clients.claim()));
 self.addEventListener("fetch", e => {
