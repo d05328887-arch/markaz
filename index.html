@@ -487,6 +487,29 @@ tr.firstrow td{background:var(--pri-l)!important}
       <div class="card hidden" id="dyMonCard"><div class="tw"><table id="dyMonT"></table></div></div>
     </section>
 
+    <!-- Бонусы -->
+    <section id="tBonus" class="hidden">
+      <div class="card">
+        <div class="row">
+          <div><label data-t="month"></label><input type="month" id="bnMonth"></div>
+          <div><button class="btn" id="bBn" data-t="showBtn"></button></div>
+          <div><button class="btn sec" id="bBnX" data-t="xlsx"></button></div>
+          <div><button class="btn gold" id="bBnClose" data-t="bnClose"></button></div>
+        </div>
+        <p class="muted" style="margin:10px 0 0" data-t="bnHint"></p>
+        <div id="bnState" style="margin-top:8px"></div>
+      </div>
+      <div class="card"><div class="card-h"><h2>⚙️ <span data-t="bnRules"></span></h2><div><button class="btn sec sm" id="bBnAdd">＋</button> <button class="btn sm" id="bBnSave" data-t="normSave"></button></div></div>
+        <div class="tw"><table id="bnRulesT"></table></div></div>
+      <div class="kpis" id="bnKpis"></div>
+      <div class="grid" style="grid-template-columns:repeat(auto-fit,minmax(340px,1fr));gap:12px">
+        <div class="card" style="margin:0"><h2>👤 <span data-t="bnByEmp"></span></h2><div class="tw"><table id="bnEmpT"></table></div></div>
+        <div class="card" style="margin:0"><h2>🏢 <span data-t="bnByOff"></span></h2><div class="tw"><table id="bnOffT"></table></div></div>
+      </div>
+      <div class="card"><h2>⚠️ <span data-t="bnCheck"></span></h2><div class="tw"><table id="bnBadT"></table></div></div>
+      <div class="card"><h2>📋 <span data-t="bnList"></span></h2><div class="tw"><table id="bnListT"></table></div></div>
+    </section>
+
     <!-- Движение по стадиям -->
     <section id="tMoves" class="hidden">
       <div class="card">
@@ -658,7 +681,7 @@ const I18N = {
 ru:{lgSub:"Учёт заявок на подключение по всем офисам — в одном месте.",lgP1:"Каждый офис входит под своим логином",lgP2:"Вносит заявки: ID, вид, сотрудник, карта",lgP3:"Руководитель видит сводку по всем 10 офисам",
  login:"Вход",loginSub:"Введите логин и пароль, которые выдал руководитель.",lLogin:"Логин",lPass:"Пароль",show:"показать",hide:"скрыть",enter:"Войти",
  loginHint:"Не входит? Проверьте раскладку клавиатуры. Забыли пароль — обратитесь к руководителю.",appSub:"Заявки на подключение",logout:"Выйти",
- pSum:"Сводка",pAll:"Все заявки",pEntry:"Внести заявку",pDup:"Совпадения карт",pDays:"Офисы по дням",pMoves:"Движение по стадиям",dyView:"Вид",dyDay:"Один день",dyMonth:"Месяц (таблица)",callc:"Колл-центр",myant:"Мой АНТ (клиенты сами)",noOffice2:"Офис не указан",
+ pSum:"Сводка",pBonus:"Бонусы",bnClose:"🔒 Закрыть месяц",bnHint:"Бонус получает сотрудник офиса, который открыл заявку, когда заявка выполнена. Сумма бонуса зависит от суммы сделки в Битриксе. Одна карта — один бонус. После выплаты закройте месяц — цифры зафиксируются и больше не изменятся.",bnRules:"Правила: сумма сделки → бонус",bnAmount:"Сумма сделки",bnBonus:"Бонус, смн",bnByEmp:"Бонус по сотрудникам",bnByOff:"Бонус по офисам",bnCheck:"Проверить (бонус не начислен)",bnList:"Все выполненные заявки офисов",bnTotal:"Бонусов всего, смн",bnPaid:"С бонусом",bnZero:"Без бонуса",bnNoAmt:"сумма ещё не загружена из Битрикса",bnNoRule:"нет правила для суммы",bnDup:"карта уже была в другой заявке",bnReason:"Причина",bnClosedMsg:"Месяц закрыт — показаны зафиксированные цифры",bnConfirm:"Закрыть месяц? Цифры бонусов зафиксируются и больше не изменятся.",bnSaved:"Сохранено",bnOpen:"Месяц открыт — цифры ещё могут меняться",pAll:"Все заявки",pEntry:"Внести заявку",pDup:"Совпадения карт",pDays:"Офисы по дням",pMoves:"Движение по стадиям",dyView:"Вид",dyDay:"Один день",dyMonth:"Месяц (таблица)",callc:"Колл-центр",myant:"Мой АНТ (клиенты сами)",noOffice2:"Офис не указан",
  dyHint:"Новые заявки «Подключения», которые колл-центр и каждый офис открыли в этот день. Каждый день сохраняется в архив и не меняется. Офис определяется по тому, кто создал заявку — привязку задайте в «Сотрудники» → «Кто создаёт заявки в Битриксе».",
  dyOpened:"открыто",masters:"Мастера",mplan:"План офисов на месяц",mplanDone:"План месяца",mLeft:"Осталось до плана",mNeed:"Нужно в день",mFc:"Прогноз на конец месяца",mDays:"дн.",cards:"Карт",noCard:"Без карты",norm:"Норма офисов в день",normOf:"норма",normSave:"Сохранить",time:"Время",kindH:"Кто это",kAuto:"авто",kStaff:"Сотрудник офиса",kMaster:"🔧 Мастер",mastersHint:"заявки, которые открыли сами мастера (не офис)",doneT:"Выполнено — заявки офисов",doneAt:"Выполнено",doneBy:"Кто выполнил (мастер)",card:"Карта",openedBy:"Кто открыл",inWork:"в работе",noDone:"Выполненных нет",sumOffices:"Офисы — итого",sumAll:"ВСЕГО",sumDay:"Итог за",sumMonth:"Итог за месяц",sumAvg:"В среднем в день",dyFresh:"Данные из Битрикса на",dyUpdating:"обновляю…",dyNone:"За день заявок нет",dyMoved:"переходов",dyTotal:"Всего за день",dyNow:"Стадия сейчас",
  mvFromSt:"Из стадии",mvToSt:"В стадию",mvMatrix:"Откуда → куда",mvMatrixHint:"Строки — из какой стадии, столбцы — в какую. Нажмите на число, чтобы отфильтровать список.",mvList:"Переходы",mvWas:"Было в стадии",
@@ -717,7 +740,7 @@ ru:{lgSub:"Учёт заявок на подключение по всем оф�
 tj:{lgSub:"Ҳисоби дархостҳои пайвастшавӣ дар ҳамаи офисҳо — дар як ҷо.",lgP1:"Ҳар офис бо логини худ ворид мешавад",lgP2:"Дархостҳоро сабт мекунад: ID, намуд, корманд, карта",lgP3:"Роҳбар ҷамъбасти ҳамаи 10 офисро мебинад",
  login:"Воридшавӣ",loginSub:"Логин ва рамзеро, ки роҳбар додааст, ворид кунед.",lLogin:"Логин",lPass:"Рамз",show:"нишон додан",hide:"пинҳон",enter:"Ворид шудан",
  loginHint:"Ворид намешавад? Забони клавиатураро санҷед. Рамзро фаромӯш кардед — ба роҳбар муроҷиат кунед.",appSub:"Дархостҳои пайвастшавӣ",logout:"Баромад",
- pSum:"Ҷамъбаст",pAll:"Ҳамаи дархостҳо",pEntry:"Сабти дархост",pDup:"Кортҳои такрорӣ",pDays:"Офисҳо аз рӯи рӯзҳо",pMoves:"Ҳаракат аз рӯи марҳилаҳо",dyView:"Намуд",dyDay:"Як рӯз",dyMonth:"Моҳ (ҷадвал)",callc:"Колл-марказ",myant:"Мой АНТ (худи мизоҷон)",noOffice2:"Офис нишон дода нашуд",
+ pSum:"Ҷамъбаст",pBonus:"Бонусҳо",bnClose:"🔒 Пӯшидани моҳ",bnHint:"Бонусро корманди офис мегирад, ки дархостро кушод, вақте дархост иҷро шуд. Андозаи бонус аз маблағи созишнома дар Битрикс вобаста аст. Як корт — як бонус. Баъд аз пардохт моҳро пӯшед — рақамҳо собит мешаванд.",bnRules:"Қоидаҳо: маблағи созишнома → бонус",bnAmount:"Маблағи созишнома",bnBonus:"Бонус, смн",bnByEmp:"Бонус аз рӯи кормандон",bnByOff:"Бонус аз рӯи офисҳо",bnCheck:"Санҷед (бонус ҳисоб нашуд)",bnList:"Ҳамаи дархостҳои иҷрошудаи офисҳо",bnTotal:"Ҳамагӣ бонус, смн",bnPaid:"Бо бонус",bnZero:"Бе бонус",bnNoAmt:"маблағ ҳоло аз Битрикс бор нашудааст",bnNoRule:"барои ин маблағ қоида нест",bnDup:"корт дар дархости дигар буд",bnReason:"Сабаб",bnClosedMsg:"Моҳ пӯшида — рақамҳои собит нишон дода шудаанд",bnConfirm:"Моҳро пӯшед? Рақамҳои бонус собит мешаванд.",bnSaved:"Сабт шуд",bnOpen:"Моҳ кушода — рақамҳо ҳоло метавонанд тағйир ёбанд",pAll:"Ҳамаи дархостҳо",pEntry:"Сабти дархост",pDup:"Кортҳои такрорӣ",pDays:"Офисҳо аз рӯи рӯзҳо",pMoves:"Ҳаракат аз рӯи марҳилаҳо",dyView:"Намуд",dyDay:"Як рӯз",dyMonth:"Моҳ (ҷадвал)",callc:"Колл-марказ",myant:"Мой АНТ (худи мизоҷон)",noOffice2:"Офис нишон дода нашуд",
  dyHint:"Дархостҳои «Пайвастшавӣ», ки ҳар офис дар Битрикс кушодааст. Ҳар рӯз ба бойгонӣ сабт мешавад ва тағйир намеёбад. Офис аз рӯи сохтори дархост муайян мешавад — дар «Кормандон» танзим кунед.",
  dyOpened:"кушода",masters:"Устоҳо",mplan:"Нақшаи офисҳо барои моҳ",mplanDone:"Нақшаи моҳ",mLeft:"То нақша монд",mNeed:"Дар рӯз лозим",mFc:"Пешгӯӣ то охири моҳ",mDays:"рӯз",cards:"Кортҳо",noCard:"Бе корт",norm:"Меъёри офисҳо дар рӯз",normOf:"меъёр",normSave:"Сабт",time:"Вақт",kindH:"Кист",kAuto:"худкор",kStaff:"Корманди офис",kMaster:"🔧 Усто",mastersHint:"дархостҳое, ки худи устоҳо кушоданд (на офис)",doneT:"Иҷрошуда — дархостҳои офисҳо",doneAt:"Иҷро шуд",doneBy:"Кӣ иҷро кард (усто)",card:"Корт",openedBy:"Кӣ кушод",inWork:"дар кор",noDone:"Иҷрошуда нест",sumOffices:"Офисҳо — ҳамагӣ",sumAll:"ҲАМАГӢ",sumDay:"Ҷамъбаст барои",sumMonth:"Ҷамъбасти моҳ",sumAvg:"Миёна дар рӯз",dyFresh:"Маълумоти Битрикс то",dyUpdating:"навсозӣ…",dyNone:"Дар рӯз дархост нест",dyMoved:"гузариш",dyTotal:"Ҳамагӣ дар рӯз",dyNow:"Марҳилаи ҳозира",
  mvFromSt:"Аз марҳила",mvToSt:"Ба марҳила",mvMatrix:"Аз куҷо → ба куҷо",mvMatrixHint:"Сатрҳо — аз кадом марҳила, сутунҳо — ба кадом. Рақамро пахш кунед.",mvList:"Гузаришҳо",mvWas:"Дар марҳила буд",
@@ -853,10 +876,10 @@ const doOut = async () => { try{ await rpc("ofs_logout",{p_token:tk()}); }catch(
 $("bOut").onclick = doOut; $("bOut2").onclick = doOut;
 function logout(expired){ S = null; localStorage.removeItem("mx_s"); $("vApp").classList.add("hidden"); $("vLogin").classList.remove("hidden"); if(expired) msg("lMsg", t("e_AUTH")); }
 
-const PAGES = {tSum:["📊","pSum"], tBx:["🟦","pBx"], tCtrl:["⏰","pCtrl"], tAna:["📈","pAna"], tPlan:["🎯","pPlan"], tAll:["📋","pAll"], tDup:["🔁","pDup"], tEntry:["➕","pEntry"], tStaff:["👥","pStaff"], tStock:["📦","pStock"], tTg:["✈️","pTg"], tMap:["🗺","pMap"], tDays:["🏢","pDays"], tMoves:["🔀","pMoves"], tLog:["📝","pLog"], tUsers:["🔑","pUsers"]};
+const PAGES = {tSum:["📊","pSum"], tBx:["🟦","pBx"], tCtrl:["⏰","pCtrl"], tAna:["📈","pAna"], tPlan:["🎯","pPlan"], tAll:["📋","pAll"], tDup:["🔁","pDup"], tEntry:["➕","pEntry"], tStaff:["👥","pStaff"], tStock:["📦","pStock"], tTg:["✈️","pTg"], tMap:["🗺","pMap"], tDays:["🏢","pDays"], tMoves:["🔀","pMoves"], tBonus:["💰","pBonus"], tLog:["📝","pLog"], tUsers:["🔑","pUsers"]};
 function buildNav(){
   const admin = S.role === "admin", viewer = S.role === "viewer";
-  const tabs = admin ? ["tSum","tBx","tDays","tMoves","tCtrl","tAna","tMap","tPlan","tAll","tDup","tEntry","tStaff","tStock","tTg","tLog","tUsers"] : viewer ? ["tBx","tDays","tMoves","tCtrl","tAna","tMap"] : ["tEntry","tStock"];
+  const tabs = admin ? ["tSum","tBx","tDays","tBonus","tMoves","tCtrl","tAna","tMap","tPlan","tAll","tDup","tEntry","tStaff","tStock","tTg","tLog","tUsers"] : viewer ? ["tBx","tDays","tMoves","tCtrl","tAna","tMap"] : ["tEntry","tStock"];
   const nb = tabs.map(id => `<button data-tab="${id}" class="${id===CUR?"on":""}"><i>${PAGES[id][0]}</i>${t(PAGES[id][1])}${id==="tDup" && DUPSET.size ? `<span class="cnt">${DUPSET.size}</span>` : ""}</button>`).join("");
   $("nav").innerHTML = nb; $("mnav").innerHTML = nb;
   document.querySelectorAll("#nav button,#mnav button").forEach(b => b.onclick = () => show(b.dataset.tab));
@@ -892,7 +915,7 @@ function show(tab){
   Object.keys(PAGES).forEach(x => $(x).classList.toggle("hidden", x !== tab));
   document.querySelectorAll("#nav button,#mnav button").forEach(b => b.classList.toggle("on", b.dataset.tab === tab));
   $("pTitle").textContent = S.role === "office" && tab === "tEntry" ? t("myReqs") + " — " + S.office_name : t(PAGES[tab][1]) + (S.role === "viewer" ? " · " + S.region : "");
-  if(tab==="tSum") loadSum(); if(tab==="tAll") loadAll(); if(tab==="tUsers") loadUsers(); if(tab==="tEntry") loadMy(); if(tab==="tDup") loadDups(); if(tab==="tStaff") loadStaff(); if(tab==="tBx") loadBx(); if(tab==="tCtrl") loadCtrl(); if(tab==="tAna") loadAna(); if(tab==="tPlan") loadPlan(); if(tab==="tTg") loadTg(); if(tab==="tMap") loadMap(); if(tab==="tDays") loadDays(); if(tab==="tMoves") loadMoves(); if(tab==="tStock") loadStock(); if(tab==="tLog") loadLog();
+  if(tab==="tSum") loadSum(); if(tab==="tBonus") loadBonus(); if(tab==="tAll") loadAll(); if(tab==="tUsers") loadUsers(); if(tab==="tEntry") loadMy(); if(tab==="tDup") loadDups(); if(tab==="tStaff") loadStaff(); if(tab==="tBx") loadBx(); if(tab==="tCtrl") loadCtrl(); if(tab==="tAna") loadAna(); if(tab==="tPlan") loadPlan(); if(tab==="tTg") loadTg(); if(tab==="tMap") loadMap(); if(tab==="tDays") loadDays(); if(tab==="tMoves") loadMoves(); if(tab==="tStock") loadStock(); if(tab==="tLog") loadLog();
 }
 
 /* ================= ФОРМА ЗАЯВКИ ================= */
@@ -1198,7 +1221,7 @@ async function bxSyncRun(auto){
     let filter = {CATEGORY_ID:0, ">=DATE_CREATE":$("bxSyncFrom").value + "T00:00:00"};
     if(auto){ const info = await rpc("ofs_bx_info",{p_token:tk()}); if(!info || !info.synced) { SYNCING = false; B.disabled = false; return; }
       filter = {CATEGORY_ID:0, ">=DATE_MODIFY": new Date(new Date(info.synced).getTime() - 2*3600e3).toISOString(), ">=DATE_CREATE": new Date(new Date(info.min).getTime()).toISOString()}; }
-    const sel = ["ID","DATE_CREATE","DATE_MODIFY","CREATED_BY_ID","ASSIGNED_BY_ID","STAGE_ID","UF_CRM_1668506017943","UF_CRM_61023CE5BF6DE","UF_CRM_61023CE5D6889","UF_CRM_6108E2BAD662A","UF_CRM_1656408121143","UF_CRM_1627497247","UF_CRM_1656329392047","UF_CRM_1660908629034","UF_CRM_1663229579353","UF_CRM_6108E2BAEC212","UF_CRM_1656408581212"];
+    const sel = ["ID","DATE_CREATE","DATE_MODIFY","CREATED_BY_ID","ASSIGNED_BY_ID","STAGE_ID","UF_CRM_1668506017943","UF_CRM_61023CE5BF6DE","UF_CRM_61023CE5D6889","UF_CRM_6108E2BAD662A","UF_CRM_1656408121143","UF_CRM_1627497247","UF_CRM_1656329392047","UF_CRM_1660908629034","UF_CRM_1663229579353","UF_CRM_6108E2BAEC212","UF_CRM_1656408581212","OPPORTUNITY"];
     const D = []; let start = 0;
     for(let g = 0; g < 3000; g++){ const j = await call("crm.deal.list", {filter, select:sel, order:{ID:"ASC"}, start});
       D.push(...j.result); prog.textContent = "… " + D.length + (j.total ? " / " + j.total : ""); if(j.next === undefined) break; start = j.next; }
@@ -1216,9 +1239,15 @@ async function bxSyncRun(auto){
         done_at: map(d.STAGE_ID)==="done" ? (d.UF_CRM_1656408121143||d.DATE_MODIFY||"") : map(d.STAGE_ID)==="cancel" ? (d.DATE_MODIFY||"") : "",
         card:String(d.UF_CRM_1668506017943||"").trim(), region:REG[String(one(d.UF_CRM_6108E2BAD662A))]||"", conn_type:CT[String(one(d.UF_CRM_61023CE5BF6DE))]||"",
         cancel_reason:[RSN[String(one(d.UF_CRM_1656329392047))], d.UF_CRM_1627497247].filter(Boolean).join("; "), tariff:TAR[String(one(d.UF_CRM_1660908629034))]||"", visit_at:d.UF_CRM_1663229579353||"",
-        jamoat:JAM[String(one(d.UF_CRM_6108E2BAEC212))]||"", quality:QL[String(one(d.UF_CRM_1656408581212))]||""}));
+        jamoat:JAM[String(one(d.UF_CRM_6108E2BAEC212))]||"", quality:QL[String(one(d.UF_CRM_1656408581212))]||"", amount:d.OPPORTUNITY === undefined || d.OPPORTUNITY === null ? "" : String(+d.OPPORTUNITY)}));
       for(let i = 0; i < rows.length; i += 400){ n += await rpc("ofs_bx_import", {p_token:tk(), rows:rows.slice(i, i+400)}); prog.textContent = "⇪ " + n + " / " + rows.length; }
     } else if(auto){ await rpc("ofs_bx_import", {p_token:tk(), rows:[]}); }
+    // дозагрузка суммы сделки для выполненных заявок, у которых её ещё нет (нужно для бонусов)
+    try{ const ids = await rpc("ofs_bx_noamount",{p_token:tk()}); const A = [];
+      for(let i = 0; i < ids.length; i += 50){ const j = await call("crm.deal.list", {filter:{ID:ids.slice(i, i+50)}, select:["ID","OPPORTUNITY"]});
+        (j.result||[]).forEach(d => A.push({id:d.ID, amount:+d.OPPORTUNITY||0})); prog.textContent = "💰 " + A.length + " / " + ids.length; }
+      for(let i = 0; i < A.length; i += 400) await rpc("ofs_bx_amounts",{p_token:tk(), rows:A.slice(i, i+400)});
+    }catch(e){ console.log("amount", e); }
     // история стадий (crm.stagehistory) — только воронка «Подключение»
     try{
       const last = auto ? await rpc("ofs_bx_hist_last",{p_token:tk()}) : null;
@@ -1233,7 +1262,7 @@ async function bxSyncRun(auto){
     }catch(e){ console.log("hist", e); }
     prog.textContent = (auto ? "⟳ " : "") + t("bxDone") + ": " + n + " · " + tm(new Date().toISOString());
     $("autoInfo") && ($("autoInfo").textContent = t("autoLast") + " " + tm(new Date().toISOString()));
-    if(CUR === "tBx") loadBx(); if(CUR === "tDays") loadDays(); if(CUR === "tMoves") loadMoves(); if(CUR === "tCtrl") loadCtrl(); if(CUR === "tAna") loadAna(); if(CUR === "tPlan") loadPlan();
+    if(CUR === "tBx") loadBx(); if(CUR === "tDays") loadDays(); if(CUR === "tBonus") loadBonus(); if(CUR === "tMoves") loadMoves(); if(CUR === "tCtrl") loadCtrl(); if(CUR === "tAna") loadAna(); if(CUR === "tPlan") loadPlan();
   }catch(e){ prog.textContent = "⚠ " + e.message; }
   SYNCING = false; B.disabled = false;
 }
@@ -1510,6 +1539,71 @@ $("bDyX").onclick = async () => { try{ await loadXLSX(); const aoa = [["Сана
   const sum = [["Ҷамъбаст"], [], ["Офис","Кушода"], ...offNames.map(n => [n, cntO[n]||0]), ["Офисҳо — ҳамагӣ", offTot], ["Меъёр", NORM * ($("dyMode").value === "month" ? new Set(DY.map(r => r.day)).size || 1 : 1)], ["Колл-марказ", cntO[t("callc")]||0], ["Устоҳо", cntO["Устоҳо"]||0], [], ["ҲАМАГӢ", DY.length], [], ["Иҷрошуда", DN.length]];
   XLSX.utils.book_append_sheet(wb, XLSX.utils.aoa_to_sheet([["Иҷро шуд","ID","Офис","Кӣ кушод","Кӣ иҷро кард","Корт"], ...DN.map(r => [dt(r.done_at), +r.deal_id, r.is_master ? "Устоҳо" : offOf(r), r.created_by, r.master||"", r.card||""])]), "Иҷрошуда");
   XLSX.utils.book_append_sheet(wb, XLSX.utils.aoa_to_sheet(sum), "Ҷамъбаст"); XLSX.writeFile(wb, `Ofisho_${$("dyMode").value==="month" ? $("dyMonth").value : $("dyDate").value}.xlsx`); }catch(e){ alert(e.message); } };
+
+/* ================= БОНУСЫ ================= */
+let BN = null, BNR = [], BNROWS = [];
+$("bBn").onclick = () => loadBonus(); $("bnMonth").onchange = () => loadBonus();
+async function loadBonus(){
+  if(!$("bnMonth").value) $("bnMonth").value = today().slice(0,7);
+  try{ BN = await rpc("ofs_bonus_get",{p_token:tk(), p_month:$("bnMonth").value}); BNR = (BN.rules || []).map(r => ({amount:+r.amount, bonus:+r.bonus})); renderBonusRules(); renderBonus(); }catch(e){ alert(e.message); }
+}
+function renderBonusRules(){
+  const ro = !!(BN && BN.closed);
+  $("bnRulesT").innerHTML = `<thead><tr><th class="l">${t("bnAmount")}</th><th class="l">${t("bnBonus")}</th><th></th></tr></thead><tbody>` +
+    BNR.map((r,i) => `<tr><td class="l"><input type="number" step="0.01" data-ra="${i}" value="${r.amount}" style="width:120px;padding:6px 8px" ${ro?"disabled":""}></td><td class="l"><input type="number" step="0.01" data-rb="${i}" value="${r.bonus}" style="width:120px;padding:6px 8px" ${ro?"disabled":""}></td>
+      <td>${ro ? "" : `<button class="btn sec sm" data-rd="${i}">✕</button>`}</td></tr>`).join("") + "</tbody>";
+  $("bnRulesT").querySelectorAll("[data-ra]").forEach(x => x.oninput = () => BNR[+x.dataset.ra].amount = +x.value);
+  $("bnRulesT").querySelectorAll("[data-rb]").forEach(x => x.oninput = () => BNR[+x.dataset.rb].bonus = +x.value);
+  $("bnRulesT").querySelectorAll("[data-rd]").forEach(x => x.onclick = () => { BNR.splice(+x.dataset.rd, 1); renderBonusRules(); });
+  $("bBnAdd").disabled = $("bBnSave").disabled = $("bBnClose").disabled = ro || S.role !== "admin";
+}
+$("bBnAdd").onclick = () => { BNR.push({amount:0, bonus:0}); renderBonusRules(); };
+$("bBnSave").onclick = async () => {
+  const clean = BNR.filter(r => r.amount > 0 && r.bonus >= 0);
+  const seen = new Set(); for(const r of clean){ if(seen.has(r.amount)){ alert(t("bnAmount") + " " + r.amount + " ×2"); return; } seen.add(r.amount); }
+  try{ await rpc("ofs_kv_set",{p_token:tk(), p_k:"bonus_rules", p_v:JSON.stringify(clean)}); BNR = clean; renderBonusRules(); renderBonus(); $("bBnSave").textContent = "✓ " + t("bnSaved"); setTimeout(() => $("bBnSave").textContent = t("normSave"), 1500); }catch(e){ alert(e.message); }
+};
+// расчёт бонуса по одной заявке; возвращает [бонус, причина если 0]
+function bonusOf(r){
+  if(r.dup_card) return [0, t("bnDup")];
+  if(r.amount === null || r.amount === undefined) return [0, t("bnNoAmt")];
+  const rule = BNR.find(x => Math.abs(x.amount - +r.amount) < 0.005);
+  return rule ? [rule.bonus, ""] : [0, t("bnNoRule") + " " + (+r.amount)];
+}
+function bonusRows(){
+  if(BN && BN.closed) return BN.closed.data.rows || [];
+  return (BN ? BN.rows : []).filter(r => OFFICES.some(o => o.name === r.office)).map(r => { const [b, why] = bonusOf(r); return Object.assign({}, r, {bonus:b, why}); });
+}
+function renderBonus(){
+  BNROWS = bonusRows(); const rows = BNROWS, cl = BN && BN.closed;
+  $("bnState").innerHTML = cl ? `<span class="chip ok">🔒 ${t("bnClosedMsg")}: ${dt(cl.closed_at)} · ${esc(cl.closed_by)}</span>` : `<span class="chip">🔓 ${t("bnOpen")}</span>`;
+  const tot = rows.reduce((a,r) => a + r.bonus, 0), paid = rows.filter(r => r.bonus > 0), bad = rows.filter(r => !r.bonus);
+  $("bnKpis").innerHTML = [["💰 " + t("bnTotal"), tot.toLocaleString("ru-RU"), "var(--pri2)"], ["✅ " + t("doneT"), rows.length, "var(--pri)"], [t("bnPaid"), paid.length, "var(--blue)"], ["⚠️ " + t("bnZero"), bad.length, bad.length ? "var(--red)" : "var(--pri2)"]]
+    .map(([l,v,c]) => `<div class="kpi" style="--c:${c}"><div class="l">${l}</div><div class="v" style="font-size:22px">${v}</div></div>`).join("");
+  const emp = {}; rows.forEach(r => { const k = r.created_by; emp[k] = emp[k] || {office:r.office, n:0, p:0, b:0}; emp[k].n++; if(r.bonus) emp[k].p++; emp[k].b += r.bonus; });
+  $("bnEmpT").innerHTML = `<thead><tr><th class="l">${t("openedBy")}</th><th class="l">${t("office")}</th><th>${t("doneAt")}</th><th>${t("bnPaid")}</th><th>💰</th></tr></thead><tbody>` +
+    Object.entries(emp).sort((a,b) => b[1].b - a[1].b).map(([n,v]) => `<tr><td class="l"><b>${esc(n)}</b></td><td class="l">${esc(v.office)}</td><td>${v.n}</td><td>${v.p}</td><td><b>${v.b.toLocaleString("ru-RU")}</b></td></tr>`).join("") +
+    `</tbody><tfoot><tr><td class="l" colspan="2">${t("sumAll")}</td><td>${rows.length}</td><td>${paid.length}</td><td>${tot.toLocaleString("ru-RU")}</td></tr></tfoot>`;
+  const off = {}; rows.forEach(r => { off[r.office] = off[r.office] || {n:0, b:0}; off[r.office].n++; off[r.office].b += r.bonus; });
+  $("bnOffT").innerHTML = `<thead><tr><th class="l">${t("office")}</th><th>${t("doneAt")}</th><th>💰</th></tr></thead><tbody>` +
+    OFFICES.map(o => o.name).sort((a,b) => ((off[b]||{}).b||0) - ((off[a]||{}).b||0)).map(n => `<tr><td class="l">🏢 ${esc(n)}</td><td>${(off[n]||{}).n||0}</td><td><b>${((off[n]||{}).b||0).toLocaleString("ru-RU")}</b></td></tr>`).join("") +
+    `</tbody><tfoot><tr><td class="l">${t("sumAll")}</td><td>${rows.length}</td><td>${tot.toLocaleString("ru-RU")}</td></tr></tfoot>`;
+  const line = r => `<tr><td class="l">${dt(r.done_at)}</td><td class="l mono"><a href="${BXURL(r.deal_id)}" target="_blank" style="color:inherit"><b>${r.deal_id}</b></a></td><td class="l">${esc(r.office)}</td><td class="l">${esc(r.created_by)}</td><td>${r.amount === null || r.amount === undefined ? "—" : +r.amount}</td><td class="l mono">${esc(r.card||"—")}</td><td><b>${r.bonus}</b></td><td class="l" style="${r.why ? "color:var(--red)" : ""}">${esc(r.why||"")}</td></tr>`;
+  const head = `<thead><tr><th class="l">${t("doneAt")}</th><th class="l">ID</th><th class="l">${t("office")}</th><th class="l">${t("openedBy")}</th><th>${t("bnAmount")}</th><th class="l">${t("card")}</th><th>💰</th><th class="l">${t("bnReason")}</th></tr></thead>`;
+  $("bnBadT").innerHTML = bad.length ? head + "<tbody>" + bad.map(line).join("") + "</tbody>" : `<tbody><tr><td class="l muted">✓</td></tr></tbody>`;
+  $("bnListT").innerHTML = head + "<tbody>" + rows.slice().reverse().map(line).join("") + "</tbody>";
+}
+$("bBnClose").onclick = async () => {
+  if(!BN || BN.closed) return; const rows = bonusRows();
+  if(rows.some(r => r.why === t("bnNoAmt")) && !confirm("⚠️ " + rows.filter(r => r.why === t("bnNoAmt")).length + " — " + t("bnNoAmt") + ". OK?")) return;
+  if(!confirm(t("bnConfirm"))) return;
+  try{ await rpc("ofs_bonus_close_month",{p_token:tk(), p_month:$("bnMonth").value, p_data:{rules:BNR, rows}, p_total:rows.reduce((a,r) => a + r.bonus, 0)}); loadBonus(); }catch(e){ alert(e.message); }
+};
+$("bBnX").onclick = async () => { try{ await loadXLSX(); const rows = BNROWS, wb = XLSX.utils.book_new();
+  const emp = {}; rows.forEach(r => { emp[r.created_by] = emp[r.created_by] || [r.office, 0, 0]; emp[r.created_by][1]++; emp[r.created_by][2] += r.bonus; });
+  XLSX.utils.book_append_sheet(wb, XLSX.utils.aoa_to_sheet([["Корманд","Офис","Иҷро шуд","Бонус, смн"], ...Object.entries(emp).sort((a,b) => b[1][2]-a[1][2]).map(([n,v]) => [n, ...v]), ["ҲАМАГӢ", "", rows.length, rows.reduce((a,r) => a + r.bonus, 0)]]), "Бонусҳо");
+  XLSX.utils.book_append_sheet(wb, XLSX.utils.aoa_to_sheet([["Иҷро шуд","ID","Офис","Кӣ кушод","Маблағ","Корт","Бонус","Сабаб"], ...rows.map(r => [dt(r.done_at), +r.deal_id, r.office, r.created_by, r.amount, r.card, r.bonus, r.why||""])]), "Рӯйхат");
+  XLSX.writeFile(wb, `Bonus_${$("bnMonth").value}.xlsx`); }catch(e){ alert(e.message); } };
 
 /* ================= ДВИЖЕНИЕ ПО СТАДИЯМ ================= */
 let MV = [];
