@@ -1545,20 +1545,21 @@ let BN = null, BNR = [], BNROWS = [], BNC = {};
 $("bBn").onclick = () => loadBonus(); $("bnMonth").onchange = () => loadBonus();
 async function loadBonus(){
   if(!$("bnMonth").value) $("bnMonth").value = today().slice(0,7);
-  try{ BN = await rpc("ofs_bonus_get",{p_token:tk(), p_month:$("bnMonth").value}); BNR = (BN.rules || []).map(r => ({amount:+r.amount, bonus:+r.bonus, kind:["simo","exact","extra"].includes(r.kind) ? r.kind : ""})); BNC = {}; renderBonusRules(); renderBonus(); }catch(e){ alert(e.message); }
+  try{ BN = await rpc("ofs_bonus_get",{p_token:tk(), p_month:$("bnMonth").value}); BNR = (BN.rules || []).map(r => ({amount:+r.amount, bonus:+r.bonus, conn:Math.max(1, +r.conn||1), kind:["simo","exact","extra"].includes(r.kind) ? r.kind : ""})); BNC = {}; renderBonusRules(); renderBonus(); }catch(e){ alert(e.message); }
 }
 function renderBonusRules(){
   const ro = !!(BN && BN.closed);
-  $("bnRulesT").innerHTML = `<thead><tr><th class="l">${t("bnKind")}</th><th class="l">${t("bnAmount")}</th><th class="l">${t("bnBonus")}</th><th></th></tr></thead><tbody>` +
-    BNR.map((r,i) => `<tr><td class="l"><select data-rk="${i}" style="width:auto;padding:6px 8px" ${ro?"disabled":""}><option value="" ${r.kind?"":"selected"}>${t("bnReg")}</option><option value="simo" ${r.kind==="simo"?"selected":""}>📱 ${t("bnSimo")}</option><option value="exact" ${r.kind==="exact"?"selected":""}>📌 ${t("bnExact")}</option><option value="extra" ${r.kind==="extra"?"selected":""}>⚡ ${t("bnExtra")}</option></select></td><td class="l"><input type="number" step="0.01" data-ra="${i}" value="${r.amount}" style="width:120px;padding:6px 8px" ${ro?"disabled":""}></td><td class="l"><input type="number" step="0.01" data-rb="${i}" value="${r.bonus}" style="width:120px;padding:6px 8px" ${ro?"disabled":""}></td>
+  $("bnRulesT").innerHTML = `<thead><tr><th class="l">${t("bnKind")}</th><th class="l">${t("bnAmount")}</th><th class="l">${t("bnBonus")}</th><th class="l">🔌 ${t("bnConn")}</th><th></th></tr></thead><tbody>` +
+    BNR.map((r,i) => `<tr><td class="l"><select data-rk="${i}" style="width:auto;padding:6px 8px" ${ro?"disabled":""}><option value="" ${r.kind?"":"selected"}>${t("bnReg")}</option><option value="simo" ${r.kind==="simo"?"selected":""}>📱 ${t("bnSimo")}</option><option value="exact" ${r.kind==="exact"?"selected":""}>📌 ${t("bnExact")}</option><option value="extra" ${r.kind==="extra"?"selected":""}>⚡ ${t("bnExtra")}</option></select></td><td class="l"><input type="number" step="0.01" data-ra="${i}" value="${r.amount}" style="width:120px;padding:6px 8px" ${ro?"disabled":""}></td><td class="l"><input type="number" step="0.01" data-rb="${i}" value="${r.bonus}" style="width:120px;padding:6px 8px" ${ro?"disabled":""}></td><td class="l"><input type="number" min="1" data-rc="${i}" value="${r.conn||1}" style="width:70px;padding:6px 8px" ${ro?"disabled":""}></td>
       <td>${ro ? "" : `<button class="btn sec sm" data-rd="${i}">✕</button>`}</td></tr>`).join("") + "</tbody>";
   $("bnRulesT").querySelectorAll("[data-ra]").forEach(x => x.oninput = () => BNR[+x.dataset.ra].amount = +x.value);
   $("bnRulesT").querySelectorAll("[data-rb]").forEach(x => x.oninput = () => BNR[+x.dataset.rb].bonus = +x.value);
+  $("bnRulesT").querySelectorAll("[data-rc]").forEach(x => x.oninput = () => BNR[+x.dataset.rc].conn = Math.max(1, +x.value||1));
   $("bnRulesT").querySelectorAll("[data-rk]").forEach(x => x.onchange = () => BNR[+x.dataset.rk].kind = x.value);
   $("bnRulesT").querySelectorAll("[data-rd]").forEach(x => x.onclick = () => { BNR.splice(+x.dataset.rd, 1); renderBonusRules(); });
   $("bBnAdd").disabled = $("bBnSave").disabled = $("bBnClose").disabled = ro || S.role !== "admin";
 }
-$("bBnAdd").onclick = () => { BNR.push({amount:0, bonus:0, kind:""}); renderBonusRules(); };
+$("bBnAdd").onclick = () => { BNR.push({amount:0, bonus:0, conn:1, kind:""}); renderBonusRules(); };
 $("bBnSave").onclick = async () => {
   const clean = BNR.filter(r => r.amount > 0 && r.bonus >= 0);
   const seen = new Set(); for(const r of clean){ const k = r.kind + "|" + r.amount; if(seen.has(k)){ alert(t("bnAmount") + " " + r.amount + " ×2"); return; } seen.add(k); }
@@ -1569,7 +1570,7 @@ $("bBnSave").onclick = async () => {
 // несколько с разным бонусом — берём меньший бонус и помечаем «проверьте».
 function splitAmount(amount, kind){
   const key = kind + "|" + amount; if(BNC[key]) return BNC[key];
-  const R = BNR.filter(r => (r.kind||"") === kind && r.amount > 0).map(r => ({c:Math.round(r.amount*100), b:r.bonus, a:r.amount}));
+  const R = BNR.filter(r => (r.kind||"") === kind && r.amount > 0).map(r => ({c:Math.round(r.amount*100), b:r.bonus, a:r.amount, k:Math.max(1, +r.conn||1)}));
   const V = Math.round(amount*100); let res = null;
   if(R.length && V > 0 && V <= 2000000){
     const g = R.reduce((x,r) => { let a = x, b = r.c; while(b){ [a,b] = [b, a % b]; } return a; }, 0) || 1;
@@ -1577,8 +1578,8 @@ function splitAmount(amount, kind){
       const N = V / g, INF = 1e9, cnt = new Array(N+1).fill(INF), lo = new Array(N+1).fill(0), hi = new Array(N+1).fill(0), pick = new Array(N+1).fill(-1); cnt[0] = 0;
       for(let v = 1; v <= N; v++) R.forEach((r,i) => { const u = v - r.c/g; if(u < 0 || cnt[u] === INF) return; const n = cnt[u] + 1, l = lo[u] + r.b, h = hi[u] + r.b;
         if(n < cnt[v] || (n === cnt[v] && l < lo[v])){ if(n < cnt[v]) hi[v] = h; cnt[v] = n; lo[v] = l; pick[v] = i; } if(n === cnt[v]) hi[v] = Math.max(hi[v], h); });
-      if(cnt[N] < INF){ const parts = {}; for(let v = N; v > 0; v -= R[pick[v]].c/g){ const a = R[pick[v]].a; parts[a] = (parts[a]||0) + 1; }
-        res = {n:cnt[N], bonus:lo[N], amb:hi[N] !== lo[N], how:Object.entries(parts).map(([a,k]) => k + " × " + a).join(" + ")}; }
+      if(cnt[N] < INF){ const parts = {}; let conn = 0; for(let v = N; v > 0; v -= R[pick[v]].c/g){ const a = R[pick[v]].a; parts[a] = (parts[a]||0) + 1; conn += R[pick[v]].k; }
+        res = {n:conn, bonus:lo[N], amb:hi[N] !== lo[N], how:Object.entries(parts).map(([a,k]) => k + " × " + a).join(" + ")}; }
     }
   }
   return BNC[key] = res;
@@ -1591,8 +1592,11 @@ function bonusOf(r){
   if(!(+r.amount > 0)) return {bonus:0, n:0, why:t("bnZeroAmt")};
   const A = +r.amount;
   // 1) особая сумма — бонус задан точно
-  const ex = BNR.find(z => z.kind === "exact" && Math.abs(z.amount - A) < 0.005);
-  if(ex){ let n = 1; for(let d = 0; d <= 10; d++){ const y = splitAmount(A - d, kind); if(y){ n = y.n; break; } } return {bonus:ex.bonus, n, how:"📌 " + A}; }
+  // (также «особая сумма + экспресс», например 509 + 50)
+  const E0 = BNR.filter(z => z.kind === "extra" && z.amount > 0);
+  for(const [base, add] of [[A, ""], ...[1,2,3].flatMap(k => E0.map(e => [A - k*e.amount, " + " + (k > 1 ? k + " × " : "") + e.amount + " " + t("bnExpr")]))]){
+    const ex = BNR.find(z => z.kind === "exact" && Math.abs(z.amount - base) < 0.005);
+    if(ex){ let n = 1; for(let d = 0; d <= 10; d++){ const y = splitAmount(base - d, kind); if(y){ n = y.n; break; } } return {bonus:ex.bonus, n, how:"📌 " + base + add}; } }
   // 2) сумма раскладывается на подключения
   let x = splitAmount(A, kind);
   // 3) иначе — вычитаем доплаты без бонуса (экспресс), до 3 раз
