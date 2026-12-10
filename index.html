@@ -479,7 +479,11 @@ tr.firstrow td{background:var(--pri-l)!important}
       <div class="kpis" id="dyKpis"></div>
       <div class="card" id="dySumCard"><h2>🧮 <span id="dySumT"></span></h2><div class="tw"><table id="dySum"></table></div></div>
       <div id="dyGrid" class="grid" style="grid-template-columns:repeat(auto-fill,minmax(330px,1fr))"></div>
-      <div class="card" id="dyDoneCard"><h2>✅ <span id="dyDoneT"></span></h2><div class="tw"><table id="dyDoneT2"></table></div></div>
+      <div class="card" id="dyDoneCard"><div class="card-h"><h2>✅ <span id="dyDoneT"></span></h2>
+        <div class="row" style="gap:6px;align-items:center"><input type="date" id="dnFrom" style="width:auto;padding:6px 8px"> — <input type="date" id="dnTo" style="width:auto;padding:6px 8px"> <button class="btn sec sm" id="bDnX" data-t="xlsx"></button></div></div>
+        <div class="kpis" id="dnKpis"></div>
+        <div class="grid" style="grid-template-columns:repeat(auto-fit,minmax(300px,1fr));gap:12px;margin-bottom:12px"><div class="tw"><table id="dnByDay"></table></div><div class="tw"><table id="dnByOff"></table></div></div>
+        <div class="tw"><table id="dyDoneT2"></table></div></div>
       <div class="card hidden" id="dyMonCard"><div class="tw"><table id="dyMonT"></table></div></div>
     </section>
 
@@ -1380,18 +1384,28 @@ async function loadDays(){
   let f = $("dyDate").value, to = f;
   if(month){ const [y,m] = $("dyMonth").value.split("-").map(Number); f = $("dyMonth").value + "-01"; to = $("dyMonth").value + "-" + String(new Date(y, m, 0).getDate()).padStart(2,"0"); }
   try{ const nv = await rpc("ofs_kv_get",{p_token:tk(), p_k:"day_norm"}).catch(() => ""); NORM = +nv || 25; $("dyNorm").value = NORM; $("dyNorm").disabled = $("bDyNorm").disabled = S.role !== "admin"; }catch(e){}
-  try{ await stageNames(); DY = await rpc("ofs_days_get",{p_token:tk(), p_from:f, p_to:to}); DN = (await rpc("ofs_days_done",{p_token:tk(), p_from:f, p_to:to})).filter(r => !r.is_master && OFFICES.some(o => o.name === r.office)); month ? renderMonth(f, to) : renderDay(); }catch(e){ alert(e.message); }
+  try{ await stageNames(); DY = await rpc("ofs_days_get",{p_token:tk(), p_from:f, p_to:to}); await loadDone(to); month ? renderMonth(f, to) : renderDay(); }catch(e){ alert(e.message); }
   // свежие данные: если с последнего обновления из Битрикса прошло больше 2 минут — обновляем и перерисовываем
   try{ const info = await rpc("ofs_bx_info",{p_token:tk()});
     $("dyFresh").innerHTML = info && info.synced ? `🕓 ${t("dyFresh")}: <b>${dt(info.synced)}</b>` : "";
     if(S.role === "admin" && !SYNCING && info && info.synced && Date.now() - new Date(info.synced) > 2*60*1000 && !window.__dySyncing){
       window.__dySyncing = true; $("dyFresh").innerHTML += ` · ⟳ ${t("dyUpdating")}`;
       await bxSyncRun(true); window.__dySyncing = false;
-      if(CUR === "tDays"){ DY = await rpc("ofs_days_get",{p_token:tk(), p_from:f, p_to:to}); DN = (await rpc("ofs_days_done",{p_token:tk(), p_from:f, p_to:to})).filter(r => !r.is_master && OFFICES.some(o => o.name === r.office)); month ? renderMonth(f, to) : renderDay();
+      if(CUR === "tDays"){ DY = await rpc("ofs_days_get",{p_token:tk(), p_from:f, p_to:to}); await loadDone(to); month ? renderMonth(f, to) : renderDay();
         const i2 = await rpc("ofs_bx_info",{p_token:tk()}); $("dyFresh").innerHTML = `🕓 ${t("dyFresh")}: <b>${dt(i2.synced)}</b>`; } }
   }catch(e){ window.__dySyncing = false; }
 }
 let DN = [], NORM = 25;
+const ld = d => { const x = new Date(d); return `${x.getFullYear()}-${String(x.getMonth()+1).padStart(2,"0")}-${String(x.getDate()).padStart(2,"0")}`; };
+// выполненные заявки офисов: по умолчанию с 1-го числа месяца по выбранный день
+async function loadDone(to, keep){
+  if(!keep || !$("dnFrom").value){ $("dnTo").value = to; $("dnFrom").value = to.slice(0,8) + "01"; }
+  DN = (await rpc("ofs_days_done",{p_token:tk(), p_from:$("dnFrom").value, p_to:$("dnTo").value})).filter(r => !r.is_master && OFFICES.some(o => o.name === r.office));
+}
+["dnFrom","dnTo"].forEach(id => $(id).onchange = async () => { try{ await loadDone($("dnTo").value, true); renderDone(); }catch(e){ alert(e.message); } });
+$("bDnX").onclick = async () => { try{ await loadXLSX(); const wb = XLSX.utils.book_new();
+  XLSX.utils.book_append_sheet(wb, XLSX.utils.aoa_to_sheet([["Иҷро шуд","ID","Офис","Кӣ кушод","Кӣ иҷро кард","Корт"], ...DN.map(r => [dt(r.done_at), +r.deal_id, r.office, r.created_by, r.master||"", r.card||""])]), "Иҷрошуда");
+  XLSX.writeFile(wb, `Ijroshuda_${$("dnFrom").value}_${$("dnTo").value}.xlsx`); }catch(e){ alert(e.message); } };
 $("bDyNorm").onclick = async () => { const v = Math.max(1, +$("dyNorm").value || 25); try{ await rpc("ofs_kv_set",{p_token:tk(), p_k:"day_norm", p_v:String(v)}); NORM = v; $("dyMode").value === "month" ? loadDays() : renderDay(); }catch(e){ alert(e.message); } };
 // цвет выполнения нормы: ≥100% зелёный, ≥70% жёлтый, иначе красный
 const normC = (v, n) => v >= n ? "var(--pri2)" : v >= n*0.7 ? "var(--gold)" : "var(--red)";
@@ -1401,10 +1415,22 @@ const MK = "🔧 ";
 const stTxt = r => r.now_status === "done" ? `<span class="chip ok" style="white-space:normal">✅ ${dt(r.done_at)} · ${esc(r.master||"—")}${r.card ? " · 💳 <b>" + esc(r.card) + "</b>" : ""}</span>`
   : r.now_status === "cancel" ? `<span class="st st-cancel">${esc(r.now_stage||"")}</span>` : `<span class="st st-${r.now_status||"work"}">${esc(r.now_stage||t("inWork"))}</span>`;
 function renderDone(){
-  $("dyDoneT").textContent = t("doneT") + " · " + DN.length;
+  const f = $("dnFrom").value, to = $("dnTo").value;
+  $("dyDoneT").textContent = t("doneT") + " · " + dRu(f) + " — " + dRu(to);
+  const days = []; for(let d = new Date(f); d <= new Date(to); d = new Date(d.getTime()+864e5)) days.push(d.toISOString().slice(0,10));
+  const byD = {}, byO = {}; DN.forEach(r => { const d = ld(r.done_at); byD[d] = (byD[d]||0)+1; byO[r.office] = (byO[r.office]||0)+1; });
+  const passed = days.filter(d => d <= today()).length || 1, nT = NORM * passed;
+  $("dnKpis").innerHTML = [["✅ " + t("doneT"), DN.length, "var(--pri2)"], ["🎯 " + t("normOf") + " (" + NORM + " × " + passed + ")", normTxt(DN.length, nT), normC(DN.length, nT)], [t("sumAvg"), (DN.length/passed).toFixed(1) + " / " + NORM, normC(DN.length/passed, NORM)]]
+    .map(([l,v,c]) => `<div class="kpi" style="--c:${c}"><div class="l">${l}</div><div class="v" style="font-size:22px">${v}</div></div>`).join("");
+  $("dnByDay").innerHTML = `<thead><tr><th class="l">${t("date")}</th><th>${t("doneAt")}</th><th>🎯 ${NORM}</th></tr></thead><tbody>` +
+    days.filter(d => d <= today()).map(d => { const v = byD[d]||0; return `<tr><td class="l">${dRu(d)}</td><td><b style="color:${normC(v, NORM)}">${v}</b></td><td class="muted">${Math.round(v/NORM*100)}%</td></tr>`; }).join("") +
+    `</tbody><tfoot><tr><td class="l">${t("sumAll")}</td><td>${DN.length}</td><td>${Math.round(DN.length/nT*100)}%</td></tr></tfoot>`;
+  $("dnByOff").innerHTML = `<thead><tr><th class="l">${t("office")}</th><th>${t("doneAt")}</th></tr></thead><tbody>` +
+    OFFICES.map(o => o.name).sort((a,b) => (byO[b]||0) - (byO[a]||0)).map(n => `<tr><td class="l">🏢 ${esc(n)}</td><td style="${byO[n] ? "" : "color:var(--red)"}"><b>${byO[n]||0}</b></td></tr>`).join("") +
+    `</tbody><tfoot><tr><td class="l">${t("sumAll")}</td><td>${DN.length}</td></tr></tfoot>`;
   $("dyDoneT2").innerHTML = DN.length ? `<thead><tr><th class="l">${t("doneAt")}</th><th class="l">ID</th><th class="l">${t("office")}</th><th class="l">${t("openedBy")}</th><th class="l">${t("doneBy")}</th><th class="l">${t("card")}</th></tr></thead><tbody>` +
-    DN.map(r => `<tr><td class="l"><b>${dt(r.done_at)}</b></td><td class="l mono"><a href="${BXURL(r.deal_id)}" target="_blank" style="color:inherit"><b>${r.deal_id}</b></a></td>
-      <td class="l">${r.is_master ? MK + t("masters") : esc(offOf(r)) || "—"}</td><td class="l">${esc(r.created_by)}</td><td class="l"><b>${esc(r.master||"—")}</b></td><td class="l mono">${r.card ? "💳 " + esc(r.card) : "—"}</td></tr>`).join("") + "</tbody>"
+    DN.slice().reverse().map(r => `<tr><td class="l"><b>${dt(r.done_at)}</b></td><td class="l mono"><a href="${BXURL(r.deal_id)}" target="_blank" style="color:inherit"><b>${r.deal_id}</b></a></td>
+      <td class="l">🏢 ${esc(r.office)}</td><td class="l">${esc(r.created_by)}</td><td class="l"><b>${esc(r.master||"—")}</b></td><td class="l mono">${r.card ? "💳 " + esc(r.card) : "—"}</td></tr>`).join("") + "</tbody>"
     : `<tbody><tr><td class="l muted">${t("noDone")}</td></tr></tbody>`;
 }
 const offOf = r => r.office === "Колл-центр" ? t("callc") : r.office === "Мой АНТ" ? t("myant") : (r.office || "");
@@ -1416,7 +1442,7 @@ function renderDay(){
   const offNames = OFFICES.map(o => o.name);
   const offCnt = offNames.filter(n => (groups.get(n)||[]).length).length;
   const offSum = offNames.reduce((a,n) => a + (groups.get(n)||[]).length, 0), ccSum = (groups.get(t("callc"))||[]).length;
-  $("dyKpis").innerHTML = [[t("dyTotal"), DY.length, "var(--pri)"], ["🏢 " + t("sumOffices") + " (🎯 " + t("normOf") + " " + NORM + ")", normTxt(offSum, NORM), normC(offSum, NORM)], ["☎️ " + t("callc"), ccSum, "var(--blue)"], [MK + t("masters"), MS.length, "var(--red)"], ["✅ " + t("doneT") + " (🎯 " + NORM + ")", normTxt(DN.length, NORM), normC(DN.length, NORM)],
+  $("dyKpis").innerHTML = [[t("dyTotal"), DY.length, "var(--pri)"], ["🏢 " + t("sumOffices") + " (🎯 " + t("normOf") + " " + NORM + ")", normTxt(offSum, NORM), normC(offSum, NORM)], ["☎️ " + t("callc"), ccSum, "var(--blue)"], [MK + t("masters"), MS.length, "var(--red)"], ["✅ " + t("doneT") + " (🎯 " + NORM + ")", normTxt(DN.filter(r => ld(r.done_at) === $("dyDate").value).length, NORM), normC(DN.filter(r => ld(r.done_at) === $("dyDate").value).length, NORM)],
     [t("office") + ": " + t("submitted"), offCnt + " " + t("of") + " " + offNames.length, "var(--gold)"]]
     .map(([l,v,c]) => `<div class="kpi" style="--c:${c}"><div class="l">${l}</div><div class="v" style="font-size:24px">${v}</div></div>`).join("");
   $("dySumT").textContent = t("sumDay") + " " + dRu($("dyDate").value);
