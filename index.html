@@ -478,6 +478,7 @@ tr.firstrow td{background:var(--pri-l)!important}
       <div class="kpis" id="dyKpis"></div>
       <div class="card" id="dySumCard"><h2>🧮 <span id="dySumT"></span></h2><div class="tw"><table id="dySum"></table></div></div>
       <div id="dyGrid" class="grid" style="grid-template-columns:repeat(auto-fill,minmax(330px,1fr))"></div>
+      <div class="card" id="dyDoneCard"><h2>✅ <span id="dyDoneT"></span></h2><div class="tw"><table id="dyDoneT2"></table></div></div>
       <div class="card hidden" id="dyMonCard"><div class="tw"><table id="dyMonT"></table></div></div>
     </section>
 
@@ -654,7 +655,7 @@ ru:{lgSub:"Учёт заявок на подключение по всем оф�
  loginHint:"Не входит? Проверьте раскладку клавиатуры. Забыли пароль — обратитесь к руководителю.",appSub:"Заявки на подключение",logout:"Выйти",
  pSum:"Сводка",pAll:"Все заявки",pEntry:"Внести заявку",pDup:"Совпадения карт",pDays:"Офисы по дням",pMoves:"Движение по стадиям",dyView:"Вид",dyDay:"Один день",dyMonth:"Месяц (таблица)",callc:"Колл-центр",myant:"Мой АНТ (клиенты сами)",noOffice2:"Офис не указан",
  dyHint:"Новые заявки «Подключения», которые колл-центр и каждый офис открыли в этот день. Каждый день сохраняется в архив и не меняется. Офис определяется по тому, кто создал заявку — привязку задайте в «Сотрудники» → «Кто создаёт заявки в Битриксе».",
- dyOpened:"открыто",sumOffices:"Офисы — итого",sumAll:"ВСЕГО",sumDay:"Итог за",sumMonth:"Итог за месяц",sumAvg:"В среднем в день",dyFresh:"Данные из Битрикса на",dyUpdating:"обновляю…",dyNone:"За день заявок нет",dyMoved:"переходов",dyTotal:"Всего за день",dyNow:"Стадия сейчас",
+ dyOpened:"открыто",masters:"Мастера",time:"Время",kindH:"Кто это",kAuto:"авто",kStaff:"Сотрудник офиса",kMaster:"🔧 Мастер",mastersHint:"заявки, которые открыли сами мастера (не офис)",doneT:"Выполнено (подключено)",doneAt:"Выполнено",doneBy:"Кто выполнил (мастер)",card:"Карта",openedBy:"Кто открыл",inWork:"в работе",noDone:"Выполненных нет",sumOffices:"Офисы — итого",sumAll:"ВСЕГО",sumDay:"Итог за",sumMonth:"Итог за месяц",sumAvg:"В среднем в день",dyFresh:"Данные из Битрикса на",dyUpdating:"обновляю…",dyNone:"За день заявок нет",dyMoved:"переходов",dyTotal:"Всего за день",dyNow:"Стадия сейчас",
  mvFromSt:"Из стадии",mvToSt:"В стадию",mvMatrix:"Откуда → куда",mvMatrixHint:"Строки — из какой стадии, столбцы — в какую. Нажмите на число, чтобы отфильтровать список.",mvList:"Переходы",mvWas:"Было в стадии",
  ppMine:"Показывать на сайте только заявки колл-центра и моих офисов (остальные скрыть)",ppTitle:"Кто создаёт заявки в Битриксе",ppGuess:"✨ Подставить подсказки",ppHint:"Выберите для каждого человека его офис или «Колл-центр». Это нужно для раздела «Офисы по дням». «Подставить подсказки» заполнит пустые по имени и региону — проверьте результат.",ppCount:"Заявок (30 дн.)",ppRegions:"Регионы",
  rtClick:"👆 Нажмите на строку, чтобы увидеть все заявки этого человека: ID, когда создана и процесс работы.",rtDetT:"Заявки",procBtn:"Процесс",procT:"Процесс работы заявки",procNow:"сейчас",procNoHook:"Подробная история стадий доступна руководителю при подключённом вебхуке Битрикса.",visitH:"Выезд",finishedH:"Завершена / отменена",
@@ -713,7 +714,7 @@ tj:{lgSub:"Ҳисоби дархостҳои пайвастшавӣ дар ҳа�
  loginHint:"Ворид намешавад? Забони клавиатураро санҷед. Рамзро фаромӯш кардед — ба роҳбар муроҷиат кунед.",appSub:"Дархостҳои пайвастшавӣ",logout:"Баромад",
  pSum:"Ҷамъбаст",pAll:"Ҳамаи дархостҳо",pEntry:"Сабти дархост",pDup:"Кортҳои такрорӣ",pDays:"Офисҳо аз рӯи рӯзҳо",pMoves:"Ҳаракат аз рӯи марҳилаҳо",dyView:"Намуд",dyDay:"Як рӯз",dyMonth:"Моҳ (ҷадвал)",callc:"Колл-марказ",myant:"Мой АНТ (худи мизоҷон)",noOffice2:"Офис нишон дода нашуд",
  dyHint:"Дархостҳои «Пайвастшавӣ», ки ҳар офис дар Битрикс кушодааст. Ҳар рӯз ба бойгонӣ сабт мешавад ва тағйир намеёбад. Офис аз рӯи сохтори дархост муайян мешавад — дар «Кормандон» танзим кунед.",
- dyOpened:"кушода",sumOffices:"Офисҳо — ҳамагӣ",sumAll:"ҲАМАГӢ",sumDay:"Ҷамъбаст барои",sumMonth:"Ҷамъбасти моҳ",sumAvg:"Миёна дар рӯз",dyFresh:"Маълумоти Битрикс то",dyUpdating:"навсозӣ…",dyNone:"Дар рӯз дархост нест",dyMoved:"гузариш",dyTotal:"Ҳамагӣ дар рӯз",dyNow:"Марҳилаи ҳозира",
+ dyOpened:"кушода",masters:"Устоҳо",time:"Вақт",kindH:"Кист",kAuto:"худкор",kStaff:"Корманди офис",kMaster:"🔧 Усто",mastersHint:"дархостҳое, ки худи устоҳо кушоданд (на офис)",doneT:"Иҷрошуда (пайваст шуд)",doneAt:"Иҷро шуд",doneBy:"Кӣ иҷро кард (усто)",card:"Корт",openedBy:"Кӣ кушод",inWork:"дар кор",noDone:"Иҷрошуда нест",sumOffices:"Офисҳо — ҳамагӣ",sumAll:"ҲАМАГӢ",sumDay:"Ҷамъбаст барои",sumMonth:"Ҷамъбасти моҳ",sumAvg:"Миёна дар рӯз",dyFresh:"Маълумоти Битрикс то",dyUpdating:"навсозӣ…",dyNone:"Дар рӯз дархост нест",dyMoved:"гузариш",dyTotal:"Ҳамагӣ дар рӯз",dyNow:"Марҳилаи ҳозира",
  mvFromSt:"Аз марҳила",mvToSt:"Ба марҳила",mvMatrix:"Аз куҷо → ба куҷо",mvMatrixHint:"Сатрҳо — аз кадом марҳила, сутунҳо — ба кадом. Рақамро пахш кунед.",mvList:"Гузаришҳо",mvWas:"Дар марҳила буд",
  ppMine:"Дар сомона танҳо дархостҳои колл-марказ ва офисҳои ман (боқимонда пинҳон)",ppTitle:"Кӣ дар Битрикс дархост месозад",ppGuess:"✨ Пешниҳодҳоро гузоштан",ppHint:"Барои ҳар шахс офис ё «Колл-марказ»-ро интихоб кунед. Ин барои «Офисҳо аз рӯи рӯзҳо» лозим аст.",ppCount:"Дархост (30 рӯз)",ppRegions:"Минтақаҳо",
  rtClick:"👆 Сатрро пахш кунед, то ҳамаи дархостҳои ин шахсро бинед: ID, кай сохта шуд ва раванди кор.",rtDetT:"Дархостҳо",procBtn:"Раванд",procT:"Раванди кори дархост",procNow:"ҳозир",procNoHook:"Таърихи муфассали марҳилаҳо барои роҳбар бо вебхуки Битрикс дастрас аст.",visitH:"Рафтан",finishedH:"Анҷом / бекор",
@@ -1377,26 +1378,39 @@ async function loadDays(){
   const month = $("dyMode").value === "month";
   let f = $("dyDate").value, to = f;
   if(month){ const [y,m] = $("dyMonth").value.split("-").map(Number); f = $("dyMonth").value + "-01"; to = $("dyMonth").value + "-" + String(new Date(y, m, 0).getDate()).padStart(2,"0"); }
-  try{ await stageNames(); DY = await rpc("ofs_days_get",{p_token:tk(), p_from:f, p_to:to}); month ? renderMonth(f, to) : renderDay(); }catch(e){ alert(e.message); }
+  try{ await stageNames(); DY = await rpc("ofs_days_get",{p_token:tk(), p_from:f, p_to:to}); DN = await rpc("ofs_days_done",{p_token:tk(), p_from:f, p_to:to}); month ? renderMonth(f, to) : renderDay(); }catch(e){ alert(e.message); }
   // свежие данные: если с последнего обновления из Битрикса прошло больше 2 минут — обновляем и перерисовываем
   try{ const info = await rpc("ofs_bx_info",{p_token:tk()});
     $("dyFresh").innerHTML = info && info.synced ? `🕓 ${t("dyFresh")}: <b>${dt(info.synced)}</b>` : "";
     if(S.role === "admin" && !SYNCING && info && info.synced && Date.now() - new Date(info.synced) > 2*60*1000 && !window.__dySyncing){
       window.__dySyncing = true; $("dyFresh").innerHTML += ` · ⟳ ${t("dyUpdating")}`;
       await bxSyncRun(true); window.__dySyncing = false;
-      if(CUR === "tDays"){ DY = await rpc("ofs_days_get",{p_token:tk(), p_from:f, p_to:to}); month ? renderMonth(f, to) : renderDay();
+      if(CUR === "tDays"){ DY = await rpc("ofs_days_get",{p_token:tk(), p_from:f, p_to:to}); DN = await rpc("ofs_days_done",{p_token:tk(), p_from:f, p_to:to}); month ? renderMonth(f, to) : renderDay();
         const i2 = await rpc("ofs_bx_info",{p_token:tk()}); $("dyFresh").innerHTML = `🕓 ${t("dyFresh")}: <b>${dt(i2.synced)}</b>`; } }
   }catch(e){ window.__dySyncing = false; }
+}
+let DN = [];
+const MK = "🔧 ";
+// статус заявки в строке: выполнена — время, мастер, карта; иначе текущая стадия
+const stTxt = r => r.now_status === "done" ? `<span class="chip ok" style="white-space:normal">✅ ${dt(r.done_at)} · ${esc(r.master||"—")}${r.card ? " · 💳 <b>" + esc(r.card) + "</b>" : ""}</span>`
+  : r.now_status === "cancel" ? `<span class="st st-cancel">${esc(r.now_stage||"")}</span>` : `<span class="st st-${r.now_status||"work"}">${esc(r.now_stage||t("inWork"))}</span>`;
+function renderDone(){
+  $("dyDoneT").textContent = t("doneT") + " · " + DN.length;
+  $("dyDoneT2").innerHTML = DN.length ? `<thead><tr><th class="l">${t("doneAt")}</th><th class="l">ID</th><th class="l">${t("office")}</th><th class="l">${t("openedBy")}</th><th class="l">${t("doneBy")}</th><th class="l">${t("card")}</th></tr></thead><tbody>` +
+    DN.map(r => `<tr><td class="l"><b>${dt(r.done_at)}</b></td><td class="l mono"><a href="${BXURL(r.deal_id)}" target="_blank" style="color:inherit"><b>${r.deal_id}</b></a></td>
+      <td class="l">${r.is_master ? MK + t("masters") : esc(offOf(r)) || "—"}</td><td class="l">${esc(r.created_by)}</td><td class="l"><b>${esc(r.master||"—")}</b></td><td class="l mono">${r.card ? "💳 " + esc(r.card) : "—"}</td></tr>`).join("") + "</tbody>"
+    : `<tbody><tr><td class="l muted">${t("noDone")}</td></tr></tbody>`;
 }
 const offOf = r => r.office === "Колл-центр" ? t("callc") : r.office === "Мой АНТ" ? t("myant") : (r.office || "");
 function renderDay(){
   $("dyMonCard").classList.add("hidden"); $("dyGrid").classList.remove("hidden");
   const groups = new Map(); offList().forEach(n => groups.set(n, [])); groups.set("", []);
-  DY.forEach(r => { const k = offOf(r); if(!groups.has(k)) groups.set(k, []); groups.get(k).push(r); });
+  const MS = DY.filter(r => r.is_master), ST = DY.filter(r => !r.is_master);
+  ST.forEach(r => { const k = offOf(r); if(!groups.has(k)) groups.set(k, []); groups.get(k).push(r); });
   const offNames = OFFICES.map(o => o.name);
   const offCnt = offNames.filter(n => (groups.get(n)||[]).length).length;
   const offSum = offNames.reduce((a,n) => a + (groups.get(n)||[]).length, 0), ccSum = (groups.get(t("callc"))||[]).length;
-  $("dyKpis").innerHTML = [[t("dyTotal"), DY.length, "var(--pri)"], ["🏢 " + t("sumOffices"), offSum, "var(--pri2)"], ["☎️ " + t("callc"), ccSum, "var(--blue)"],
+  $("dyKpis").innerHTML = [[t("dyTotal"), DY.length, "var(--pri)"], ["🏢 " + t("sumOffices"), offSum, "var(--pri2)"], ["☎️ " + t("callc"), ccSum, "var(--blue)"], [MK + t("masters"), MS.length, "var(--red)"], ["✅ " + t("doneT"), DN.length, "var(--pri2)"],
     [t("office") + ": " + t("submitted"), offCnt + " " + t("of") + " " + offNames.length, "var(--gold)"]]
     .map(([l,v,c]) => `<div class="kpi" style="--c:${c}"><div class="l">${l}</div><div class="v" style="font-size:24px">${v}</div></div>`).join("");
   $("dySumT").textContent = t("sumDay") + " " + dRu($("dyDate").value);
@@ -1404,21 +1418,26 @@ function renderDay(){
     offNames.map(n => { const v = (groups.get(n)||[]).length; return `<tr><td class="l">🏢 ${esc(n)}</td><td style="${v ? "" : "color:var(--red)"}"><b>${v}</b></td><td class="muted">${DY.length ? Math.round(v/DY.length*100) : 0}%</td></tr>`; }).join("") +
     `<tr style="background:var(--pri-l)"><td class="l"><b>🏢 ${t("sumOffices")}</b></td><td><b>${offSum}</b></td><td><b>${DY.length ? Math.round(offSum/DY.length*100) : 0}%</b></td></tr>` +
     `<tr><td class="l"><b>☎️ ${t("callc")}</b></td><td><b>${ccSum}</b></td><td>${DY.length ? Math.round(ccSum/DY.length*100) : 0}%</td></tr>` +
+    `<tr><td class="l"><b>${MK}${t("masters")}</b></td><td><b>${MS.length}</b></td><td>${DY.length ? Math.round(MS.length/DY.length*100) : 0}%</td></tr>` +
     `</tbody><tfoot><tr><td class="l">${t("sumAll")}</td><td>${DY.length}</td><td>100%</td></tr></tfoot>`;
   $("dyGrid").innerHTML = [...groups.entries()].filter(([k,v]) => k || v.length).map(([k, rows]) => {
     const isOff = k && k !== t("callc") && k !== t("myant"); const empty = !rows.length;
     return `<div class="card" style="margin:0;${empty && isOff ? "border:2px solid var(--red)" : ""}"><div class="card-h" style="margin-bottom:8px"><h2 style="margin:0">${k ? (isOff ? "🏢 " : k === t("myant") ? "📱 " : "☎️ ") + esc(k) : "❓ " + t("noOffice2")}</h2>
       <span class="chip ${empty ? "no" : "ok"}" style="padding:4px 12px"><b style="font-size:18px">${rows.length}</b>&nbsp;${t("dyOpened")}</span></div>` +
       (empty ? `<div class="muted">${t("dyNone")}</div>` : `<div class="tw"><table><tbody>` + rows.map(r => `<tr><td class="l"><b>${tm(r.created_at)}</b></td>
-        <td class="l mono"><a href="${BXURL(r.deal_id)}" target="_blank" style="color:inherit"><b>${r.deal_id}</b></a></td><td class="l" style="white-space:normal">${esc(r.created_by)}</td></tr>`).join("") + `</tbody></table></div>`) + `</div>`; }).join("");
+        <td class="l mono"><a href="${BXURL(r.deal_id)}" target="_blank" style="color:inherit"><b>${r.deal_id}</b></a></td><td class="l" style="white-space:normal">${esc(r.created_by)}</td></tr><tr><td colspan="3" class="l" style="border-top:0;padding-top:0">${stTxt(r)}</td></tr>`).join("") + `</tbody></table></div>`) + `</div>`; }).join("") +
+    `<div class="card" style="margin:0;grid-column:1/-1;border:2px dashed var(--gold)"><div class="card-h" style="margin-bottom:8px"><h2 style="margin:0">${MK}${t("masters")}</h2><span class="chip" style="padding:4px 12px"><b style="font-size:18px">${MS.length}</b>&nbsp;${t("dyOpened")}</span></div>
+      <p class="muted" style="margin:0 0 8px">${t("mastersHint")}</p>` + (MS.length ? `<div class="tw"><table><thead><tr><th class="l">${t("time")}</th><th class="l">ID</th><th class="l">${t("masters")}</th><th class="l">${t("region")}</th><th class="l">${t("dyNow")}</th></tr></thead><tbody>` +
+      MS.map(r => `<tr><td class="l"><b>${tm(r.created_at)}</b></td><td class="l mono"><a href="${BXURL(r.deal_id)}" target="_blank" style="color:inherit"><b>${r.deal_id}</b></a></td><td class="l"><b>${esc(r.created_by)}</b></td><td class="l">${esc(r.region||"")}</td><td class="l">${stTxt(r)}</td></tr>`).join("") + `</tbody></table></div>` : `<div class="muted">${t("dyNone")}</div>`) + `</div>`;
+  renderDone();
   $("dyGrid").querySelectorAll("[data-pd]").forEach(b => b.onclick = () => showProcess(DY.find(x => String(x.deal_id) === b.dataset.pd)));
 }
 function renderMonth(f, to){
   $("dyGrid").classList.add("hidden"); $("dyMonCard").classList.remove("hidden");
   const days = []; for(let d = new Date(f); d <= new Date(to); d = new Date(d.getTime()+864e5)) days.push(d.toISOString().slice(0,10));
-  const names = offList().concat([""]); const cnt = {}; DY.forEach(r => { const k = offOf(r) + "|" + r.day; cnt[k] = (cnt[k]||0)+1; });
+  const MNAME = MK + t("masters"); const names = offList().concat([MNAME, ""]); const cnt = {}; DY.forEach(r => { const k = (r.is_master ? MNAME : offOf(r)) + "|" + r.day; cnt[k] = (cnt[k]||0)+1; });
   const tot = n => days.reduce((a,d) => a + (cnt[n+"|"+d]||0), 0);
-  const offNames = OFFICES.map(o => o.name), offTot = offNames.reduce((a,n) => a + tot(n), 0), ccTot = tot(t("callc"));
+  const offNames = OFFICES.map(o => o.name), offTot = offNames.reduce((a,n) => a + tot(n), 0), ccTot = tot(t("callc")), msTot = tot(MNAME);
   const passed = days.filter(d => d <= today()).length || 1;
   $("dyKpis").innerHTML = [[t("sumMonth"), DY.length, "var(--pri)"], ["🏢 " + t("sumOffices"), offTot, "var(--pri2)"], ["☎️ " + t("callc"), ccTot, "var(--blue)"], [t("sumAvg"), (DY.length / passed).toFixed(1), "var(--gold)"]]
     .map(([l,v,c]) => `<div class="kpi" style="--c:${c}"><div class="l">${l}</div><div class="v" style="font-size:24px">${v}</div></div>`).join("");
@@ -1427,20 +1446,24 @@ function renderMonth(f, to){
     offNames.map(n => `<tr><td class="l">🏢 ${esc(n)}</td><td><b>${tot(n)}</b></td><td class="muted">${(tot(n)/passed).toFixed(1)}</td><td class="muted">${DY.length ? Math.round(tot(n)/DY.length*100) : 0}%</td></tr>`).join("") +
     `<tr style="background:var(--pri-l)"><td class="l"><b>🏢 ${t("sumOffices")}</b></td><td><b>${offTot}</b></td><td><b>${(offTot/passed).toFixed(1)}</b></td><td><b>${DY.length ? Math.round(offTot/DY.length*100) : 0}%</b></td></tr>` +
     `<tr><td class="l"><b>☎️ ${t("callc")}</b></td><td><b>${ccTot}</b></td><td>${(ccTot/passed).toFixed(1)}</td><td>${DY.length ? Math.round(ccTot/DY.length*100) : 0}%</td></tr>` +
+    `<tr><td class="l"><b>${MNAME}</b></td><td><b>${msTot}</b></td><td>${(msTot/passed).toFixed(1)}</td><td>${DY.length ? Math.round(msTot/DY.length*100) : 0}%</td></tr>` +
+    `<tr><td class="l"><b>✅ ${t("doneT")}</b></td><td><b>${DN.length}</b></td><td>${(DN.length/passed).toFixed(1)}</td><td></td></tr>` +
     `</tbody><tfoot><tr><td class="l">${t("sumAll")}</td><td>${DY.length}</td><td>${(DY.length/passed).toFixed(1)}</td><td>100%</td></tr></tfoot>`;
   $("dyMonT").innerHTML = `<thead><tr><th class="l">${t("office")}</th>${days.map(d => `<th>${d.slice(8)}</th>`).join("")}<th>${t("total")}</th></tr></thead><tbody>` +
-    names.filter(n => n || tot(n)).map(n => `<tr><td class="l"><b>${n ? esc(n) : t("noOffice2")}</b></td>${days.map(d => { const v = cnt[n+"|"+d]||0; const isOff = n && n !== t("callc") && n !== t("myant");
+    names.filter(n => n || tot(n)).map(n => `<tr><td class="l"><b>${n ? esc(n) : t("noOffice2")}</b></td>${days.map(d => { const v = cnt[n+"|"+d]||0; const isOff = n && n !== t("callc") && n !== t("myant") && n !== MNAME;
       return `<td data-dd="${d}" style="cursor:pointer;${!v && isOff && d <= today() ? "background:var(--red-l);color:var(--red)" : ""}">${v || (isOff && d <= today() ? "0" : "")}</td>`; }).join("")}<td><b>${tot(n)}</b></td></tr>`).join("") +
     `<tr style="background:var(--pri-l)"><td class="l"><b>🏢 ${t("sumOffices")}</b></td>${days.map(d => `<td><b>${offNames.reduce((a,n) => a + (cnt[n+"|"+d]||0), 0) || ""}</b></td>`).join("")}<td><b>${offTot}</b></td></tr>` +
     `</tbody><tfoot><tr><td class="l">${t("sumAll")}</td>${days.map(d => `<td>${DY.filter(r => r.day === d).length || ""}</td>`).join("")}<td>${DY.length}</td></tr></tfoot>`;
+  renderDone();
   $("dyMonT").querySelectorAll("[data-dd]").forEach(c => c.onclick = () => { $("dyMode").value = "day"; $("dyDate").value = c.dataset.dd; $("dyDayBox").classList.remove("hidden"); $("dyMonBox").classList.add("hidden"); loadDays(); });
 }
-$("bDyX").onclick = async () => { try{ await loadXLSX(); const aoa = [["Сана","Офис","Вақт","ID","Кӣ кушод"],
-  ...DY.map(r => [dRu(r.day), offOf(r) || "—", tm(r.created_at), +r.deal_id, r.created_by])];
+$("bDyX").onclick = async () => { try{ await loadXLSX(); const aoa = [["Сана","Офис","Вақт","ID","Кӣ кушод","Марҳилаи ҳозира","Иҷро шуд","Кӣ иҷро кард","Корт"],
+  ...DY.map(r => [dRu(r.day), r.is_master ? "Устоҳо" : offOf(r) || "—", tm(r.created_at), +r.deal_id, r.created_by, r.now_stage||"", r.now_status === "done" ? dt(r.done_at) : "", r.now_status === "done" ? r.master||"" : "", r.card||""])];
   const wb = XLSX.utils.book_new(); XLSX.utils.book_append_sheet(wb, XLSX.utils.aoa_to_sheet(aoa), "Офисҳо аз рӯи рӯзҳо");
-  const cntO = {}; DY.forEach(r => { const k = offOf(r) || "—"; cntO[k] = (cntO[k]||0)+1; });
+  const cntO = {}; DY.forEach(r => { const k = r.is_master ? "Устоҳо" : offOf(r) || "—"; cntO[k] = (cntO[k]||0)+1; });
   const offNames = OFFICES.map(o => o.name), offTot = offNames.reduce((a,n) => a + (cntO[n]||0), 0);
-  const sum = [["Ҷамъбаст"], [], ["Офис","Кушода"], ...offNames.map(n => [n, cntO[n]||0]), ["Офисҳо — ҳамагӣ", offTot], ["Колл-марказ", cntO[t("callc")]||0], [], ["ҲАМАГӢ", DY.length]];
+  const sum = [["Ҷамъбаст"], [], ["Офис","Кушода"], ...offNames.map(n => [n, cntO[n]||0]), ["Офисҳо — ҳамагӣ", offTot], ["Колл-марказ", cntO[t("callc")]||0], ["Устоҳо", cntO["Устоҳо"]||0], [], ["ҲАМАГӢ", DY.length], [], ["Иҷрошуда", DN.length]];
+  XLSX.utils.book_append_sheet(wb, XLSX.utils.aoa_to_sheet([["Иҷро шуд","ID","Офис","Кӣ кушод","Кӣ иҷро кард","Корт"], ...DN.map(r => [dt(r.done_at), +r.deal_id, r.is_master ? "Устоҳо" : offOf(r), r.created_by, r.master||"", r.card||""])]), "Иҷрошуда");
   XLSX.utils.book_append_sheet(wb, XLSX.utils.aoa_to_sheet(sum), "Ҷамъбаст"); XLSX.writeFile(wb, `Ofisho_${$("dyMode").value==="month" ? $("dyMonth").value : $("dyDate").value}.xlsx`); }catch(e){ alert(e.message); } };
 
 /* ================= ДВИЖЕНИЕ ПО СТАДИЯМ ================= */
@@ -1499,9 +1522,11 @@ function guessOffice(p){
 function renderPeople(){
   const q = ck($("ppQ").value); const opts = cur => `<option value="">—</option>` + OFFICES.map(o => `<option ${o.name===cur?"selected":""}>${esc(o.name)}</option>`).join("") + `<option value="Колл-центр" ${cur==="Колл-центр"?"selected":""}>☎️ ${t("callc")}</option><option value="Мой АНТ" ${cur==="Мой АНТ"?"selected":""}>📱 ${t("myant")}</option>`;
   const rows = PP.filter(p => !q || ck(p.name).includes(q));
-  $("ppT").innerHTML = `<thead><tr><th class="l">${t("creator")}</th><th>${t("ppCount")}</th><th class="l">${t("ppRegions")}</th><th class="l">${t("office")}</th></tr></thead><tbody>` +
+  $("ppT").innerHTML = `<thead><tr><th class="l">${t("creator")}</th><th>${t("ppCount")}</th><th class="l">${t("ppRegions")}</th><th class="l">${t("office")}</th><th class="l">${t("kindH")}</th></tr></thead><tbody>` +
     rows.map(p => `<tr><td class="l"><b>${esc(p.name)}</b></td><td>${p.n30}</td><td class="l" style="white-space:normal;max-width:360px" class="muted">${esc((p.regions||[]).join(", "))}</td>
-      <td class="l"><select data-pp="${esc(p.name)}" style="width:auto;padding:6px 8px;${p.office ? "" : "border-color:var(--gold)"}">${opts(p.office)}</select></td></tr>`).join("") + "</tbody>";
+      <td class="l"><select data-pp="${esc(p.name)}" style="width:auto;padding:6px 8px;${p.office ? "" : "border-color:var(--gold)"}">${opts(p.office)}</select></td>
+      <td class="l"><select data-pk="${esc(p.name)}" style="width:auto;padding:6px 8px">${[["",t("kAuto") + (p.is_master ? " → 🔧" : " → 🏢")],["staff","🏢 " + t("kStaff")],["master",t("kMaster")]].map(([v,l]) => `<option value="${v}" ${(p.kind||"")===v?"selected":""}>${l}</option>`).join("")}</select></td></tr>`).join("") + "</tbody>";
+  $("ppT").querySelectorAll("[data-pk]").forEach(sl => sl.onchange = async () => { try{ await rpc("ofs_bx_people_kind",{p_token:tk(), p_name:sl.dataset.pk, p_kind:sl.value}); const p = PP.find(x => x.name === sl.dataset.pk); if(p) p.kind = sl.value; }catch(e){ alert(e.message); } });
   $("ppT").querySelectorAll("[data-pp]").forEach(sl => sl.onchange = async () => { try{ await rpc("ofs_bx_people_set",{p_token:tk(), p_name:sl.dataset.pp, p_office:sl.value}); ALLBX = null; const p = PP.find(x => x.name === sl.dataset.pp); if(p) p.office = sl.value; sl.style.borderColor = ""; }catch(e){ alert(e.message); } });
 }
 $("bPpGuess").onclick = async () => { const b = $("bPpGuess"); b.disabled = true; let n = 0;
