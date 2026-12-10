@@ -474,6 +474,7 @@ tr.firstrow td{background:var(--pri-l)!important}
         </div>
         <p class="muted" style="margin:10px 0 0" data-t="dyHint"></p>
         <div id="dyFresh" style="margin-top:8px;font-size:14px"></div>
+        <div id="dyNormBox" style="margin-top:8px;font-size:14px">🎯 <span data-t="norm"></span>: <input type="number" id="dyNorm" min="1" style="width:80px;padding:4px 8px;display:inline-block"> <button class="btn sec sm" id="bDyNorm" data-t="normSave"></button></div>
       </div>
       <div class="kpis" id="dyKpis"></div>
       <div class="card" id="dySumCard"><h2>🧮 <span id="dySumT"></span></h2><div class="tw"><table id="dySum"></table></div></div>
@@ -655,7 +656,7 @@ ru:{lgSub:"Учёт заявок на подключение по всем оф�
  loginHint:"Не входит? Проверьте раскладку клавиатуры. Забыли пароль — обратитесь к руководителю.",appSub:"Заявки на подключение",logout:"Выйти",
  pSum:"Сводка",pAll:"Все заявки",pEntry:"Внести заявку",pDup:"Совпадения карт",pDays:"Офисы по дням",pMoves:"Движение по стадиям",dyView:"Вид",dyDay:"Один день",dyMonth:"Месяц (таблица)",callc:"Колл-центр",myant:"Мой АНТ (клиенты сами)",noOffice2:"Офис не указан",
  dyHint:"Новые заявки «Подключения», которые колл-центр и каждый офис открыли в этот день. Каждый день сохраняется в архив и не меняется. Офис определяется по тому, кто создал заявку — привязку задайте в «Сотрудники» → «Кто создаёт заявки в Битриксе».",
- dyOpened:"открыто",masters:"Мастера",time:"Время",kindH:"Кто это",kAuto:"авто",kStaff:"Сотрудник офиса",kMaster:"🔧 Мастер",mastersHint:"заявки, которые открыли сами мастера (не офис)",doneT:"Выполнено — заявки офисов",doneAt:"Выполнено",doneBy:"Кто выполнил (мастер)",card:"Карта",openedBy:"Кто открыл",inWork:"в работе",noDone:"Выполненных нет",sumOffices:"Офисы — итого",sumAll:"ВСЕГО",sumDay:"Итог за",sumMonth:"Итог за месяц",sumAvg:"В среднем в день",dyFresh:"Данные из Битрикса на",dyUpdating:"обновляю…",dyNone:"За день заявок нет",dyMoved:"переходов",dyTotal:"Всего за день",dyNow:"Стадия сейчас",
+ dyOpened:"открыто",masters:"Мастера",norm:"Норма офисов в день",normOf:"норма",normSave:"Сохранить",time:"Время",kindH:"Кто это",kAuto:"авто",kStaff:"Сотрудник офиса",kMaster:"🔧 Мастер",mastersHint:"заявки, которые открыли сами мастера (не офис)",doneT:"Выполнено — заявки офисов",doneAt:"Выполнено",doneBy:"Кто выполнил (мастер)",card:"Карта",openedBy:"Кто открыл",inWork:"в работе",noDone:"Выполненных нет",sumOffices:"Офисы — итого",sumAll:"ВСЕГО",sumDay:"Итог за",sumMonth:"Итог за месяц",sumAvg:"В среднем в день",dyFresh:"Данные из Битрикса на",dyUpdating:"обновляю…",dyNone:"За день заявок нет",dyMoved:"переходов",dyTotal:"Всего за день",dyNow:"Стадия сейчас",
  mvFromSt:"Из стадии",mvToSt:"В стадию",mvMatrix:"Откуда → куда",mvMatrixHint:"Строки — из какой стадии, столбцы — в какую. Нажмите на число, чтобы отфильтровать список.",mvList:"Переходы",mvWas:"Было в стадии",
  ppMine:"Показывать на сайте только заявки колл-центра и моих офисов (остальные скрыть)",ppTitle:"Кто создаёт заявки в Битриксе",ppGuess:"✨ Подставить подсказки",ppHint:"Выберите для каждого человека его офис или «Колл-центр». Это нужно для раздела «Офисы по дням». «Подставить подсказки» заполнит пустые по имени и региону — проверьте результат.",ppCount:"Заявок (30 дн.)",ppRegions:"Регионы",
  rtClick:"👆 Нажмите на строку, чтобы увидеть все заявки этого человека: ID, когда создана и процесс работы.",rtDetT:"Заявки",procBtn:"Процесс",procT:"Процесс работы заявки",procNow:"сейчас",procNoHook:"Подробная история стадий доступна руководителю при подключённом вебхуке Битрикса.",visitH:"Выезд",finishedH:"Завершена / отменена",
@@ -714,7 +715,7 @@ tj:{lgSub:"Ҳисоби дархостҳои пайвастшавӣ дар ҳа�
  loginHint:"Ворид намешавад? Забони клавиатураро санҷед. Рамзро фаромӯш кардед — ба роҳбар муроҷиат кунед.",appSub:"Дархостҳои пайвастшавӣ",logout:"Баромад",
  pSum:"Ҷамъбаст",pAll:"Ҳамаи дархостҳо",pEntry:"Сабти дархост",pDup:"Кортҳои такрорӣ",pDays:"Офисҳо аз рӯи рӯзҳо",pMoves:"Ҳаракат аз рӯи марҳилаҳо",dyView:"Намуд",dyDay:"Як рӯз",dyMonth:"Моҳ (ҷадвал)",callc:"Колл-марказ",myant:"Мой АНТ (худи мизоҷон)",noOffice2:"Офис нишон дода нашуд",
  dyHint:"Дархостҳои «Пайвастшавӣ», ки ҳар офис дар Битрикс кушодааст. Ҳар рӯз ба бойгонӣ сабт мешавад ва тағйир намеёбад. Офис аз рӯи сохтори дархост муайян мешавад — дар «Кормандон» танзим кунед.",
- dyOpened:"кушода",masters:"Устоҳо",time:"Вақт",kindH:"Кист",kAuto:"худкор",kStaff:"Корманди офис",kMaster:"🔧 Усто",mastersHint:"дархостҳое, ки худи устоҳо кушоданд (на офис)",doneT:"Иҷрошуда — дархостҳои офисҳо",doneAt:"Иҷро шуд",doneBy:"Кӣ иҷро кард (усто)",card:"Корт",openedBy:"Кӣ кушод",inWork:"дар кор",noDone:"Иҷрошуда нест",sumOffices:"Офисҳо — ҳамагӣ",sumAll:"ҲАМАГӢ",sumDay:"Ҷамъбаст барои",sumMonth:"Ҷамъбасти моҳ",sumAvg:"Миёна дар рӯз",dyFresh:"Маълумоти Битрикс то",dyUpdating:"навсозӣ…",dyNone:"Дар рӯз дархост нест",dyMoved:"гузариш",dyTotal:"Ҳамагӣ дар рӯз",dyNow:"Марҳилаи ҳозира",
+ dyOpened:"кушода",masters:"Устоҳо",norm:"Меъёри офисҳо дар рӯз",normOf:"меъёр",normSave:"Сабт",time:"Вақт",kindH:"Кист",kAuto:"худкор",kStaff:"Корманди офис",kMaster:"🔧 Усто",mastersHint:"дархостҳое, ки худи устоҳо кушоданд (на офис)",doneT:"Иҷрошуда — дархостҳои офисҳо",doneAt:"Иҷро шуд",doneBy:"Кӣ иҷро кард (усто)",card:"Корт",openedBy:"Кӣ кушод",inWork:"дар кор",noDone:"Иҷрошуда нест",sumOffices:"Офисҳо — ҳамагӣ",sumAll:"ҲАМАГӢ",sumDay:"Ҷамъбаст барои",sumMonth:"Ҷамъбасти моҳ",sumAvg:"Миёна дар рӯз",dyFresh:"Маълумоти Битрикс то",dyUpdating:"навсозӣ…",dyNone:"Дар рӯз дархост нест",dyMoved:"гузариш",dyTotal:"Ҳамагӣ дар рӯз",dyNow:"Марҳилаи ҳозира",
  mvFromSt:"Аз марҳила",mvToSt:"Ба марҳила",mvMatrix:"Аз куҷо → ба куҷо",mvMatrixHint:"Сатрҳо — аз кадом марҳила, сутунҳо — ба кадом. Рақамро пахш кунед.",mvList:"Гузаришҳо",mvWas:"Дар марҳила буд",
  ppMine:"Дар сомона танҳо дархостҳои колл-марказ ва офисҳои ман (боқимонда пинҳон)",ppTitle:"Кӣ дар Битрикс дархост месозад",ppGuess:"✨ Пешниҳодҳоро гузоштан",ppHint:"Барои ҳар шахс офис ё «Колл-марказ»-ро интихоб кунед. Ин барои «Офисҳо аз рӯи рӯзҳо» лозим аст.",ppCount:"Дархост (30 рӯз)",ppRegions:"Минтақаҳо",
  rtClick:"👆 Сатрро пахш кунед, то ҳамаи дархостҳои ин шахсро бинед: ID, кай сохта шуд ва раванди кор.",rtDetT:"Дархостҳо",procBtn:"Раванд",procT:"Раванди кори дархост",procNow:"ҳозир",procNoHook:"Таърихи муфассали марҳилаҳо барои роҳбар бо вебхуки Битрикс дастрас аст.",visitH:"Рафтан",finishedH:"Анҷом / бекор",
@@ -1378,6 +1379,7 @@ async function loadDays(){
   const month = $("dyMode").value === "month";
   let f = $("dyDate").value, to = f;
   if(month){ const [y,m] = $("dyMonth").value.split("-").map(Number); f = $("dyMonth").value + "-01"; to = $("dyMonth").value + "-" + String(new Date(y, m, 0).getDate()).padStart(2,"0"); }
+  try{ const nv = await rpc("ofs_kv_get",{p_token:tk(), p_k:"day_norm"}).catch(() => ""); NORM = +nv || 25; $("dyNorm").value = NORM; $("dyNorm").disabled = $("bDyNorm").disabled = S.role !== "admin"; }catch(e){}
   try{ await stageNames(); DY = await rpc("ofs_days_get",{p_token:tk(), p_from:f, p_to:to}); DN = (await rpc("ofs_days_done",{p_token:tk(), p_from:f, p_to:to})).filter(r => !r.is_master && OFFICES.some(o => o.name === r.office)); month ? renderMonth(f, to) : renderDay(); }catch(e){ alert(e.message); }
   // свежие данные: если с последнего обновления из Битрикса прошло больше 2 минут — обновляем и перерисовываем
   try{ const info = await rpc("ofs_bx_info",{p_token:tk()});
@@ -1389,7 +1391,11 @@ async function loadDays(){
         const i2 = await rpc("ofs_bx_info",{p_token:tk()}); $("dyFresh").innerHTML = `🕓 ${t("dyFresh")}: <b>${dt(i2.synced)}</b>`; } }
   }catch(e){ window.__dySyncing = false; }
 }
-let DN = [];
+let DN = [], NORM = 25;
+$("bDyNorm").onclick = async () => { const v = Math.max(1, +$("dyNorm").value || 25); try{ await rpc("ofs_kv_set",{p_token:tk(), p_k:"day_norm", p_v:String(v)}); NORM = v; $("dyMode").value === "month" ? loadDays() : renderDay(); }catch(e){ alert(e.message); } };
+// цвет выполнения нормы: ≥100% зелёный, ≥70% жёлтый, иначе красный
+const normC = (v, n) => v >= n ? "var(--pri2)" : v >= n*0.7 ? "var(--gold)" : "var(--red)";
+const normTxt = (v, n) => `${v} / ${n} · ${Math.round(v/n*100)}%`;
 const MK = "🔧 ";
 // статус заявки в строке: выполнена — время, мастер, карта; иначе текущая стадия
 const stTxt = r => r.now_status === "done" ? `<span class="chip ok" style="white-space:normal">✅ ${dt(r.done_at)} · ${esc(r.master||"—")}${r.card ? " · 💳 <b>" + esc(r.card) + "</b>" : ""}</span>`
@@ -1410,13 +1416,13 @@ function renderDay(){
   const offNames = OFFICES.map(o => o.name);
   const offCnt = offNames.filter(n => (groups.get(n)||[]).length).length;
   const offSum = offNames.reduce((a,n) => a + (groups.get(n)||[]).length, 0), ccSum = (groups.get(t("callc"))||[]).length;
-  $("dyKpis").innerHTML = [[t("dyTotal"), DY.length, "var(--pri)"], ["🏢 " + t("sumOffices"), offSum, "var(--pri2)"], ["☎️ " + t("callc"), ccSum, "var(--blue)"], [MK + t("masters"), MS.length, "var(--red)"], ["✅ " + t("doneT"), DN.length, "var(--pri2)"],
+  $("dyKpis").innerHTML = [[t("dyTotal"), DY.length, "var(--pri)"], ["🏢 " + t("sumOffices") + " (🎯 " + t("normOf") + " " + NORM + ")", normTxt(offSum, NORM), normC(offSum, NORM)], ["☎️ " + t("callc"), ccSum, "var(--blue)"], [MK + t("masters"), MS.length, "var(--red)"], ["✅ " + t("doneT") + " (🎯 " + NORM + ")", normTxt(DN.length, NORM), normC(DN.length, NORM)],
     [t("office") + ": " + t("submitted"), offCnt + " " + t("of") + " " + offNames.length, "var(--gold)"]]
     .map(([l,v,c]) => `<div class="kpi" style="--c:${c}"><div class="l">${l}</div><div class="v" style="font-size:24px">${v}</div></div>`).join("");
   $("dySumT").textContent = t("sumDay") + " " + dRu($("dyDate").value);
   $("dySum").innerHTML = `<thead><tr><th class="l">${t("office")}</th><th>${t("dyOpened")}</th><th>%</th></tr></thead><tbody>` +
     offNames.map(n => { const v = (groups.get(n)||[]).length; return `<tr><td class="l">🏢 ${esc(n)}</td><td style="${v ? "" : "color:var(--red)"}"><b>${v}</b></td><td class="muted">${DY.length ? Math.round(v/DY.length*100) : 0}%</td></tr>`; }).join("") +
-    `<tr style="background:var(--pri-l)"><td class="l"><b>🏢 ${t("sumOffices")}</b></td><td><b>${offSum}</b></td><td><b>${DY.length ? Math.round(offSum/DY.length*100) : 0}%</b></td></tr>` +
+    `<tr style="background:var(--pri-l)"><td class="l"><b>🏢 ${t("sumOffices")}</b> <span class="muted">(🎯 ${t("normOf")} ${NORM})</span></td><td><b style="color:${normC(offSum, NORM)}">${offSum} / ${NORM}</b></td><td><b>${DY.length ? Math.round(offSum/DY.length*100) : 0}%</b></td></tr>` +
     `<tr><td class="l"><b>☎️ ${t("callc")}</b></td><td><b>${ccSum}</b></td><td>${DY.length ? Math.round(ccSum/DY.length*100) : 0}%</td></tr>` +
     `<tr><td class="l"><b>${MK}${t("masters")}</b></td><td><b>${MS.length}</b></td><td>${DY.length ? Math.round(MS.length/DY.length*100) : 0}%</td></tr>` +
     `</tbody><tfoot><tr><td class="l">${t("sumAll")}</td><td>${DY.length}</td><td>100%</td></tr></tfoot>`;
@@ -1439,12 +1445,12 @@ function renderMonth(f, to){
   const tot = n => days.reduce((a,d) => a + (cnt[n+"|"+d]||0), 0);
   const offNames = OFFICES.map(o => o.name), offTot = offNames.reduce((a,n) => a + tot(n), 0), ccTot = tot(t("callc")), msTot = tot(MNAME);
   const passed = days.filter(d => d <= today()).length || 1;
-  $("dyKpis").innerHTML = [[t("sumMonth"), DY.length, "var(--pri)"], ["🏢 " + t("sumOffices"), offTot, "var(--pri2)"], ["☎️ " + t("callc"), ccTot, "var(--blue)"], [t("sumAvg"), (DY.length / passed).toFixed(1), "var(--gold)"]]
+  $("dyKpis").innerHTML = [[t("sumMonth"), DY.length, "var(--pri)"], ["🏢 " + t("sumOffices") + " (🎯 " + NORM*passed + ")", normTxt(offTot, NORM*passed), normC(offTot, NORM*passed)], ["☎️ " + t("callc"), ccTot, "var(--blue)"], [t("sumAvg"), (DY.length / passed).toFixed(1), "var(--gold)"]]
     .map(([l,v,c]) => `<div class="kpi" style="--c:${c}"><div class="l">${l}</div><div class="v" style="font-size:24px">${v}</div></div>`).join("");
   $("dySumT").textContent = t("sumMonth") + " " + $("dyMonth").value.split("-").reverse().join(".");
   $("dySum").innerHTML = `<thead><tr><th class="l">${t("office")}</th><th>${t("dyOpened")}</th><th>${t("sumAvg")}</th><th>%</th></tr></thead><tbody>` +
     offNames.map(n => `<tr><td class="l">🏢 ${esc(n)}</td><td><b>${tot(n)}</b></td><td class="muted">${(tot(n)/passed).toFixed(1)}</td><td class="muted">${DY.length ? Math.round(tot(n)/DY.length*100) : 0}%</td></tr>`).join("") +
-    `<tr style="background:var(--pri-l)"><td class="l"><b>🏢 ${t("sumOffices")}</b></td><td><b>${offTot}</b></td><td><b>${(offTot/passed).toFixed(1)}</b></td><td><b>${DY.length ? Math.round(offTot/DY.length*100) : 0}%</b></td></tr>` +
+    `<tr style="background:var(--pri-l)"><td class="l"><b>🏢 ${t("sumOffices")}</b> <span class="muted">(🎯 ${NORM} × ${passed} = ${NORM*passed})</span></td><td><b style="color:${normC(offTot, NORM*passed)}">${offTot} / ${NORM*passed}</b></td><td><b style="color:${normC(offTot/passed, NORM)}">${(offTot/passed).toFixed(1)} / ${NORM}</b></td><td><b>${DY.length ? Math.round(offTot/DY.length*100) : 0}%</b></td></tr>` +
     `<tr><td class="l"><b>☎️ ${t("callc")}</b></td><td><b>${ccTot}</b></td><td>${(ccTot/passed).toFixed(1)}</td><td>${DY.length ? Math.round(ccTot/DY.length*100) : 0}%</td></tr>` +
     `<tr><td class="l"><b>${MNAME}</b></td><td><b>${msTot}</b></td><td>${(msTot/passed).toFixed(1)}</td><td>${DY.length ? Math.round(msTot/DY.length*100) : 0}%</td></tr>` +
     `<tr><td class="l"><b>✅ ${t("doneT")}</b></td><td><b>${DN.length}</b></td><td>${(DN.length/passed).toFixed(1)}</td><td></td></tr>` +
@@ -1452,7 +1458,7 @@ function renderMonth(f, to){
   $("dyMonT").innerHTML = `<thead><tr><th class="l">${t("office")}</th>${days.map(d => `<th>${d.slice(8)}</th>`).join("")}<th>${t("total")}</th></tr></thead><tbody>` +
     names.filter(n => n || tot(n)).map(n => `<tr><td class="l"><b>${n ? esc(n) : t("noOffice2")}</b></td>${days.map(d => { const v = cnt[n+"|"+d]||0; const isOff = n && n !== t("callc") && n !== t("myant") && n !== MNAME;
       return `<td data-dd="${d}" style="cursor:pointer;${!v && isOff && d <= today() ? "background:var(--red-l);color:var(--red)" : ""}">${v || (isOff && d <= today() ? "0" : "")}</td>`; }).join("")}<td><b>${tot(n)}</b></td></tr>`).join("") +
-    `<tr style="background:var(--pri-l)"><td class="l"><b>🏢 ${t("sumOffices")}</b></td>${days.map(d => `<td><b>${offNames.reduce((a,n) => a + (cnt[n+"|"+d]||0), 0) || ""}</b></td>`).join("")}<td><b>${offTot}</b></td></tr>` +
+    `<tr style="background:var(--pri-l)"><td class="l"><b>🏢 ${t("sumOffices")}</b></td>${days.map(d => { const v = offNames.reduce((a,n) => a + (cnt[n+"|"+d]||0), 0); return `<td><b style="${d <= today() ? "color:" + normC(v, NORM) : ""}">${v || (d <= today() ? 0 : "")}</b></td>`; }).join("")}<td><b>${offTot}</b></td></tr>` +
     `</tbody><tfoot><tr><td class="l">${t("sumAll")}</td>${days.map(d => `<td>${DY.filter(r => r.day === d).length || ""}</td>`).join("")}<td>${DY.length}</td></tr></tfoot>`;
   renderDone();
   $("dyMonT").querySelectorAll("[data-dd]").forEach(c => c.onclick = () => { $("dyMode").value = "day"; $("dyDate").value = c.dataset.dd; $("dyDayBox").classList.remove("hidden"); $("dyMonBox").classList.add("hidden"); loadDays(); });
@@ -1462,7 +1468,7 @@ $("bDyX").onclick = async () => { try{ await loadXLSX(); const aoa = [["Сана
   const wb = XLSX.utils.book_new(); XLSX.utils.book_append_sheet(wb, XLSX.utils.aoa_to_sheet(aoa), "Офисҳо аз рӯи рӯзҳо");
   const cntO = {}; DY.forEach(r => { const k = r.is_master ? "Устоҳо" : offOf(r) || "—"; cntO[k] = (cntO[k]||0)+1; });
   const offNames = OFFICES.map(o => o.name), offTot = offNames.reduce((a,n) => a + (cntO[n]||0), 0);
-  const sum = [["Ҷамъбаст"], [], ["Офис","Кушода"], ...offNames.map(n => [n, cntO[n]||0]), ["Офисҳо — ҳамагӣ", offTot], ["Колл-марказ", cntO[t("callc")]||0], ["Устоҳо", cntO["Устоҳо"]||0], [], ["ҲАМАГӢ", DY.length], [], ["Иҷрошуда", DN.length]];
+  const sum = [["Ҷамъбаст"], [], ["Офис","Кушода"], ...offNames.map(n => [n, cntO[n]||0]), ["Офисҳо — ҳамагӣ", offTot], ["Меъёр", NORM * ($("dyMode").value === "month" ? new Set(DY.map(r => r.day)).size || 1 : 1)], ["Колл-марказ", cntO[t("callc")]||0], ["Устоҳо", cntO["Устоҳо"]||0], [], ["ҲАМАГӢ", DY.length], [], ["Иҷрошуда", DN.length]];
   XLSX.utils.book_append_sheet(wb, XLSX.utils.aoa_to_sheet([["Иҷро шуд","ID","Офис","Кӣ кушод","Кӣ иҷро кард","Корт"], ...DN.map(r => [dt(r.done_at), +r.deal_id, r.is_master ? "Устоҳо" : offOf(r), r.created_by, r.master||"", r.card||""])]), "Иҷрошуда");
   XLSX.utils.book_append_sheet(wb, XLSX.utils.aoa_to_sheet(sum), "Ҷамъбаст"); XLSX.writeFile(wb, `Ofisho_${$("dyMode").value==="month" ? $("dyMonth").value : $("dyDate").value}.xlsx`); }catch(e){ alert(e.message); } };
 
