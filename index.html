@@ -1425,6 +1425,8 @@ async function loadDays(){
         const i2 = await rpc("ofs_bx_info",{p_token:tk()}); $("dyFresh").innerHTML = `🕓 ${t("dyFresh")}: <b>${dt(i2.synced)}</b>`; } }
   }catch(e){ window.__dySyncing = false; }
 }
+// сколько карт в заявке: в одной заявке может быть 2, 3 и больше карт
+const NC = r => { const m = String(r.card||"").match(/\d{6,}/g); return m ? m.length : (String(r.card||"").trim() ? 1 : 0); };
 let DN = [], NORM = 25, MPLAN = 450;
 $("bDyMPlan").onclick = async () => { const v = Math.max(1, +$("dyMPlan").value || 450); try{ await rpc("ofs_kv_set",{p_token:tk(), p_k:"month_plan", p_v:String(v)}); MPLAN = v; renderDone(); }catch(e){ alert(e.message); } };
 const ld = d => { const x = new Date(d); return `${x.getFullYear()}-${String(x.getMonth()+1).padStart(2,"0")}-${String(x.getDate()).padStart(2,"0")}`; };
@@ -1435,7 +1437,10 @@ async function loadDone(to, keep){
 }
 ["dnFrom","dnTo"].forEach(id => $(id).onchange = async () => { try{ await loadDone($("dnTo").value, true); renderDone(); }catch(e){ alert(e.message); } });
 $("bDnX").onclick = async () => { try{ await loadXLSX(); const wb = XLSX.utils.book_new();
-  XLSX.utils.book_append_sheet(wb, XLSX.utils.aoa_to_sheet([["Иҷро шуд","ID","Офис","Кӣ кушод","Кӣ иҷро кард","Корт"], ...DN.map(r => [dt(r.done_at), +r.deal_id, r.office, r.created_by, r.master||"", r.card||""]), [], ["ҲАМАГӢ", DN.length], ["Кортҳо", DN.filter(r => r.card).length], ["Бе корт", DN.filter(r => !r.card).length]]), "Иҷрошуда");
+  XLSX.utils.book_append_sheet(wb, XLSX.utils.aoa_to_sheet([["Иҷро шуд","ID","Офис","Кӣ кушод","Кӣ иҷро кард","Корт","Шумораи корт"], ...DN.map(r => [dt(r.done_at), +r.deal_id, r.office, r.created_by, r.master||"", r.card||"", NC(r)]), [], ["ҲАМАГӢ", DN.length], ["Кортҳо", DN.reduce((a,r) => a + NC(r), 0)], ["Бе корт", DN.filter(r => !NC(r)).length]]), "Иҷрошуда");
+  XLSX.utils.book_append_sheet(wb, XLSX.utils.aoa_to_sheet([["Офис","Дархост иҷро шуд","Кортҳо","Бе корт"],
+    ...OFFICES.map(o => { const rs = DN.filter(r => r.office === o.name); return [o.name, rs.length, rs.reduce((a,r) => a + NC(r), 0), rs.filter(r => !NC(r)).length]; }),
+    ["ҲАМАГӢ", DN.length, DN.reduce((a,r) => a + NC(r), 0), DN.filter(r => !NC(r)).length]]), "Ҷамъбаст");
   XLSX.writeFile(wb, `Ijroshuda_${$("dnFrom").value}_${$("dnTo").value}.xlsx`); }catch(e){ alert(e.message); } };
 $("bDyNorm").onclick = async () => { const v = Math.max(1, +$("dyNorm").value || 25); try{ await rpc("ofs_kv_set",{p_token:tk(), p_k:"day_norm", p_v:String(v)}); NORM = v; $("dyMode").value === "month" ? loadDays() : renderDay(); }catch(e){ alert(e.message); } };
 // цвет выполнения нормы: ≥100% зелёный, ≥70% жёлтый, иначе красный
@@ -1449,8 +1454,8 @@ function renderDone(){
   const f = $("dnFrom").value, to = $("dnTo").value;
   $("dyDoneT").textContent = t("doneT") + " · " + dRu(f) + " — " + dRu(to);
   const days = []; for(let d = new Date(f); d <= new Date(to); d = new Date(d.getTime()+864e5)) days.push(d.toISOString().slice(0,10));
-  const byD = {}, byO = {}, cD = {}, cO = {}; DN.forEach(r => { const d = ld(r.done_at), c = r.card ? 1 : 0; byD[d] = (byD[d]||0)+1; byO[r.office] = (byO[r.office]||0)+1; cD[d] = (cD[d]||0)+c; cO[r.office] = (cO[r.office]||0)+c; });
-  const cTot = DN.filter(r => r.card).length;
+  const byD = {}, byO = {}, cD = {}, cO = {}, nO = {}; DN.forEach(r => { const d = ld(r.done_at), c = NC(r); byD[d] = (byD[d]||0)+1; byO[r.office] = (byO[r.office]||0)+1; cD[d] = (cD[d]||0)+c; cO[r.office] = (cO[r.office]||0)+c; if(!c) nO[r.office] = (nO[r.office]||0)+1; });
+  const cTot = DN.reduce((a,r) => a + NC(r), 0), noC = DN.filter(r => !NC(r)).length;
   const passed = days.filter(d => d <= today()).length || 1, nT = NORM * passed;
   // месячный план: выполненные за календарный месяц даты «по»
   const mon = to.slice(0,7), [my, mm] = mon.split("-").map(Number), mLen = new Date(my, mm, 0).getDate();
@@ -1462,17 +1467,17 @@ function renderDone(){
     <div style="height:14px;border-radius:7px;background:var(--line,#ddd);overflow:hidden;margin:8px 0"><div style="height:100%;width:${Math.min(100, mDone/MPLAN*100)}%;background:${normC(mDone, mExp)}"></div></div>
     <div class="v" style="font-size:18px">${Math.round(mDone/MPLAN*100)}% · ${t("mLeft")}: <b>${mLeft}</b> · ${t("mNeed")}: <b>${mLeftDays ? Math.ceil(mLeft/mLeftDays) : 0}</b> (${mLeftDays} ${t("mDays")}) · ${t("mFc")}: <b style="color:${normC(mFc, MPLAN)}">${mFc}</b></div></div>`;
   $("dnKpis").innerHTML = mBox + [["✅ " + t("doneT"), DN.length, "var(--pri2)"], ["🎯 " + t("normOf") + " (" + NORM + " × " + passed + ")", normTxt(DN.length, nT), normC(DN.length, nT)], [t("sumAvg"), (DN.length/passed).toFixed(1) + " / " + NORM, normC(DN.length/passed, NORM)],
-    ["💳 " + t("cards"), cTot, "var(--blue)"], ["⚠️ " + t("noCard"), DN.length - cTot, DN.length - cTot ? "var(--red)" : "var(--pri2)"]]
+    ["💳 " + t("cards"), cTot, "var(--blue)"], ["⚠️ " + t("noCard"), noC, noC ? "var(--red)" : "var(--pri2)"]]
     .map(([l,v,c]) => `<div class="kpi" style="--c:${c}"><div class="l">${l}</div><div class="v" style="font-size:22px">${v}</div></div>`).join("");
   $("dnByDay").innerHTML = `<thead><tr><th class="l">${t("date")}</th><th>${t("doneAt")}</th><th>💳 ${t("cards")}</th><th>🎯 ${NORM}</th></tr></thead><tbody>` +
     days.filter(d => d <= today()).map(d => { const v = byD[d]||0; return `<tr><td class="l">${dRu(d)}</td><td><b style="color:${normC(v, NORM)}">${v}</b></td><td>${cD[d]||0}</td><td class="muted">${Math.round(v/NORM*100)}%</td></tr>`; }).join("") +
     `</tbody><tfoot><tr><td class="l">${t("sumAll")}</td><td>${DN.length}</td><td>${cTot}</td><td>${Math.round(DN.length/nT*100)}%</td></tr></tfoot>`;
   $("dnByOff").innerHTML = `<thead><tr><th class="l">${t("office")}</th><th>${t("doneAt")}</th><th>💳 ${t("cards")}</th><th>${t("noCard")}</th></tr></thead><tbody>` +
-    OFFICES.map(o => o.name).sort((a,b) => (byO[b]||0) - (byO[a]||0)).map(n => { const nc = (byO[n]||0) - (cO[n]||0); return `<tr><td class="l">🏢 ${esc(n)}</td><td style="${byO[n] ? "" : "color:var(--red)"}"><b>${byO[n]||0}</b></td><td>${cO[n]||0}</td><td style="${nc ? "color:var(--red)" : ""}">${nc}</td></tr>`; }).join("") +
-    `</tbody><tfoot><tr><td class="l">${t("sumAll")}</td><td>${DN.length}</td><td>${cTot}</td><td>${DN.length - cTot}</td></tr></tfoot>`;
+    OFFICES.map(o => o.name).sort((a,b) => (byO[b]||0) - (byO[a]||0)).map(n => { const nc = nO[n]||0; return `<tr><td class="l">🏢 ${esc(n)}</td><td style="${byO[n] ? "" : "color:var(--red)"}"><b>${byO[n]||0}</b></td><td>${cO[n]||0}</td><td style="${nc ? "color:var(--red)" : ""}">${nc}</td></tr>`; }).join("") +
+    `</tbody><tfoot><tr><td class="l">${t("sumAll")}</td><td>${DN.length}</td><td>${cTot}</td><td>${noC}</td></tr></tfoot>`;
   $("dyDoneT2").innerHTML = DN.length ? `<thead><tr><th class="l">${t("doneAt")}</th><th class="l">ID</th><th class="l">${t("office")}</th><th class="l">${t("openedBy")}</th><th class="l">${t("doneBy")}</th><th class="l">${t("card")}</th></tr></thead><tbody>` +
     DN.slice().reverse().map(r => `<tr><td class="l"><b>${dt(r.done_at)}</b></td><td class="l mono"><a href="${BXURL(r.deal_id)}" target="_blank" style="color:inherit"><b>${r.deal_id}</b></a></td>
-      <td class="l">🏢 ${esc(r.office)}</td><td class="l">${esc(r.created_by)}</td><td class="l"><b>${esc(r.master||"—")}</b></td><td class="l mono">${r.card ? "💳 " + esc(r.card) : "—"}</td></tr>`).join("") + "</tbody>"
+      <td class="l">🏢 ${esc(r.office)}</td><td class="l">${esc(r.created_by)}</td><td class="l"><b>${esc(r.master||"—")}</b></td><td class="l mono">${NC(r) ? (String(r.card).match(/\d{6,}/g) || [r.card]).map(c => "💳 " + esc(c)).join("<br>") + (NC(r) > 1 ? ` <b style="color:var(--blue)">×${NC(r)}</b>` : "") : "—"}</td></tr>`).join("") + "</tbody>"
     : `<tbody><tr><td class="l muted">${t("noDone")}</td></tr></tbody>`;
 }
 const offOf = r => r.office === "Колл-центр" ? t("callc") : r.office === "Мой АНТ" ? t("myant") : (r.office || "");
@@ -1488,9 +1493,9 @@ function renderDay(){
     [t("office") + ": " + t("submitted"), offCnt + " " + t("of") + " " + offNames.length, "var(--gold)"]]
     .map(([l,v,c]) => `<div class="kpi" style="--c:${c}"><div class="l">${l}</div><div class="v" style="font-size:24px">${v}</div></div>`).join("");
   $("dySumT").textContent = t("sumDay") + " " + dRu($("dyDate").value);
-  const DD = DN.filter(r => ld(r.done_at) === $("dyDate").value), dO = n => DD.filter(r => r.office === n), dC = DD.filter(r => r.card).length;
+  const DD = DN.filter(r => ld(r.done_at) === $("dyDate").value), dO = n => DD.filter(r => r.office === n), dC = DD.reduce((a,r) => a + NC(r), 0);
   $("dySum").innerHTML = `<thead><tr><th class="l">${t("office")}</th><th>${t("dyOpened")}</th><th>%</th><th>✅ ${t("doneAt")}</th><th>💳 ${t("cards")}</th></tr></thead><tbody>` +
-    offNames.map(n => { const v = (groups.get(n)||[]).length, d = dO(n); return `<tr><td class="l">🏢 ${esc(n)}</td><td style="${v ? "" : "color:var(--red)"}"><b>${v}</b></td><td class="muted">${DY.length ? Math.round(v/DY.length*100) : 0}%</td><td><b>${d.length}</b></td><td>${d.filter(r => r.card).length}</td></tr>`; }).join("") +
+    offNames.map(n => { const v = (groups.get(n)||[]).length, d = dO(n); return `<tr><td class="l">🏢 ${esc(n)}</td><td style="${v ? "" : "color:var(--red)"}"><b>${v}</b></td><td class="muted">${DY.length ? Math.round(v/DY.length*100) : 0}%</td><td><b>${d.length}</b></td><td>${d.reduce((a,r) => a + NC(r), 0)}</td></tr>`; }).join("") +
     `<tr style="background:var(--pri-l)"><td class="l"><b>🏢 ${t("sumOffices")}</b> <span class="muted">(🎯 ${t("normOf")} ${NORM})</span></td><td><b style="color:${normC(offSum, NORM)}">${offSum} / ${NORM}</b></td><td><b>${DY.length ? Math.round(offSum/DY.length*100) : 0}%</b></td><td><b style="color:${normC(DD.length, NORM)}">${DD.length} / ${NORM}</b></td><td><b>${dC}</b></td></tr>` +
     `<tr><td class="l"><b>☎️ ${t("callc")}</b></td><td><b>${ccSum}</b></td><td>${DY.length ? Math.round(ccSum/DY.length*100) : 0}%</td><td></td><td></td></tr>` +
     `<tr><td class="l"><b>${MK}${t("masters")}</b></td><td><b>${MS.length}</b></td><td>${DY.length ? Math.round(MS.length/DY.length*100) : 0}%</td><td></td><td></td></tr>` +
@@ -1518,11 +1523,11 @@ function renderMonth(f, to){
     .map(([l,v,c]) => `<div class="kpi" style="--c:${c}"><div class="l">${l}</div><div class="v" style="font-size:24px">${v}</div></div>`).join("");
   $("dySumT").textContent = t("sumMonth") + " " + $("dyMonth").value.split("-").reverse().join(".");
   $("dySum").innerHTML = `<thead><tr><th class="l">${t("office")}</th><th>${t("dyOpened")}</th><th>${t("sumAvg")}</th><th>%</th><th>✅ ${t("doneAt")}</th><th>💳 ${t("cards")}</th></tr></thead><tbody>` +
-    offNames.map(n => { const d = DN.filter(r => r.office === n); return `<tr><td class="l">🏢 ${esc(n)}</td><td><b>${tot(n)}</b></td><td class="muted">${(tot(n)/passed).toFixed(1)}</td><td class="muted">${DY.length ? Math.round(tot(n)/DY.length*100) : 0}%</td><td><b>${d.length}</b></td><td>${d.filter(r => r.card).length}</td></tr>`; }).join("") +
-    `<tr style="background:var(--pri-l)"><td class="l"><b>🏢 ${t("sumOffices")}</b> <span class="muted">(🎯 ${NORM} × ${passed} = ${NORM*passed})</span></td><td><b style="color:${normC(offTot, NORM*passed)}">${offTot} / ${NORM*passed}</b></td><td><b style="color:${normC(offTot/passed, NORM)}">${(offTot/passed).toFixed(1)} / ${NORM}</b></td><td><b>${DY.length ? Math.round(offTot/DY.length*100) : 0}%</b></td><td><b style="color:${normC(DN.length, NORM*passed)}">${DN.length} / ${NORM*passed}</b></td><td><b>${DN.filter(r => r.card).length}</b></td></tr>` +
+    offNames.map(n => { const d = DN.filter(r => r.office === n); return `<tr><td class="l">🏢 ${esc(n)}</td><td><b>${tot(n)}</b></td><td class="muted">${(tot(n)/passed).toFixed(1)}</td><td class="muted">${DY.length ? Math.round(tot(n)/DY.length*100) : 0}%</td><td><b>${d.length}</b></td><td>${d.reduce((a,r) => a + NC(r), 0)}</td></tr>`; }).join("") +
+    `<tr style="background:var(--pri-l)"><td class="l"><b>🏢 ${t("sumOffices")}</b> <span class="muted">(🎯 ${NORM} × ${passed} = ${NORM*passed})</span></td><td><b style="color:${normC(offTot, NORM*passed)}">${offTot} / ${NORM*passed}</b></td><td><b style="color:${normC(offTot/passed, NORM)}">${(offTot/passed).toFixed(1)} / ${NORM}</b></td><td><b>${DY.length ? Math.round(offTot/DY.length*100) : 0}%</b></td><td><b style="color:${normC(DN.length, NORM*passed)}">${DN.length} / ${NORM*passed}</b></td><td><b>${DN.reduce((a,r) => a + NC(r), 0)}</b></td></tr>` +
     `<tr><td class="l"><b>☎️ ${t("callc")}</b></td><td><b>${ccTot}</b></td><td>${(ccTot/passed).toFixed(1)}</td><td>${DY.length ? Math.round(ccTot/DY.length*100) : 0}%</td><td></td><td></td></tr>` +
     `<tr><td class="l"><b>${MNAME}</b></td><td><b>${msTot}</b></td><td>${(msTot/passed).toFixed(1)}</td><td>${DY.length ? Math.round(msTot/DY.length*100) : 0}%</td><td></td><td></td></tr>` +
-    `</tbody><tfoot><tr><td class="l">${t("sumAll")}</td><td>${DY.length}</td><td>${(DY.length/passed).toFixed(1)}</td><td>100%</td><td>${DN.length}</td><td>${DN.filter(r => r.card).length}</td></tr></tfoot>`;
+    `</tbody><tfoot><tr><td class="l">${t("sumAll")}</td><td>${DY.length}</td><td>${(DY.length/passed).toFixed(1)}</td><td>100%</td><td>${DN.length}</td><td>${DN.reduce((a,r) => a + NC(r), 0)}</td></tr></tfoot>`;
   $("dyMonT").innerHTML = `<thead><tr><th class="l">${t("office")}</th>${days.map(d => `<th>${d.slice(8)}</th>`).join("")}<th>${t("total")}</th></tr></thead><tbody>` +
     names.filter(n => n || tot(n)).map(n => `<tr><td class="l"><b>${n ? esc(n) : t("noOffice2")}</b></td>${days.map(d => { const v = cnt[n+"|"+d]||0; const isOff = n && n !== t("callc") && n !== t("myant") && n !== MNAME;
       return `<td data-dd="${d}" style="cursor:pointer;${!v && isOff && d <= today() ? "background:var(--red-l);color:var(--red)" : ""}">${v || (isOff && d <= today() ? "0" : "")}</td>`; }).join("")}<td><b>${tot(n)}</b></td></tr>`).join("") +
