@@ -2308,13 +2308,13 @@ async function loadUsers(){
   try{
     USERS = await rpc("ofs_admin_users",{p_token:tk()});
     renderViewers();
-    const VIEW = USERS; const USERS_MAIN = USERS.filter(u => u.role !== "viewer");
+    const VIEW = USERS; const USERS_MAIN = USERS.filter(u => u.role !== "viewer").concat(USERS.filter(u => u.role === "viewer"));
     $("tUsersT").innerHTML = `<thead><tr><th class="l">${t("office")}</th><th class="l">${t("login2")}</th><th class="l">${t("status")}</th><th class="l">${t("lastLogin")}</th><th></th></tr></thead><tbody>` +
-      USERS_MAIN.map(u => `<tr><td class="l"><b>${esc(u.role==="admin" ? "👑 " + (u.name || t("boss")) : u.name)}</b></td><td class="l mono">${esc(u.login)}</td>
+      USERS_MAIN.map(u => `<tr><td class="l"><b>${esc(u.role==="admin" ? "👑 " + (u.name || t("boss")) : u.role==="viewer" ? "👁 " + u.name : u.name)}</b>${u.role==="viewer" ? `<br><span class="muted">${t("viewerR")} · ${esc(u.region||"")}</span>` : ""}</td><td class="l mono">${esc(u.login)}</td>
         <td class="l"><span class="tag ${u.active?"on":"off"}">${t(u.active?"active":"blocked")}</span></td>
         <td class="l muted">${u.last_login ? dt(u.last_login) : S.owner ? t("never") : "—"}</td>
         <td><button class="btn sm" data-c="${u.id}">${t("newCred")}</button>
-        ${u.role==="office" ? `<button class="btn ${u.active?"red":"sec"} sm" data-a="${u.id}" data-v="${!u.active}">${t(u.active?"block":"unblock")}</button>` : ""}</td></tr>`).join("") + "</tbody>";
+        ${u.role!=="admin" ? `<button class="btn ${u.active?"red":"sec"} sm" data-a="${u.id}" data-v="${!u.active}">${t(u.active?"block":"unblock")}</button>` : ""}</td></tr>`).join("") + "</tbody>";
     $("tUsersT").querySelectorAll("[data-c]").forEach(b => b.onclick = () => openCred(+b.dataset.c));
     $("tUsersT").querySelectorAll("[data-a]").forEach(b => b.onclick = async () => {
       const on = b.dataset.v === "true"; if(!on && !confirm(t("confirmBlock"))) return;
@@ -2323,7 +2323,7 @@ async function loadUsers(){
 }
 async function renderViewers(){
   const vs = USERS.filter(u => u.role === "viewer");
-  try{ const regs = [...new Set((await getAllBx()).map(r => r.region).filter(Boolean))].sort(); const cur = $("vwReg").value;
+  try{ let regs = []; try{ regs = [...new Set((await getAllBx()).map(r => r.region).filter(Boolean))].sort(); }catch(e){} regs = [...new Set(regs.concat(vs.map(u => u.region).filter(Boolean)))].sort(); const cur = $("vwReg").value;
     $("vwReg").innerHTML = regs.map(r => `<option ${r===cur?"selected":""}>${esc(r)}</option>`).join("");
     if(!$("vwPass").value) $("vwPass").value = genPass();
     $("vwT").innerHTML = `<thead><tr><th class="l">${t("vwName")}</th><th class="l">${t("region")}</th><th class="l">${t("login2")}</th><th class="l">${t("status")}</th><th class="l">${t("lastLogin")}</th><th></th></tr></thead><tbody>` +
