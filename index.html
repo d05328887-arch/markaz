@@ -1648,6 +1648,23 @@ $("bBnX").onclick = async () => { try{ await loadXLSX(); const rows = BNROWS, wb
     ["Бе бонус", "", rows.filter(r => !r.bonus).length, 0, 0]]), "Тарифҳо");
   XLSX.utils.book_append_sheet(wb, XLSX.utils.aoa_to_sheet([["Иҷро шуд","ID","Офис","Кӣ кушод","Тариф (аз рӯи маблағ)","Тариф дар Битрикс","Маблағ","Корт","Чӣ тавр","Пайвастҳо","Бонус","Сабаб"],
     ...rows.map(r => [dt(r.done_at), +r.deal_id, r.office, r.created_by, r.tar||"", r.tariff||"", r.amount === null || r.amount === undefined ? "" : +r.amount, r.card, r.how||"", r.n||0, r.bonus, r.why||""])]), "Рӯйхат");
+  // как отчёт ЦО: на листе «общ» у каждого сотрудника два столбца — карта и бонус; и отдельный лист на каждого сотрудника
+  const mm = $("bnMonth").value.slice(5), byE = {};
+  rows.filter(r => r.bonus > 0).forEach(r => (byE[r.created_by] = byE[r.created_by] || []).push(r));
+  const names = Object.keys(byE).sort((a,b) => byE[b].reduce((x,r) => x + r.bonus, 0) - byE[a].reduce((x,r) => x + r.bonus, 0));
+  const short = n => { const p = n.split(/\s+/); return (p.length > 1 && !/^(ЦО|ЦМ)$/i.test(p[0]) ? p[1] : n).toLowerCase(); };
+  const maxN = Math.max(0, ...names.map(n => byE[n].length)), cardOf = r => r.card ? (/^\d+$/.test(r.card) ? +r.card : r.card) : "ID " + r.deal_id;
+  const G = [names.flatMap(n => [n, "Маблағ"])];
+  for(let i = 0; i < maxN; i++) G.push(names.flatMap(n => { const r = byE[n][i]; return r ? [cardOf(r), r.bonus] : ["", ""]; }));
+  G.push([]); G.push(names.flatMap(n => ["ҲАМАГӢ: " + byE[n].length, byE[n].reduce((x,r) => x + r.bonus, 0)]));
+  const ws = XLSX.utils.aoa_to_sheet(G); ws["!cols"] = names.flatMap(() => [{wch:14}, {wch:8}]);
+  const used = new Set(), sheetName = base => { let n = base.slice(0, 28), k = 2; while(used.has(n)) n = base.slice(0, 26) + "-" + k++; used.add(n); return n; };
+  used.add("Бонусҳо"); used.add("Тарифҳо"); used.add("Рӯйхат");
+  XLSX.utils.book_append_sheet(wb, ws, sheetName("общ-" + mm));
+  names.forEach(n => { const rs = byE[n];
+    const w = XLSX.utils.aoa_to_sheet([[n, byE[n][0].office], ["Корт","Маблағ","Сана","ID","Тариф"], ...rs.map(r => [cardOf(r), r.bonus, dt(r.done_at), +r.deal_id, r.tar||""]), [], ["ҲАМАГӢ: " + rs.length, rs.reduce((x,r) => x + r.bonus, 0)]]);
+    w["!cols"] = [{wch:14},{wch:8},{wch:17},{wch:10},{wch:26}]; XLSX.utils.book_append_sheet(wb, w, sheetName(short(n) + "-" + mm)); });
+  wb.SheetNames = wb.SheetNames.slice(3).concat(wb.SheetNames.slice(0, 3));  // «общ» и листы сотрудников — первыми
   XLSX.writeFile(wb, `Bonus_${$("bnMonth").value}.xlsx`); }catch(e){ alert(e.message); } };
 
 /* ================= ДВИЖЕНИЕ ПО СТАДИЯМ ================= */
