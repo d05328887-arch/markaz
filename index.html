@@ -576,6 +576,9 @@ tr.firstrow td{background:var(--pri-l)!important}
           <div><button class="btn" id="bLg" data-t="showBtn"></button></div>
         </div>
       </div>
+      <div class="card"><div class="card-h"><h2>👁 <span data-t="liTitle"></span></h2><button class="btn sec sm" id="bLiAll" data-t="liFails"></button></div>
+        <div class="tw"><table id="liUsersT"></table></div>
+        <h3 style="margin:16px 0 8px" data-t="liList"></h3><div class="tw"><table id="liT"></table></div></div>
       <div class="card"><h2>📝 <span data-t="pLog"></span> · <span id="lgCnt"></span></h2><div class="tw"><table id="lgT"></table></div></div>
       <div class="card">
         <div class="card-h"><h2>💾 <span data-t="bkTitle"></span></h2><button class="btn gold" id="bBkNow" data-t="bkNow"></button></div>
@@ -693,7 +696,7 @@ ru:{lgSub:"Учёт заявок на подключение по всем оф�
  stkTitle:"Остатки оборудования по офисам",stkHint:"Остаток = выдано − возвращено − списано − использовано. «Приставка» списывается за каждую заявку (кроме отменённых), «Карта» — за заявку с номером карты. Красным — осталось 5 и меньше.",
  stkKind:"Действие",stkIssue:"Выдать офису",stkReturn:"Вернуть на склад",stkWriteoff:"Списать (брак/потеря)",stkItem:"Оборудование",stkQty:"Кол-во",stkIssued:"Выдано",stkUsed:"Использовано",stkReturned:"Возвращено",stkWrote:"Списано",stkLeft:"Остаток",stkHist:"Движение оборудования",stkFormAdmin:"Выдать / вернуть / списать",stkFormOffice:"Списать оборудование (брак, потеря)",stkLow:"⚠ Заканчивается оборудование:",stkNone:"Оборудование ещё не выдавалось",stkSaved:"✓ Сохранено",
  qWaitTitle:"Ожидают звонка контроля качества",qWaitHint:"Позвоните клиенту и поставьте оценку",qTitle:"Оценка качества",qRate:"☆ Оценить",qClear:"Убрать оценку",qAvg:"Ср. оценка",qBx:"Оценка (Битрикс)",
- lgWho:"Кто",lgType:"Действие",lgAll:"Все",lgLogin:"Вход",lgFail:"Неудачный вход",lgNewReq:"Новая заявка",lgEdit:"Изменение",lgDel:"Удаление",lgSync:"Обновление из Битрикса",lgUser:"Пользователи",lgStock:"Оборудование",lgStaff:"Сотрудники",lgPlan:"План",lgReq:"Заявка",
+ liTitle:"Кто заходит на сайт",liList:"Все входы за период",liFails:"Только неудачные попытки",liOk:"вошёл",liFail:"неверный пароль",liDev:"Устройство",liLast:"Последний вход",liN:"Входов за период",liFailN:"Неудачных",liNever:"не заходил",lgWho:"Кто",lgType:"Действие",lgAll:"Все",lgLogin:"Вход",lgFail:"Неудачный вход",lgNewReq:"Новая заявка",lgEdit:"Изменение",lgDel:"Удаление",lgSync:"Обновление из Битрикса",lgUser:"Пользователи",lgStock:"Оборудование",lgStaff:"Сотрудники",lgPlan:"План",lgReq:"Заявка",
  bkTitle:"Резервные копии",bkNow:"💾 Сделать копию сейчас",bkHint:"Копия всех данных сайта (заявки, история, сотрудники, логины, план, оборудование) делается автоматически каждый день в 23:30 и хранится 31 день. Скачанный файл храните в надёжном месте.",bkDl:"⬇ Скачать",bkMade:"✓ Копия создана",size:"Размер",
  vwTitle:"Руководители регионов (только просмотр)",vwHint:"Видят только свой регион: Битрикс, просроченные, аналитику и карту. Ничего не могут менять.",vwName:"Ф.И.О.",e_NOREGION:"Выберите регион",
  allTitle:"Получить всё одной кнопкой",allHint:"Обновит данные из Битрикса и скачает один Excel со всей информацией",allBtn:"📥 Получить всё",pYear:"Этот год",pAllTime:"Всё время",
@@ -752,7 +755,7 @@ tj:{lgSub:"Ҳисоби дархостҳои пайвастшавӣ дар ҳа�
  stkTitle:"Бақияи таҷҳизот аз рӯи офисҳо",stkHint:"Бақия = дода шуд − баргардонида шуд − хориҷ шуд − истифода шуд. «Приставка» барои ҳар дархост (ба ҷуз бекоршуда), «Карта» — барои дархост бо рақами карта. Сурх — 5 ва камтар.",
  stkKind:"Амал",stkIssue:"Ба офис додан",stkReturn:"Ба анбор баргардондан",stkWriteoff:"Хориҷ кардан (вайрон/гум)",stkItem:"Таҷҳизот",stkQty:"Шумора",stkIssued:"Дода шуд",stkUsed:"Истифода шуд",stkReturned:"Баргардонида шуд",stkWrote:"Хориҷ шуд",stkLeft:"Бақия",stkHist:"Ҳаракати таҷҳизот",stkFormAdmin:"Додан / баргардондан / хориҷ кардан",stkFormOffice:"Хориҷ кардани таҷҳизот (вайрон, гум)",stkLow:"⚠ Таҷҳизот тамом шуда истодааст:",stkNone:"Таҷҳизот ҳанӯз дода нашудааст",stkSaved:"✓ Сабт шуд",
  qWaitTitle:"Интизори занги назорати сифат",qWaitHint:"Ба мизоҷ занг занед ва баҳо гузоред",qTitle:"Баҳои сифат",qRate:"☆ Баҳо додан",qClear:"Баҳоро тоза кардан",qAvg:"Баҳои миёна",qBx:"Баҳо (Битрикс)",
- lgWho:"Кӣ",lgType:"Амал",lgAll:"Ҳама",lgLogin:"Воридшавӣ",lgFail:"Воридшавии ноком",lgNewReq:"Дархости нав",lgEdit:"Тағйир",lgDel:"Нест кардан",lgSync:"Навсозӣ аз Битрикс",lgUser:"Корбарон",lgStock:"Таҷҳизот",lgStaff:"Кормандон",lgPlan:"Нақша",lgReq:"Дархост",
+ liTitle:"Кӣ ба сайт медарояд",liList:"Ҳамаи воридшавӣ дар давра",liFails:"Танҳо кӯшишҳои ноком",liOk:"ворид шуд",liFail:"пароли нодуруст",liDev:"Дастгоҳ",liLast:"Охирин воридшавӣ",liN:"Воридшавӣ дар давра",liFailN:"Ноком",liNever:"ворид нашудааст",lgWho:"Кӣ",lgType:"Амал",lgAll:"Ҳама",lgLogin:"Воридшавӣ",lgFail:"Воридшавии ноком",lgNewReq:"Дархости нав",lgEdit:"Тағйир",lgDel:"Нест кардан",lgSync:"Навсозӣ аз Битрикс",lgUser:"Корбарон",lgStock:"Таҷҳизот",lgStaff:"Кормандон",lgPlan:"Нақша",lgReq:"Дархост",
  bkTitle:"Нусхаҳои эҳтиётӣ",bkNow:"💾 Ҳозир нусха гирифтан",bkHint:"Нусхаи ҳамаи маълумот ҳар рӯз соати 23:30 худкор гирифта мешавад ва 31 рӯз нигоҳ дошта мешавад. Файли боргиришударо дар ҷои бехатар нигоҳ доред.",bkDl:"⬇ Боргирӣ",bkMade:"✓ Нусха сохта шуд",size:"Андоза",
  vwTitle:"Роҳбарони минтақаҳо (танҳо дидан)",vwHint:"Танҳо минтақаи худро мебинанд: Битрикс, мӯҳлатгузашта, таҳлил ва харита. Чизе тағйир дода наметавонанд.",vwName:"Ному насаб",e_NOREGION:"Минтақаро интихоб кунед",
  allTitle:"Ҳама чиз бо як тугма",allHint:"Маълумотро аз Битрикс нав мекунад ва як Excel бо ҳама маълумот боргирӣ мекунад",allBtn:"📥 Гирифтани ҳама",pYear:"Ҳамин сол",pAllTime:"Тамоми вақт",
@@ -868,7 +871,7 @@ const copy = (txt, btn) => { navigator.clipboard.writeText(txt); btn.textContent
 $("bEye").onclick = () => { const p = $("lPass"); p.type = p.type === "password" ? "text" : "password"; $("bEye").textContent = t(p.type === "password" ? "show" : "hide"); };
 $("fLogin").onsubmit = async e => {
   e.preventDefault(); msg("lMsg",""); $("bLogin").disabled = true;
-  try { S = await rpc("ofs_login",{p_login:$("lLogin").value, p_password:$("lPass").value.trim()}); localStorage.setItem("mx_s", JSON.stringify(S)); $("lPass").value=""; await start(); }
+  try { S = await rpc("ofs_login",{p_login:$("lLogin").value, p_password:$("lPass").value.trim()}); localStorage.setItem("mx_s", JSON.stringify(S)); $("lPass").value=""; rpc("ofs_login_ua",{p_token:S.token, p_ua:navigator.userAgent}).catch(() => {}); await start(); }
   catch(er){ msg("lMsg", er.message); }
   $("bLogin").disabled = false;
 };
@@ -884,8 +887,8 @@ function buildNav(){
   $("nav").innerHTML = nb; $("mnav").innerHTML = nb;
   document.querySelectorAll("#nav button,#mnav button").forEach(b => b.onclick = () => show(b.dataset.tab));
   $("meName").textContent = admin ? S.login : S.office_name;
-  $("meRole").textContent = admin ? t("boss") : viewer ? t("viewerR") + " · " + S.region : t("officeR") + " · " + S.login;
-  $("mSub").textContent = admin ? t("boss") + ": " + S.login : viewer ? S.office_name + " · " + S.region : S.office_name;
+  $("meRole").textContent = admin ? (S.office_name || t("boss")) : viewer ? t("viewerR") + " · " + S.region : t("officeR") + " · " + S.login;
+  $("mSub").textContent = admin ? (S.office_name || t("boss")) + ": " + S.login : viewer ? S.office_name + " · " + S.region : S.office_name;
 }
 async function start(){
   applyLang();
@@ -1892,7 +1895,26 @@ async function loadLog(){
     const cw = $("lgWho").value, ct = $("lgType").value;
     $("lgWho").innerHTML = `<option value="">${t("lgAll")}</option>` + who.map(w => `<option ${w===cw?"selected":""}>${esc(w)}</option>`).join("");
     $("lgType").innerHTML = `<option value="">${t("lgAll")}</option>` + ty.map(x => `<option value="${x}" ${x===ct?"selected":""}>${t(x)}</option>`).join("");
-    renderLog(); loadBackups(); }catch(e){ alert(e.message); }
+    renderLog(); loadBackups(); loadLogins(); }catch(e){ alert(e.message); }
+}
+// кто заходит: устройство из строки браузера
+const devOf = ua => { ua = ua || ""; if(!ua) return "—";
+  const os = /Android/i.test(ua) ? "📱 Android" : /iPhone|iPad/i.test(ua) ? "📱 iPhone" : /Windows/i.test(ua) ? "💻 Windows" : /Mac OS/i.test(ua) ? "💻 Mac" : /Linux/i.test(ua) ? "💻 Linux" : "❔";
+  const br = /Edg\//.test(ua) ? "Edge" : /OPR\//.test(ua) ? "Opera" : /YaBrowser/.test(ua) ? "Yandex" : /Chrome\//.test(ua) ? "Chrome" : /Firefox\//.test(ua) ? "Firefox" : /Safari\//.test(ua) ? "Safari" : "";
+  return os + (br ? " · " + br : ""); };
+let LI = null, LIFAIL = false;
+$("bLiAll").onclick = () => { LIFAIL = !LIFAIL; $("bLiAll").classList.toggle("gold", LIFAIL); renderLogins(); };
+async function loadLogins(){ try{ LI = await rpc("ofs_logins_get",{p_token:tk(), p_from:$("lgFrom").value, p_to:$("lgTo").value}); renderLogins(); }catch(e){ console.log(e); } }
+function renderLogins(){
+  if(!LI) return; const R = LI.rows;
+  $("liUsersT").innerHTML = `<thead><tr><th class="l">${t("login2")}</th><th class="l">${t("office")}</th><th class="l">${t("liLast")}</th><th>${t("liN")}</th><th>${t("liFailN")}</th><th class="l">${t("liDev")}</th></tr></thead><tbody>` +
+    LI.users.map(u => { const mine = R.filter(r => (r.login||"").toLowerCase() === u.login.toLowerCase()), ok = mine.filter(r => r.op === "ok"), fl = mine.length - ok.length, lastUa = (ok.find(r => r.ua) || {}).ua;
+      return `<tr><td class="l mono"><b>${esc(u.login)}</b>${u.active ? "" : ` <span class="tag off">${t("blocked")}</span>`}</td><td class="l">${esc(u.role === "admin" ? "👑 " + (u.office_name || t("boss")) : u.office_name || u.region || "")}</td>
+        <td class="l">${u.last_login ? dt(u.last_login) : `<span class="muted">${t("liNever")}</span>`}</td><td><b>${ok.length}</b></td><td style="${fl ? "color:var(--red)" : ""}">${fl || ""}</td><td class="l">${devOf(lastUa)}</td></tr>`; }).join("") + "</tbody>";
+  const rows = R.filter(r => !LIFAIL || r.op !== "ok");
+  $("liT").innerHTML = `<thead><tr><th class="l">${t("date")}</th><th class="l">${t("login2")}</th><th class="l"></th><th class="l">${t("liDev")}</th></tr></thead><tbody>` +
+    (rows.slice(0, 500).map(r => `<tr><td class="l">${dt(r.at)}</td><td class="l mono"><b>${esc(r.login||"")}</b>${r.role ? "" : ` <span class="muted">?</span>`}</td>
+      <td class="l">${r.op === "ok" ? `<span class="tag on">✓ ${t("liOk")}</span>` : `<span class="tag off">✕ ${t("liFail")}</span>`}</td><td class="l" title="${esc(r.ua||"")}">${devOf(r.ua)}</td></tr>`).join("") || `<tr><td class="l muted">—</td></tr>`) + "</tbody>";
 }
 function renderLog(){
   const w = $("lgWho").value, ty = $("lgType").value; const rows = LOGS.filter(a => (!w || a.login === w) && (!ty || LGTYPE(a) === ty));
@@ -2274,7 +2296,7 @@ async function loadUsers(){
     renderViewers();
     const VIEW = USERS; const USERS_MAIN = USERS.filter(u => u.role !== "viewer");
     $("tUsersT").innerHTML = `<thead><tr><th class="l">${t("office")}</th><th class="l">${t("login2")}</th><th class="l">${t("status")}</th><th class="l">${t("lastLogin")}</th><th></th></tr></thead><tbody>` +
-      USERS_MAIN.map(u => `<tr><td class="l"><b>${esc(u.role==="admin" ? t("boss") : u.name)}</b></td><td class="l mono">${esc(u.login)}</td>
+      USERS_MAIN.map(u => `<tr><td class="l"><b>${esc(u.role==="admin" ? "👑 " + (u.name || t("boss")) : u.name)}</b></td><td class="l mono">${esc(u.login)}</td>
         <td class="l"><span class="tag ${u.active?"on":"off"}">${t(u.active?"active":"blocked")}</span></td>
         <td class="l muted">${u.last_login ? dt(u.last_login) : t("never")}</td>
         <td><button class="btn sm" data-c="${u.id}">${t("newCred")}</button>
@@ -2314,7 +2336,7 @@ let CU = null;
 function genPass(){ const r = crypto.getRandomValues(new Uint32Array(6)); return [...r].map(x => x % 10).join(""); }
 function openCred(id){
   CU = USERS.find(u => u.id === id);
-  $("mcTitle").textContent = t("newCred") + " — " + (CU.role==="admin" ? t("boss") : CU.name + (CU.role==="viewer" ? " (" + CU.region + ")" : ""));
+  $("mcTitle").textContent = t("newCred") + " — " + (CU.role==="admin" ? (CU.name || t("boss")) : CU.name + (CU.role==="viewer" ? " (" + CU.region + ")" : ""));
   $("mcName").value = CU.role==="office" ? CU.name : ""; $("mcNameBox").classList.toggle("hidden", CU.role!=="office");
   $("mcLogin").value = CU.login; $("mcPass").value = genPass();
   msg("mcMsg",""); $("mcOut").classList.add("hidden"); $("mCred").classList.remove("hidden");
