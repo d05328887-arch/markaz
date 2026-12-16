@@ -433,6 +433,7 @@ tr.firstrow td{background:var(--pri-l)!important}
       <div class="card"><h2>📊 <span data-t="chartRegions"></span></h2><div style="height:320px"><canvas id="chReg"></canvas></div></div>
       <div class="card"><div class="card-h"><h2>🏆 <span data-t="rating"></span></h2><div class="stabs" id="rtTabs" style="margin:0"></div></div><div class="tw"><table id="rtT"></table></div><p class="muted" style="margin:8px 0 0" data-t="rtClick"></p><div id="rtDetail" style="margin-top:14px"></div></div>
       <div class="card"><h2>🚫 <span data-t="reasonsTitle"></span></h2><div style="height:300px"><canvas id="chRsn"></canvas></div><div class="tw" style="margin-top:14px"><table id="rsT"></table></div></div>
+      <div class="card"><h2>🏢 <span data-t="rsOffTitle"></span></h2><div class="tw"><table id="rsOffT"></table></div></div>
     </section>
 
     <!-- План -->
@@ -442,7 +443,7 @@ tr.firstrow td{background:var(--pri-l)!important}
         <p class="muted" data-t="planHint"></p>
       </div>
       <div class="card"><h2>🟦 <span data-t="planRegions"></span></h2><div class="tw"><table id="plReg"></table></div></div>
-      <div class="card"><h2>🏢 <span data-t="planOffices"></span></h2><div class="tw"><table id="plOff"></table></div></div>
+      <div class="card"><h2>🏢 <span data-t="planOffices"></span></h2><p class="muted" style="margin-top:-6px" data-t="planOffHint"></p><div class="tw"><table id="plOff"></table></div></div>
     </section>
 
     <!-- Telegram -->
@@ -456,6 +457,8 @@ tr.firstrow td{background:var(--pri-l)!important}
         </div>
         <div id="tgChats" style="margin-top:8px"></div>
         <label class="chk"><input type="checkbox" id="tgOn" checked><span data-t="tgDaily"></span></label>
+        <label class="chk"><input type="checkbox" id="tgLag"><span data-t="tgLag"></span></label> <button type="button" class="btn sec sm" id="bTgLagPrev" data-t="tgLagPrev"></button>
+        <pre id="tgLagBox" class="hidden" style="white-space:pre-wrap;font-family:inherit;background:var(--line,#eee);padding:10px;border-radius:10px;margin:8px 0"></pre>
         <div class="row"><button class="btn" id="bTgSave" data-t="save"></button><button class="btn gold" id="bTgTest" data-t="tgSend"></button></div>
         <div id="tgMsg"></div>
       </div>
@@ -541,6 +544,21 @@ tr.firstrow td{background:var(--pri-l)!important}
       </div>
       <div class="card"><div id="map"></div><p class="muted" style="margin:10px 0 0" data-t="mpHint"></p></div>
       <div class="card"><h2>🏘 <span data-t="mpJamoat"></span></h2><div class="tw"><table id="mpT"></table></div></div>
+    </section>
+
+    <!-- Бонусы своего офиса -->
+    <section id="tMyBonus" class="hidden">
+      <div class="card">
+        <div class="row">
+          <div><label data-t="month"></label><input type="month" id="mbMonth"></div>
+          <div><button class="btn" id="bMb" data-t="showBtn"></button></div>
+        </div>
+        <p class="muted" style="margin:10px 0 0" data-t="myBnHint"></p>
+        <div id="mbState" style="margin-top:8px"></div>
+      </div>
+      <div class="kpis" id="mbKpis"></div>
+      <div class="card"><h2>👤 <span data-t="bnByEmp"></span></h2><div class="tw"><table id="mbEmpT"></table></div></div>
+      <div class="card"><h2>📋 <span data-t="bnList"></span></h2><div class="tw"><table id="mbListT"></table></div></div>
     </section>
 
     <!-- Оборудование -->
@@ -737,7 +755,7 @@ ru:{lgSub:"Учёт заявок на подключение по всем оф�
  edit:"Изменить",del:"Удалить",addCard:"+ добавить карту",noData:"Нет заявок за этот период",payH:"Оплата",sumH:"Сумма",tunerH:"Тюнер",
  savedNew:"✓ Заявка сохранена",savedEdit:"✓ Изменения сохранены",cardLater:"карту можно добавить позже",cardSaved:"✓ карта сохранена",
  confirmDel:"Удалить заявку",confirmBlock:"Заблокировать вход этому офису?",savedCred:"✓ Сохранено. Старый пароль больше не работает.",reqsH:"заявок",sumH2:"маблағ",noCardH:"без карты",nobody:"— не указан —",
- e_AUTH:"Сессия закончилась, войдите снова",e_BADLOGIN:"Неверный логин или пароль",e_BLOCKED:"Этот логин заблокирован. Обратитесь к руководителю",e_FORBIDDEN:"Нет доступа",
+ e_AUTH:"Сессия закончилась, войдите снова",e_BADLOGIN:"Неверный логин или пароль",e_BLOCKED:"Этот логин заблокирован. Обратитесь к руководителю",e_LOCKED:"Слишком много неверных паролей. Вход закрыт на 15 минут",pMyBonus:"Бонусы офиса",myBnHint:"Бонусы сотрудников вашего офиса за месяц. Окончательные цифры — после закрытия месяца руководителем.",myBnClosed:"Месяц закрыт, цифры окончательные",myBnOpen:"Месяц ещё идёт, цифры могут измениться",planOffHint:"Факт — выполненные заявки офиса по Битриксу. Если план офиса не вписан, берётся равная доля от плана месяца.",planSite:"На сайте: внесено / выполнено",planAuto:"авто",rsOffTitle:"Отмены по офисам",rsCancelPct:"% отмен",rsTop:"Главная причина",tgLag:"Сигнал об отстающих офисах каждый день в 15:00",tgLagPrev:"Показать, как он выглядит",e_FORBIDDEN:"Нет доступа",
  e_TAKEN:"Такой логин уже занят",e_SHORT:"Логин минимум 3 символа, пароль минимум 6",e_SELF:"Нельзя заблокировать себя",e_FUTURE:"Нельзя ставить будущую дату",
  e_NOOFFICE:"Выберите офис",e_NOREQ:"Введите ID заявки",e_DUP:"Заявка с таким ID уже внесена, офис:",e_NET:"Нет интернета или сервер недоступен",e_ERR:"Ошибка"},
 tj:{lgSub:"Ҳисоби дархостҳои пайвастшавӣ дар ҳамаи офисҳо — дар як ҷо.",lgP1:"Ҳар офис бо логини худ ворид мешавад",lgP2:"Дархостҳоро сабт мекунад: ID, намуд, корманд, карта",lgP3:"Роҳбар ҷамъбасти ҳамаи 10 офисро мебинад",
@@ -796,7 +814,7 @@ tj:{lgSub:"Ҳисоби дархостҳои пайвастшавӣ дар ҳа�
  edit:"Тағйир",del:"Нест кардан",addCard:"+ илова кардани карта",noData:"Дар ин давра дархост нест",payH:"Пардохт",sumH:"Маблағ",tunerH:"Тюнер",
  savedNew:"✓ Дархост сабт шуд",savedEdit:"✓ Тағйирот сабт шуд",cardLater:"картаро баъдтар илова кардан мумкин",cardSaved:"✓ карта сабт шуд",
  confirmDel:"Дархостро нест кунем",confirmBlock:"Воридшавии ин офисро манъ кунем?",savedCred:"✓ Сабт шуд. Рамзи кӯҳна дигар кор намекунад.",reqsH:"дархост",sumH2:"маблағ",noCardH:"бе карта",nobody:"— нишон дода нашуд —",
- e_AUTH:"Сессия тамом шуд, аз нав ворид шавед",e_BADLOGIN:"Логин ё рамз нодуруст аст",e_BLOCKED:"Ин логин манъ шудааст. Ба роҳбар муроҷиат кунед",e_FORBIDDEN:"Иҷозат нест",
+ e_AUTH:"Сессия тамом шуд, аз нав ворид шавед",e_BADLOGIN:"Логин ё рамз нодуруст аст",e_BLOCKED:"Ин логин манъ шудааст. Ба роҳбар муроҷиат кунед",e_LOCKED:"Рамз бисёр нодуруст ворид шуд. Даромад 15 дақиқа баста аст",pMyBonus:"Бонусҳои офис",myBnHint:"Бонуси кормандони офиси шумо барои моҳ. Рақамҳои ниҳоӣ — баъд аз пӯшидани моҳ аз ҷониби роҳбар.",myBnClosed:"Моҳ пӯшида шуд, рақамҳо ниҳоӣ",myBnOpen:"Моҳ ҳоло идома дорад, рақамҳо метавонанд тағйир ёбанд",planOffHint:"Факт — дархостҳои иҷрошудаи офис аз Битрикс. Агар нақшаи офис навишта нашуда бошад, ҳиссаи баробар аз нақшаи моҳ гирифта мешавад.",planSite:"Дар сайт: ворид / иҷро",planAuto:"худкор",rsOffTitle:"Бекоркунӣ аз рӯи офисҳо",rsCancelPct:"% бекор",rsTop:"Сабаби асосӣ",tgLag:"Огоҳӣ дар бораи офисҳои ақибмонда ҳар рӯз соати 15:00",tgLagPrev:"Намунаро нишон додан",e_FORBIDDEN:"Иҷозат нест",
  e_TAKEN:"Ин логин аллакай банд аст",e_SHORT:"Логин ақаллан 3 аломат, рамз ақаллан 6",e_SELF:"Худро манъ кардан мумкин нест",e_FUTURE:"Санаи ояндаро гузоштан мумкин нест",
  e_NOOFFICE:"Офисро интихоб кунед",e_NOREQ:"ID-и дархостро ворид кунед",e_DUP:"Дархост бо ин ID аллакай сабт шудааст, офис:",e_NET:"Интернет нест ё сервер дастрас нест",e_ERR:"Хато"}
 };
@@ -871,7 +889,7 @@ const copy = (txt, btn) => { navigator.clipboard.writeText(txt); btn.textContent
 $("bEye").onclick = () => { const p = $("lPass"); p.type = p.type === "password" ? "text" : "password"; $("bEye").textContent = t(p.type === "password" ? "show" : "hide"); };
 $("fLogin").onsubmit = async e => {
   e.preventDefault(); msg("lMsg",""); $("bLogin").disabled = true;
-  try { S = await rpc("ofs_login",{p_login:$("lLogin").value, p_password:$("lPass").value.trim()}); localStorage.setItem("mx_s", JSON.stringify(S)); $("lPass").value=""; rpc("ofs_login_ua",{p_token:S.token, p_ua:navigator.userAgent}).catch(() => {}); await start(); }
+  try { const lr = await rpc("ofs_login2",{p_login:$("lLogin").value, p_password:$("lPass").value.trim()}); if(!lr || lr.error) throw new Error(t("e_" + ((lr && lr.error) || "ERR"))); S = lr; localStorage.setItem("mx_s", JSON.stringify(S)); $("lPass").value=""; rpc("ofs_login_ua",{p_token:S.token, p_ua:navigator.userAgent}).catch(() => {}); await start(); }
   catch(er){ msg("lMsg", er.message); }
   $("bLogin").disabled = false;
 };
@@ -879,10 +897,10 @@ const doOut = async () => { try{ await rpc("ofs_logout",{p_token:tk()}); }catch(
 $("bOut").onclick = doOut; $("bOut2").onclick = doOut;
 function logout(expired){ if(!expired && S && S.token) rpc("ofs_act",{p_token:S.token, p_op:"logout", p_info:{}}).catch(() => {}); S = null; localStorage.removeItem("mx_s"); $("vApp").classList.add("hidden"); $("vLogin").classList.remove("hidden"); if(expired) msg("lMsg", t("e_AUTH")); }
 
-const PAGES = {tSum:["📊","pSum"], tBx:["🟦","pBx"], tCtrl:["⏰","pCtrl"], tAna:["📈","pAna"], tPlan:["🎯","pPlan"], tAll:["📋","pAll"], tDup:["🔁","pDup"], tEntry:["➕","pEntry"], tStaff:["👥","pStaff"], tStock:["📦","pStock"], tTg:["✈️","pTg"], tMap:["🗺","pMap"], tDays:["🏢","pDays"], tMoves:["🔀","pMoves"], tBonus:["💰","pBonus"], tLog:["📝","pLog"], tUsers:["🔑","pUsers"]};
+const PAGES = {tSum:["📊","pSum"], tBx:["🟦","pBx"], tCtrl:["⏰","pCtrl"], tAna:["📈","pAna"], tPlan:["🎯","pPlan"], tAll:["📋","pAll"], tDup:["🔁","pDup"], tEntry:["➕","pEntry"], tStaff:["👥","pStaff"], tStock:["📦","pStock"], tTg:["✈️","pTg"], tMap:["🗺","pMap"], tDays:["🏢","pDays"], tMoves:["🔀","pMoves"], tBonus:["💰","pBonus"], tMyBonus:["💰","pMyBonus"], tLog:["📝","pLog"], tUsers:["🔑","pUsers"]};
 function buildNav(){
   const admin = S.role === "admin", viewer = S.role === "viewer";
-  const tabs = admin ? ["tSum","tBx","tDays","tBonus","tMoves","tCtrl","tAna","tMap","tPlan","tAll","tDup","tEntry","tStaff","tStock","tTg"].concat(S.owner ? ["tLog"] : []).concat(["tUsers"]) : viewer ? ["tBx","tDays","tMoves","tCtrl","tAna","tMap"] : ["tEntry","tStock"];
+  const tabs = admin ? ["tSum","tBx","tDays","tBonus","tMoves","tCtrl","tAna","tMap","tPlan","tAll","tDup","tEntry","tStaff","tStock","tTg"].concat(S.owner ? ["tLog"] : []).concat(["tUsers"]) : viewer ? ["tBx","tDays","tMoves","tCtrl","tAna","tMap"] : ["tEntry","tMyBonus","tStock"];
   const nb = tabs.map(id => `<button data-tab="${id}" class="${id===CUR?"on":""}"><i>${PAGES[id][0]}</i>${t(PAGES[id][1])}${id==="tDup" && DUPSET.size ? `<span class="cnt">${DUPSET.size}</span>` : ""}</button>`).join("");
   $("nav").innerHTML = nb; $("mnav").innerHTML = nb;
   document.querySelectorAll("#nav button,#mnav button").forEach(b => b.onclick = () => show(b.dataset.tab));
@@ -920,7 +938,7 @@ function show(tab){
   Object.keys(PAGES).forEach(x => $(x).classList.toggle("hidden", x !== tab));
   document.querySelectorAll("#nav button,#mnav button").forEach(b => b.classList.toggle("on", b.dataset.tab === tab));
   $("pTitle").textContent = S.role === "office" && tab === "tEntry" ? t("myReqs") + " — " + S.office_name : t(PAGES[tab][1]) + (S.role === "viewer" ? " · " + S.region : "");
-  if(tab==="tSum") loadSum(); if(tab==="tBonus") loadBonus(); if(tab==="tAll") loadAll(); if(tab==="tUsers") loadUsers(); if(tab==="tEntry") loadMy(); if(tab==="tDup") loadDups(); if(tab==="tStaff") loadStaff(); if(tab==="tBx") loadBx(); if(tab==="tCtrl") loadCtrl(); if(tab==="tAna") loadAna(); if(tab==="tPlan") loadPlan(); if(tab==="tTg") loadTg(); if(tab==="tMap") loadMap(); if(tab==="tDays") loadDays(); if(tab==="tMoves") loadMoves(); if(tab==="tStock") loadStock(); if(tab==="tLog") loadLog();
+  if(tab==="tSum") loadSum(); if(tab==="tBonus") loadBonus(); if(tab==="tAll") loadAll(); if(tab==="tUsers") loadUsers(); if(tab==="tEntry") loadMy(); if(tab==="tDup") loadDups(); if(tab==="tStaff") loadStaff(); if(tab==="tBx") loadBx(); if(tab==="tCtrl") loadCtrl(); if(tab==="tAna") loadAna(); if(tab==="tPlan") loadPlan(); if(tab==="tTg") loadTg(); if(tab==="tMyBonus") loadMyBonus(); if(tab==="tMap") loadMap(); if(tab==="tDays") loadDays(); if(tab==="tMoves") loadMoves(); if(tab==="tStock") loadStock(); if(tab==="tLog") loadLog();
 }
 
 /* ================= ФОРМА ЗАЯВКИ ================= */
@@ -1432,13 +1450,17 @@ async function loadDays(){
 }
 // сколько карт в заявке: в одной заявке может быть 2, 3 и больше карт
 const NC = r => { const m = String(r.card||"").match(/\d{6,}/g); return m ? m.length : (String(r.card||"").trim() ? 1 : 0); };
-let DN = [], NORM = 25, MPLAN = 450;
+let DN = [], MDN = [], NORM = 25, MPLAN = 450;
 $("bDyMPlan").onclick = async () => { const v = Math.max(1, +$("dyMPlan").value || 450); try{ await rpc("ofs_kv_set",{p_token:tk(), p_k:"month_plan", p_v:String(v)}); MPLAN = v; renderDone(); }catch(e){ alert(e.message); } };
 const ld = d => new Date(d).toLocaleDateString("en-CA",{timeZone:"Asia/Tashkent"});
 // выполненные заявки офисов: по умолчанию с 1-го числа месяца по выбранный день
 async function loadDone(to, keep){
   if(!keep || !$("dnFrom").value){ $("dnTo").value = to; $("dnFrom").value = to.slice(0,8) + "01"; }
-  DN = (await rpc("ofs_days_done",{p_token:tk(), p_from:$("dnFrom").value, p_to:$("dnTo").value})).filter(r => !r.is_master && OFFICES.some(o => o.name === r.office));
+  const okR = r => !r.is_master && OFFICES.some(o => o.name === r.office);
+  DN = (await rpc("ofs_days_done",{p_token:tk(), p_from:$("dnFrom").value, p_to:$("dnTo").value})).filter(okR);
+  // план месяца всегда считаем с 1-го числа, даже если в фильтре выбрана другая дата начала
+  const m1 = $("dnTo").value.slice(0,8) + "01";
+  MDN = $("dnFrom").value === m1 ? DN : (await rpc("ofs_days_done",{p_token:tk(), p_from:m1, p_to:$("dnTo").value})).filter(okR);
 }
 ["dnFrom","dnTo"].forEach(id => $(id).onchange = async () => { try{ await loadDone($("dnTo").value, true); renderDone(); }catch(e){ alert(e.message); } });
 $("bDnX").onclick = async () => { try{ await loadXLSX(); const wb = XLSX.utils.book_new();
@@ -1464,7 +1486,7 @@ function renderDone(){
   const passed = days.filter(d => d <= today()).length || 1, nT = NORM * passed;
   // месячный план: выполненные за календарный месяц даты «по»
   const mon = to.slice(0,7), [my, mm] = mon.split("-").map(Number), mLen = new Date(my, mm, 0).getDate();
-  const mDone = DN.filter(r => ld(r.done_at).slice(0,7) === mon).length;
+  const mDone = MDN.filter(r => ld(r.done_at).slice(0,7) === mon).length;
   const tdy = today(), asOf = to < tdy ? to : tdy, mPassed = asOf.slice(0,7) > mon ? mLen : asOf.slice(0,7) < mon ? 0 : +asOf.slice(8);
   const mLeftDays = Math.max(0, mLen - mPassed + (asOf === tdy && tdy.slice(0,7) === mon ? 1 : 0)), mLeft = Math.max(0, MPLAN - mDone);
   const mFc = mPassed ? Math.round(mDone / mPassed * mLen) : 0, mExp = MPLAN * mPassed / mLen;
@@ -1679,6 +1701,28 @@ function renderBonus(){
   $("bnBadT").innerHTML = bad.length ? head + "<tbody>" + bad.map(line).join("") + "</tbody>" : `<tbody><tr><td class="l muted">✓</td></tr></tbody>`;
   $("bnListT").innerHTML = head + "<tbody>" + rows.slice().reverse().map(line).join("") + "</tbody>";
   ["bnListT","bnBadT"].forEach(id => $(id).querySelectorAll("[data-bf]").forEach(b => b.onclick = () => bonusFix(b.dataset.bf)));
+}
+// бонусы своего офиса: офис видит только своих сотрудников
+$("bMb").onclick = () => loadMyBonus(); $("mbMonth").onchange = () => loadMyBonus();
+async function loadMyBonus(){
+  if(!$("mbMonth").value) $("mbMonth").value = today().slice(0,7);
+  try{ const R = await rpc("ofs_bonus_my",{p_token:tk(), p_month:$("mbMonth").value}); let rows;
+    if(R.closed){ rows = R.closed.rows || []; $("mbState").innerHTML = `<span class="chip ok">🔒 ${t("myBnClosed")}: ${dt(R.closed.closed_at)}</span>`; }
+    else { BNR = (R.rules || []).map(r => ({amount:+r.amount, bonus:+r.bonus, conn:Math.max(1, +r.conn||1), kind:["simo","exact","extra"].includes(r.kind) ? r.kind : "", name:r.name||""})); BNC = {};
+      const fx = R.fix || {};
+      rows = (R.rows || []).map(r => { const f = fx[r.deal_id]; const x = f !== undefined ? Object.assign({}, r, {amount:+f}) : r; return Object.assign({}, x, bonusOf(x)); });
+      $("mbState").innerHTML = `<span class="chip">🔓 ${t("myBnOpen")}</span>`; }
+    const tot = rows.reduce((a,r) => a + (+r.bonus||0), 0), conn = rows.reduce((a,r) => a + (r.n||0), 0);
+    $("mbKpis").innerHTML = [["💰 " + t("bnTotal"), tot.toLocaleString("ru-RU"), "var(--pri2)"], ["✅ " + t("doneT"), rows.length, "var(--pri)"], ["🔌 " + t("bnConn"), conn, "var(--blue)"]]
+      .map(([l,v,c]) => `<div class="kpi" style="--c:${c}"><div class="l">${l}</div><div class="v" style="font-size:22px">${v}</div></div>`).join("");
+    const emp = {}; rows.forEach(r => { const e = emp[r.created_by] = emp[r.created_by] || {n:0, p:0, b:0}; e.n++; e.p += r.n||0; e.b += +r.bonus||0; });
+    $("mbEmpT").innerHTML = `<thead><tr><th class="l">${t("openedBy")}</th><th>${t("doneAt")}</th><th>🔌 ${t("bnConn")}</th><th>💰</th></tr></thead><tbody>` +
+      Object.entries(emp).sort((a,b) => b[1].b - a[1].b).map(([n,e]) => `<tr><td class="l"><b>${esc(n)}</b></td><td>${e.n}</td><td>${e.p}</td><td><b>${e.b.toLocaleString("ru-RU")}</b></td></tr>`).join("") +
+      `</tbody><tfoot><tr><td class="l">${t("sumAll")}</td><td>${rows.length}</td><td>${conn}</td><td>${tot.toLocaleString("ru-RU")}</td></tr></tfoot>`;
+    $("mbListT").innerHTML = rows.length ? `<thead><tr><th class="l">${t("doneAt")}</th><th class="l">ID</th><th class="l">${t("openedBy")}</th><th>${t("bnAmount")}</th><th class="l">${t("bnTarCol")}</th><th>💰</th><th class="l">${t("bnReason")}</th></tr></thead><tbody>` +
+      rows.slice().reverse().map(r => `<tr><td class="l">${dt(r.done_at)}</td><td class="l mono">${r.deal_id}</td><td class="l">${esc(r.created_by)}</td><td>${r.amount === null || r.amount === undefined ? "—" : +r.amount}</td><td class="l">${esc(r.tar||"")}</td><td><b>${+r.bonus||0}</b></td><td class="l" style="${r.why ? "color:var(--red)" : ""};white-space:normal">${esc(r.why||"")}</td></tr>`).join("") + "</tbody>"
+      : `<tbody><tr><td class="l muted">${t("noDone")}</td></tr></tbody>`;
+  }catch(e){ alert(e.message); }
 }
 $("bBnClose").onclick = async () => {
   if(!BN || BN.closed) return; if(BNDIRTY){ alert(t("bnSaveFirst")); return; } const rows = bonusRows();
@@ -2093,6 +2137,21 @@ function renderAna(){
   const rgs = [...new Set(cn.map(r => r.region||"—"))].sort();
   $("rsT").innerHTML = `<thead><tr><th class="l">${t("reason")}</th><th>${t("count")}</th>${rgs.map(g => `<th>${esc(g)}</th>`).join("")}</tr></thead><tbody>` +
     top.map(([k,v]) => `<tr><td class="l" style="white-space:normal;min-width:200px">${esc(k)}</td><td><b>${v}</b></td>${rgs.map(g => `<td>${(rr[k]||{})[g]||""}</td>`).join("")}</tr>`).join("") + "</tbody>";
+  loadCancelOff(f, to, rg);
+}
+// отмены по офисам: сколько подключено и отменено, доля отмен и главная причина
+let CBO_REQ = 0;
+async function loadCancelOff(f, to, rg){
+  const req = ++CBO_REQ;
+  try{ const rows = (await rpc("ofs_cancel_by_office",{p_token:tk(), p_from:f, p_to:to})).filter(r => !rg || r.region === rg);
+    if(req !== CBO_REQ) return;
+    const O = {}; rows.forEach(r => { const o = O[r.office] = O[r.office] || {d:0, x:0, rs:{}}; if(r.status === "done") o.d++; else { o.x++; (r.cancel_reason || "—").split(/;\s*/).filter(Boolean).forEach(x => { x = x.trim().slice(0,60) || "—"; o.rs[x] = (o.rs[x]||0) + 1; }); } });
+    const names = OFFICES.map(o => o.name).concat(Object.keys(O).filter(n => !OFFICES.some(o => o.name === n)));
+    const pct = o => (o.d + o.x) ? Math.round(o.x / (o.d + o.x) * 100) : 0;
+    $("rsOffT").innerHTML = `<thead><tr><th class="l">${t("office")}</th><th>${t("done2")}</th><th>${t("cancel2")}</th><th>${t("rsCancelPct")}</th><th class="l">${t("rsTop")}</th></tr></thead><tbody>` +
+      names.filter(n => O[n]).sort((a,b) => pct(O[b]) - pct(O[a])).map(n => { const o = O[n], tp = Object.entries(o.rs).sort((a,b) => b[1]-a[1])[0];
+        return `<tr><td class="l"><b>${esc(n === "Колл-центр" ? t("callc") : n === "Мой АНТ" ? t("myant") : n)}</b></td><td>${o.d}</td><td>${o.x}</td><td style="${pct(o) >= 30 ? "color:var(--red)" : ""}"><b>${pct(o)}%</b></td><td class="l" style="white-space:normal;min-width:200px">${tp ? esc(tp[0]) + " (" + tp[1] + ")" : "—"}</td></tr>`; }).join("") + "</tbody>";
+  }catch(e){ $("rsOffT").innerHTML = `<tbody><tr><td class="l muted">${esc(e.message)}</td></tr></tbody>`; }
 }
 function showPerson(name, quiet){
   const R = window.__RT; if(!R) return;
@@ -2151,11 +2210,13 @@ async function loadPlan(){
   const first = mo + "-01", last = mo + "-" + String(dim).padStart(2,"0");
   const passed = mo === today().slice(0,7) ? +today().slice(8) : (mo < today().slice(0,7) ? dim : 0);
   try{
-    const [plans, bx, site] = await Promise.all([rpc("ofs_plan_get",{p_token:tk(), p_month:mo}), getAllBx(), rpc("ofs_conn_get",{p_token:tk(), p_from:first, p_to:last})]);
+    const [plans, bx, site, dn, mp] = await Promise.all([rpc("ofs_plan_get",{p_token:tk(), p_month:mo}), getAllBx(), rpc("ofs_conn_get",{p_token:tk(), p_from:first, p_to:last}),
+      rpc("ofs_days_done",{p_token:tk(), p_from:first, p_to:last}), rpc("ofs_kv_get",{p_token:tk(), p_k:"month_plan"}).catch(() => "")]);
     const P = {}; plans.forEach(p => P[p.scope + "|" + p.key] = p.target);
-    const row = (scope, key, fact, extra) => { const plan = P[scope+"|"+key] || 0, pct = plan ? Math.round(fact/plan*100) : 0, fc = passed ? Math.round(fact/passed*dim) : 0;
+    const mPlan = +mp || 450, share = OFFICES.length ? Math.round(mPlan / OFFICES.length) : 0;
+    const row = (scope, key, fact, extra, def) => { const plan = P[scope+"|"+key] || def || 0, pct = plan ? Math.round(fact/plan*100) : 0, fc = passed ? Math.round(fact/passed*dim) : 0;
       const col = pct >= 100 ? "var(--pri2)" : pct >= 70 ? "var(--gold)" : "var(--red)";
-      return `<tr><td class="l"><b>${esc(key)}</b></td><td><input type="number" min="0" value="${plan||""}" data-scope="${scope}" data-key="${esc(key)}" style="width:100px;padding:6px 8px;text-align:right"></td>
+      return `<tr><td class="l"><b>${esc(key)}</b></td><td><input type="number" min="0" value="${P[scope+"|"+key]||""}" placeholder="${def ? def + " " + t("planAuto") : ""}" data-scope="${scope}" data-key="${esc(key)}" style="width:100px;padding:6px 8px;text-align:right"></td>
         <td><b>${fact}</b></td><td style="min-width:200px"><div class="bar" style="margin:0"><span class="t"><span class="f" style="width:${Math.min(pct,100)}%;background:${col}"></span></span><span class="s" style="width:52px">${plan ? pct+"%" : "—"}</span></div></td>
         <td style="color:${plan && fc < plan ? "var(--red)" : "inherit"}">${passed ? fc : "—"}${plan ? " / " + plan : ""}</td>${extra||""}</tr>`; };
     const regs = [...new Set(bx.map(r => r.region).filter(Boolean))].sort();
@@ -2163,7 +2224,11 @@ async function loadPlan(){
     const crIn = r => tdDate(r.created_at) >= first && tdDate(r.created_at) <= last;
     const head = x => `<thead><tr><th class="l">${x}</th><th>${t("plan")}</th><th>${t("fact")}</th><th class="l">%</th><th>${t("forecast")}</th><th>${t("created2")}</th></tr></thead>`;
     $("plReg").innerHTML = head(t("region")) + "<tbody>" + regs.map(g => row("region", g, bx.filter(r => r.region===g && doneIn(r)).length, `<td>${bx.filter(r => r.region===g && crIn(r)).length}</td>`)).join("") + "</tbody>";
-    $("plOff").innerHTML = head(t("office")).replace(`<th>${t("created2")}</th>`, `<th>${t("stDoneP")}</th>`) + "<tbody>" + OFFICES.map(o => { const rs = site.filter(r => r.office_id === o.id); return row("office", o.name, rs.length, `<td>${rs.filter(r=>r.status==="done").length}</td>`); }).join("") + "</tbody>";
+    // факт офиса — выполненные заявки по Битриксу (как в «Офисы по дням»); заявки, внесённые на сайте, — отдельной колонкой
+    const dnO = {}; dn.filter(r => !r.is_master).forEach(r => dnO[r.office] = (dnO[r.office]||0) + 1);
+    const offTot = OFFICES.reduce((a,o) => a + (dnO[o.name]||0), 0), totPct = Math.round(offTot/mPlan*100), totFc = passed ? Math.round(offTot/passed*dim) : 0;
+    $("plOff").innerHTML = head(t("office")).replace(`<th>${t("created2")}</th>`, `<th>${t("planSite")}</th>`) + "<tbody>" + OFFICES.map(o => { const rs = site.filter(r => r.office_id === o.id); return row("office", o.name, dnO[o.name]||0, `<td>${rs.length} / ${rs.filter(r=>r.status==="done").length}</td>`, share); }).join("") + "</tbody>" +
+      `<tfoot><tr><td class="l">${t("sumAll")}</td><td>${mPlan}</td><td>${offTot}</td><td>${totPct}%</td><td style="color:${passed && totFc < mPlan ? "var(--red)" : "inherit"}">${passed ? totFc : "—"} / ${mPlan}</td><td></td></tr></tfoot>`;
     document.querySelectorAll("#tPlan input[data-scope]").forEach(inp => inp.onchange = async () => {
       try{ await rpc("ofs_plan_set",{p_token:tk(), p_scope:inp.dataset.scope, p_key:inp.dataset.key, p_month:mo, p_target:+inp.value||0}); loadPlan(); }catch(e){ alert(e.message); } });
   }catch(e){ alert(e.message); }
@@ -2172,13 +2237,15 @@ async function loadPlan(){
 /* ================= TELEGRAM ================= */
 async function loadTg(){
   $("tgSteps").innerHTML = ["tgS1","tgS2","tgS3","tgS4"].map(k => `<li>${t(k)}</li>`).join("");
-  try{ const [tok, chat, on] = await Promise.all(["tg_token","tg_chat","tg_on"].map(k => rpc("ofs_kv_get",{p_token:tk(), p_k:k})));
-    $("tgToken").value = tok || ""; $("tgChat").value = chat || ""; $("tgOn").checked = (on ?? "1") !== "0"; }catch(e){ msg("tgMsg", e.message); }
+  try{ const [tok, chat, on, lag] = await Promise.all(["tg_token","tg_chat","tg_on","tg_lag_on"].map(k => rpc("ofs_kv_get",{p_token:tk(), p_k:k})));
+    $("tgToken").value = tok || ""; $("tgChat").value = chat || ""; $("tgOn").checked = (on ?? "1") !== "0"; $("tgLag").checked = lag === "1"; }catch(e){ msg("tgMsg", e.message); }
 }
 async function tgSave(){ await rpc("ofs_kv_set",{p_token:tk(), p_k:"tg_token", p_v:$("tgToken").value.trim()}); await rpc("ofs_kv_set",{p_token:tk(), p_k:"tg_chat", p_v:$("tgChat").value.trim()});
   await rpc("ofs_kv_set",{p_token:tk(), p_k:"tg_on", p_v:$("tgOn").checked ? "1" : "0"}); }
 $("bTgSave").onclick = async () => { try{ await tgSave(); msg("tgMsg", t("tgSaved"), true); }catch(e){ msg("tgMsg", e.message); } };
 $("tgOn").onchange = async () => { try{ await rpc("ofs_kv_set",{p_token:tk(), p_k:"tg_on", p_v:$("tgOn").checked ? "1" : "0"}); msg("tgMsg", t("tgSaved"), true); }catch(e){ msg("tgMsg", e.message); } };
+$("tgLag").onchange = async () => { try{ await rpc("ofs_kv_set",{p_token:tk(), p_k:"tg_lag_on", p_v:$("tgLag").checked ? "1" : "0"}); msg("tgMsg", t("tgSaved"), true); }catch(e){ msg("tgMsg", e.message); } };
+$("bTgLagPrev").onclick = async () => { try{ const tx = await rpc("ofs_tg_lag_preview",{p_token:tk()}); $("tgLagBox").textContent = String(tx || "").replace(/<\/?b>/g, ""); $("tgLagBox").classList.remove("hidden"); }catch(e){ msg("tgMsg", e.message); } };
 $("bTgFind").onclick = async () => { msg("tgMsg","");
   try{ await rpc("ofs_kv_set",{p_token:tk(), p_k:"tg_token", p_v:$("tgToken").value.trim()});
     const chats = await rpc("ofs_tg_chats",{p_token:tk()});
