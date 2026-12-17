@@ -1766,12 +1766,17 @@ $("bBnX").onclick = async () => { try{ await loadXLSX(); const rows = BNROWS, wb
   const mm = $("bnMonth").value.slice(5), byE = {};
   rows.filter(r => r.bonus > 0).forEach(r => (byE[r.created_by] = byE[r.created_by] || []).push(r));
   const names = Object.keys(byE).sort((a,b) => byE[b].reduce((x,r) => x + r.bonus, 0) - byE[a].reduce((x,r) => x + r.bonus, 0));
-  const short = n => { const p = n.split(/\s+/); return (p.length > 1 && !/^(ЦО|ЦМ)$/i.test(p[0]) ? p[1] : n).toLowerCase(); };
+  // имя листа как в отчёте ЦО: по имени сотрудника («заррина-12»); латиницу пишем кириллицей
+  const TL = {a:"а",b:"б",c:"к",d:"д",e:"е",f:"ф",g:"г",h:"х",i:"и",j:"ҷ",k:"к",l:"л",m:"м",n:"н",o:"о",p:"п",q:"қ",r:"р",s:"с",t:"т",u:"у",v:"в",w:"в",x:"х",y:"й",z:"з"};
+  const cyr = w => /[a-z]/i.test(w) ? w.toLowerCase().replace(/sh/g,"ш").replace(/ch/g,"ч").replace(/zh/g,"ж").replace(/[a-z]/g, ch => TL[ch] || ch) : w.toLowerCase();
+  const OFN = OFFICES.map(o => o.name.toLowerCase().replace(/^.*\.\s*/, ""));
+  const short = n => { const p = n.split(/\s+/).filter(Boolean); if(p.length < 2) return cyr(n);
+    if(/^(цо|цм)$/i.test(p[0])) return cyr(p[1]); if(OFN.includes(p[1].toLowerCase())) return cyr(p[0]); return cyr(p[1]); };
   const maxN = Math.max(0, ...names.map(n => byE[n].length)), cardOf = r => r.card ? (/^\d+$/.test(r.card) ? +r.card : r.card) : "ID " + r.deal_id;
   const G = [names.flatMap(n => [n, "Маблағ"])];
   for(let i = 0; i < maxN; i++) G.push(names.flatMap(n => { const r = byE[n][i]; return r ? [cardOf(r), r.bonus] : ["", ""]; }));
   G.push([]); G.push(names.flatMap(n => ["ҲАМАГӢ: " + byE[n].length, byE[n].reduce((x,r) => x + r.bonus, 0)]));
-  const ws = XLSX.utils.aoa_to_sheet(G); ws["!cols"] = names.flatMap(() => [{wch:14}, {wch:8}]);
+  const ws = XLSX.utils.aoa_to_sheet(G); ws["!cols"] = names.flatMap(() => [{wch:22}, {wch:9}]);
   const used = new Set(), sheetName = base => { let n = base.slice(0, 28), k = 2; while(used.has(n)) n = base.slice(0, 26) + "-" + k++; used.add(n); return n; };
   used.add("Бонусҳо"); used.add("Тарифҳо"); used.add("Рӯйхат");
   { const nm0 = sheetName("общ-" + mm); _ap(wb, ws, nm0); PL.push([nm0, G, ws["!cols"]]); }
@@ -1783,7 +1788,7 @@ $("bBnX").onclick = async () => { try{ await loadXLSX(); const rows = BNROWS, wb
   // готовый отчёт ЦО: первый лист «ҳамагӣ» с рамками и шапкой, дальше остальные листы
   try{ await loadExcelJS(); const W = new ExcelJS.Workbook(); W.creator = "Марказҳои Хизматрасонӣ";
     buildReportCO(W, rows, month);
-    PL.slice(3).concat(PL.slice(0, 3)).forEach(([n, aoa, cols]) => coAddPlain(W, n, aoa, cols));
+    PL.slice(3).concat(PL.slice(0, 3)).forEach(([n, aoa, cols], i) => coAddPlain(W, n, aoa, cols, i < PL.length - 3 ? (i === 0 ? "grid" : "emp") : ""));
     const buf = await W.xlsx.writeBuffer(), a = document.createElement("a");
     a.href = URL.createObjectURL(new Blob([buf], {type:"application/vnd.openxmlformats-officedocument.spreadsheetml.sheet"})); a.download = fname; document.body.appendChild(a); a.click(); a.remove();
     act("xlsx", {file:fname});
@@ -1809,7 +1814,7 @@ function coSplit(r){
 function coCat(p){ const n = (p.nm || p.name || "").toLowerCase(); if(/станд/.test(n)) return "std"; if(/соц|иҷтим|ичтим/.test(n)) return "soc"; return (+p.b || +p.bonus || 0) / Math.max(1, +p.c || 1) >= 40 ? "std" : "soc"; }
 const MON_RU = ["январь","февраль","март","апрель","май","июнь","июль","август","сентябрь","октябрь","ноябрь","декабрь"];
 function buildReportCO(wb, rows, month){
-  const mm = month.slice(5), ws = wb.addWorksheet("ҳамагӣ-" + mm, {pageSetup:{orientation:"landscape", paperSize:9, fitToPage:true, fitToWidth:1, fitToHeight:0, margins:{left:0.4, right:0.4, top:0.5, bottom:0.5, header:0.2, footer:0.2}}});
+  const mm = month.slice(5), ws = wb.addWorksheet("хамаги-" + mm, {pageSetup:{orientation:"landscape", paperSize:9, fitToPage:true, fitToWidth:1, fitToHeight:0, margins:{left:0.4, right:0.4, top:0.5, bottom:0.5, header:0.2, footer:0.2}}});
   const F = {name:"Times New Roman", size:11}, FB = Object.assign({bold:true}, F), thin = {style:"thin"}, BOX = {top:thin, left:thin, bottom:thin, right:thin};
   ws.columns = [{width:2},{width:5},{width:32},{width:9},{width:10},{width:10},{width:9},{width:10},{width:10},{width:9},{width:10},{width:10},{width:10},{width:13}];
   const cell = (ref, v, o) => { const c = ws.getCell(ref); c.value = v; c.font = (o && o.b) ? FB : F; if(o && o.box) c.border = BOX; c.alignment = Object.assign({vertical:"middle", wrapText:true}, o && o.al ? {horizontal:o.al} : {}); if(o && o.fmt) c.numFmt = o.fmt; return c; };
@@ -1859,7 +1864,18 @@ function buildReportCO(wb, rows, month){
   return ws;
 }
 // перенести обычный лист (массив строк) в ExcelJS
-function coAddPlain(wb, name, aoa, cols){ const w = wb.addWorksheet(name.slice(0, 31)); aoa.forEach(row => w.addRow(row)); if(aoa.length) w.getRow(1).font = {bold:true}; if(cols) w.columns = cols.map(c => ({width:c.wch || 12})); return w; }
+function coAddPlain(wb, name, aoa, cols, style){ const w = wb.addWorksheet(name.slice(0, 31)); aoa.forEach(row => w.addRow(row)); if(cols) w.columns = cols.map(c => ({width:c.wch || 12}));
+  if(aoa.length) w.getRow(1).font = {bold:true};
+  if(style){ // как в отчёте ЦО: рамки, шапка с заливкой, Times New Roman
+    const thin = {style:"thin"}, B = {top:thin, left:thin, bottom:thin, right:thin}, hr = style === "emp" ? 2 : 1, nc = Math.max(...aoa.map(r => r.length));
+    w.eachRow((row, ri) => { for(let c = 1; c <= nc; c++){ const cell = row.getCell(c), v = cell.value, isHead = ri <= hr;
+      cell.font = {name:"Times New Roman", size:11, bold: isHead || /ҲАМАГӢ/.test(String(v||""))};
+      cell.alignment = {vertical:"middle", horizontal: typeof v === "number" ? "center" : "left"};
+      if(v !== null && v !== undefined && v !== "" || ri <= hr) cell.border = B;
+      if(isHead && (style === "grid" || ri === hr)) cell.fill = {type:"pattern", pattern:"solid", fgColor:{argb:"FFC6EFCE"}};
+      if(style === "grid" && ri > hr && c % 2 === 0 && typeof v === "number") cell.fill = {type:"pattern", pattern:"solid", fgColor:{argb:"FFFCE4D6"}}; } });
+    w.views = [{state:"frozen", ySplit:hr}]; }
+  return w; }
 
 /* ================= ДВИЖЕНИЕ ПО СТАДИЯМ ================= */
 let MV = [];
