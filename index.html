@@ -1765,7 +1765,14 @@ $("bBnX").onclick = async () => { try{ await loadXLSX(); const rows = BNROWS, wb
     ...rows.map(r => [dt(r.done_at), +r.deal_id, r.office, r.created_by, r.tar||"", r.tariff||"", r.amount === null || r.amount === undefined ? "" : +r.amount, r.card, r.how||"", r.n||0, r.bonus, r.why||""])]; addS(wb, XLSX.utils.aoa_to_sheet(_a), "Рӯйхат", _a); })();
   // как отчёт ЦО: на листе «общ» у каждого сотрудника два столбца — карта и бонус; и отдельный лист на каждого сотрудника
   const mm = $("bnMonth").value.slice(5), byE = {};
-  rows.filter(r => r.bonus > 0).forEach(r => (byE[r.created_by] = byE[r.created_by] || []).push(r));
+  // одна строка = одна карта: заявку с несколькими картами раскладываем, бонус делим по подключениям (тарифам)
+  const perCard = r => { const cards = String(r.card||"").match(/\d{6,}/g) || [r.card ? String(r.card).trim() : "ID " + r.deal_id];
+    let P = r.parts; if(!P){ const b = bonusOf(r); P = b.bonus === r.bonus ? b.parts : null; }
+    let B = []; (P || []).forEach(p => { const k = Math.max(1, p.c|0); for(let i = 0; i < k; i++) B.push({b:p.b / k, nm:p.nm}); });
+    if(!B.length) B = [{b:r.bonus, nm:r.tar}];
+    return cards.map((c, i) => { let b = i < B.length ? B[i].b : 0; if(i === cards.length - 1) for(let j = cards.length; j < B.length; j++) b += B[j].b;
+      return {card:/^\d+$/.test(c) ? +c : c, bonus:Math.round(b * 100) / 100, r, tar:(B[i] || B[B.length-1] || {}).nm || r.tar || ""}; }); };
+  rows.filter(r => r.bonus > 0).forEach(r => (byE[r.created_by] = byE[r.created_by] || []).push(...perCard(r)));
   const names = Object.keys(byE).sort((a,b) => byE[b].reduce((x,r) => x + r.bonus, 0) - byE[a].reduce((x,r) => x + r.bonus, 0));
   // имя листа как в отчёте ЦО: по имени сотрудника («заррина-12»); латиницу пишем кириллицей
   const TL = {a:"а",b:"б",c:"к",d:"д",e:"е",f:"ф",g:"г",h:"х",i:"и",j:"ҷ",k:"к",l:"л",m:"м",n:"н",o:"о",p:"п",q:"қ",r:"р",s:"с",t:"т",u:"у",v:"в",w:"в",x:"х",y:"й",z:"з"};
@@ -1775,14 +1782,14 @@ $("bBnX").onclick = async () => { try{ await loadXLSX(); const rows = BNROWS, wb
     if(/^(цо|цм)$/i.test(p[0])) return cyr(p[1]); if(OFN.includes(p[1].toLowerCase())) return cyr(p[0]); return cyr(p[1]); };
   const maxN = Math.max(0, ...names.map(n => byE[n].length)), cardOf = r => r.card ? (/^\d+$/.test(r.card) ? +r.card : r.card) : "ID " + r.deal_id;
   const G = [names.flatMap(n => [n, "Маблағ"])];
-  for(let i = 0; i < maxN; i++) G.push(names.flatMap(n => { const r = byE[n][i]; return r ? [cardOf(r), r.bonus] : ["", ""]; }));
+  for(let i = 0; i < maxN; i++) G.push(names.flatMap(n => { const x = byE[n][i]; return x ? [x.card, x.bonus] : ["", ""]; }));
   G.push([]); G.push(names.flatMap(n => ["ҲАМАГӢ: " + byE[n].length, byE[n].reduce((x,r) => x + r.bonus, 0)]));
   const ws = XLSX.utils.aoa_to_sheet(G); ws["!cols"] = names.flatMap(() => [{wch:22}, {wch:9}]);
   const used = new Set(), sheetName = base => { let n = base.slice(0, 28), k = 2; while(used.has(n)) n = base.slice(0, 26) + "-" + k++; used.add(n); return n; };
   used.add("Бонусҳо"); used.add("Тарифҳо"); used.add("Рӯйхат");
   { const nm0 = sheetName("общ-" + mm); _ap(wb, ws, nm0); PL.push([nm0, G, ws["!cols"]]); }
   names.forEach(n => { const rs = byE[n];
-    const _w = [[n, byE[n][0].office], ["Корт","Маблағ","Сана","ID","Тариф"], ...rs.map(r => [cardOf(r), r.bonus, dt(r.done_at), +r.deal_id, r.tar||""]), [], ["ҲАМАГӢ: " + rs.length, rs.reduce((x,r) => x + r.bonus, 0)]], w = XLSX.utils.aoa_to_sheet(_w);
+    const _w = [[n, byE[n][0].r.office], ["Корт","Маблағ","Сана","ID","Тариф"], ...rs.map(x => [x.card, x.bonus, dt(x.r.done_at), +x.r.deal_id, x.tar]), [], ["ҲАМАГӢ: " + rs.length, rs.reduce((x,r) => x + r.bonus, 0)]], w = XLSX.utils.aoa_to_sheet(_w);
     w["!cols"] = [{wch:14},{wch:8},{wch:17},{wch:10},{wch:26}]; const nm1 = sheetName(short(n) + "-" + mm); _ap(wb, w, nm1); PL.push([nm1, _w, w["!cols"]]); });
   wb.SheetNames = wb.SheetNames.slice(3).concat(wb.SheetNames.slice(0, 3));  // «общ» и листы сотрудников — первыми
   const month = $("bnMonth").value, fname = `Отчет ЦО за ${MON_RU[+month.slice(5) - 1]} ${month.slice(0,4)}.xlsx`;
