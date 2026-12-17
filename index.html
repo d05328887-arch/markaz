@@ -474,6 +474,7 @@ tr.firstrow td{background:var(--pri-l)!important}
           <div><button class="btn sec sm" id="dyPrev">◀</button> <button class="btn sec sm" id="dyNext">▶</button></div>
           <div><button class="btn" id="bDy" data-t="showBtn"></button></div>
           <div><button class="btn sec" id="bDyX" data-t="xlsx"></button></div>
+          <div><button class="btn gold" id="bDyCO" data-t="coRep"></button></div>
         </div>
         <p class="muted" style="margin:10px 0 0" data-t="dyHint"></p>
         <div id="dyFresh" style="margin-top:8px;font-size:14px"></div>
@@ -496,7 +497,7 @@ tr.firstrow td{background:var(--pri-l)!important}
         <div class="row">
           <div><label data-t="month"></label><input type="month" id="bnMonth"></div>
           <div><button class="btn" id="bBn" data-t="showBtn"></button></div>
-          <div><button class="btn sec" id="bBnX" data-t="xlsx"></button></div>
+          <div><button class="btn gold" id="bBnX" data-t="coRep"></button></div>
           <div><button class="btn gold" id="bBnClose" data-t="bnClose"></button></div>
         </div>
         <p class="muted" style="margin:10px 0 0" data-t="bnHint"></p>
@@ -746,7 +747,7 @@ ru:{lgSub:"Учёт заявок на подключение по всем оф�
  employee:"Сотрудник",tariff:"Вид подключения",payment:"Оплата",amount:"Сумма, сом.",tuner:"Прошивка тюнера",note:"Комментарий",saveReq:"Сохранить заявку",
  todayAccepted:"Сегодня принято",noCard:"Без карты",withCard:"С картой",dupCards:"Повторяющиеся карты",myReqs:"Мои заявки",showBtn:"Показать",total:"Всего",
  linkFor:"Ссылка для офисов",copy:"Копировать",copied:"Скопировано ✓",period:"Период",pToday:"Сегодня",pYest:"Вчера",pWeek:"7 дней",pMonth:"Этот месяц",pPrev:"Прошлый месяц",pCustom:"Свой период",
- from:"С",to:"По",xlsx:"⬇ Скачать Excel",todayByOffice:"Сегодня по офисам",byDays:"Заявок по дням",byOffices:"По офисам",byEmployees:"По сотрудникам",
+ from:"С",to:"По",xlsx:"⬇ Скачать Excel",coRep:"📄 Отчёт ЦО (Excel)",todayByOffice:"Сегодня по офисам",byDays:"Заявок по дням",byOffices:"По офисам",byEmployees:"По сотрудникам",
  kTotal:"Всего заявок",kSum:"Сумма, сом.",kTuner:"Прошивка тюнера",kDup:"Повторы карт",todayTotal:"Всего сегодня",submitted:"сдали",of:"из",
  dupTitle:"Совпадения номеров карт",dupHint:"Здесь видно, если один и тот же номер карты внесён в несколько заявок: кто и когда внёс, и какая заявка была первой.",
  dupSearch:"поиск по номеру карты",refresh:"Обновить",noDups:"Совпадений нет — все номера карт уникальны ✓",times:"раз(а)",first:"Первая",repeat:"Повтор",
@@ -805,7 +806,7 @@ tj:{lgSub:"Ҳисоби дархостҳои пайвастшавӣ дар ҳа�
  employee:"Корманд",tariff:"Намуди пайвастшавӣ",payment:"Пардохт",amount:"Маблағ, сом.",tuner:"Прошивкаи тюнер",note:"Шарҳ",saveReq:"Сабти дархост",
  todayAccepted:"Имрӯз қабул шуд",noCard:"Бе карта",withCard:"Бо карта",dupCards:"Кортҳои такрорӣ",myReqs:"Дархостҳои ман",showBtn:"Нишон додан",total:"Ҳамагӣ",
  linkFor:"Пайванд барои офисҳо",copy:"Нусха гирифтан",copied:"Нусха гирифта шуд ✓",period:"Давра",pToday:"Имрӯз",pYest:"Дирӯз",pWeek:"7 рӯз",pMonth:"Ҳамин моҳ",pPrev:"Моҳи гузашта",pCustom:"Давраи дилхоҳ",
- from:"Аз",to:"То",xlsx:"⬇ Боргирии Excel",todayByOffice:"Имрӯз аз рӯи офисҳо",byDays:"Дархостҳо аз рӯи рӯзҳо",byOffices:"Аз рӯи офисҳо",byEmployees:"Аз рӯи кормандон",
+ from:"Аз",to:"То",xlsx:"⬇ Боргирии Excel",coRep:"📄 Ҳисоботи ЦО (Excel)",todayByOffice:"Имрӯз аз рӯи офисҳо",byDays:"Дархостҳо аз рӯи рӯзҳо",byOffices:"Аз рӯи офисҳо",byEmployees:"Аз рӯи кормандон",
  kTotal:"Ҳамагӣ дархост",kSum:"Маблағ, сом.",kTuner:"Прошивкаи тюнер",kDup:"Кортҳои такрорӣ",todayTotal:"Ҳамагӣ имрӯз",submitted:"супориданд",of:"аз",
  dupTitle:"Рақамҳои такрории карта",dupHint:"Дар ин ҷо дида мешавад, агар як рақами карта дар якчанд дархост сабт шуда бошад: кӣ ва кай сабт кард ва кадом дархост аввал буд.",
  dupSearch:"ҷустуҷӯ аз рӯи рақами карта",refresh:"Навсозӣ",noDups:"Такрор нест — ҳамаи рақамҳои карта ягонаанд ✓",times:"маротиба",first:"Аввалин",repeat:"Такрор",
@@ -1795,10 +1796,11 @@ $("bBnX").onclick = async () => { try{ await loadXLSX(); const rows = BNROWS, wb
   }catch(e2){ console.log("ExcelJS", e2); xlsxSave(wb, fname); } }catch(e){ alert(e.message); } };
 
 
-// «Скачать Excel» в «Офисы по дням → Выполнено» тоже выдаёт готовый отчёт ЦО за месяц даты «по»
-$("bDnX").onclick = async () => { const b = $("bDnX"), old = b.textContent;
-  try{ b.disabled = true; b.textContent = "⏳"; $("bnMonth").value = ($("dnTo").value || today()).slice(0,7); await loadBonus(); await $("bBnX").onclick(); }
-  catch(e){ alert(e.message); } finally{ b.disabled = false; b.textContent = old; } };
+// отчёт ЦО можно скачать и из «Офисы по дням» (кнопка вверху и в блоке «Выполнено») — за месяц выбранной даты
+const coFrom = (btn, dateId) => async () => { const old = btn.textContent, id = btn.id === "bDyCO" ? ($("dyMode").value === "month" ? "dyMonth" : "dyDate") : dateId;
+  try{ btn.disabled = true; btn.textContent = "⏳"; $("bnMonth").value = ($(id).value || today()).slice(0,7); await loadBonus(); await $("bBnX").onclick(); }
+  catch(e){ alert(e.message); } finally{ btn.disabled = false; btn.textContent = old; } };
+$("bDnX").onclick = coFrom($("bDnX"), "dnTo"); $("bDyCO").onclick = coFrom($("bDyCO"), $("dyMode").value === "month" ? "dyMonth" : "dyDate");
 
 /* ===== Отчёт ЦО (лист «ҳамагӣ») — как в бумажном отчёте: Стандарт / Иҷтимоӣ / Симо, моҳона и солона ===== */
 function loadExcelJS(){ return window.ExcelJS ? Promise.resolve() : new Promise((ok, no) => { const s = document.createElement("script"); s.src = "https://cdn.jsdelivr.net/npm/exceljs@4.4.0/dist/exceljs.min.js"; s.onload = ok; s.onerror = () => no(new Error("ExcelJS")); document.head.appendChild(s); }); }
