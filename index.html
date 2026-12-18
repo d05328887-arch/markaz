@@ -645,7 +645,7 @@ tr.firstrow td{background:var(--pri-l)!important}
           <div style="flex:1"><label data-t="vwName"></label><input id="vwName" required></div>
           <div><label data-t="region"></label><select id="vwReg" required></select></div>
           <div><label data-t="lLogin"></label><input id="vwLogin" required minlength="3"></div>
-          <div><label data-t="lPass"></label><input id="vwPass" required minlength="6"></div>
+          <div><label data-t="lPass"></label><input id="vwPass" required minlength="8"></div>
           <div><button class="btn" data-t="addEmp"></button></div>
         </form>
         <div id="vwMsg"></div><div id="vwOut" class="hidden"><div class="cred" id="vwCred"></div><div class="row" style="margin-top:8px"><button type="button" class="btn sec sm" id="bVwCopy" data-t="copy"></button><a class="btn sec sm" id="bVwWa" target="_blank" data-t="sendWa"></a></div></div>
@@ -673,7 +673,7 @@ tr.firstrow td{background:var(--pri-l)!important}
     <div class="fld" id="mcNameBox"><label data-t="officeName"></label><input id="mcName"></div>
     <div class="fld"><label data-t="lLogin"></label><input id="mcLogin" required minlength="3"></div>
     <div class="fld"><label data-t="newPass"></label>
-      <div class="row" style="flex-wrap:nowrap"><input id="mcPass" required minlength="6" style="flex:1"><button type="button" class="btn sec sm" id="bGen" data-t="generate"></button></div></div>
+      <div class="row" style="flex-wrap:nowrap"><input id="mcPass" required minlength="8" style="flex:1"><button type="button" class="btn sec sm" id="bGen" data-t="generate"></button></div></div>
     <div class="row"><button class="btn" data-t="save"></button><button type="button" class="btn ghost" id="bMcClose" data-t="close"></button></div>
     <div id="mcMsg"></div>
     <div id="mcOut" class="hidden"><div class="cred" id="mcCred"></div>
@@ -1813,7 +1813,7 @@ const coFrom = (btn, dateId) => async () => { const old = btn.textContent, id = 
 $("bDnX").onclick = coFrom($("bDnX"), "dnTo"); $("bDyCO").onclick = coFrom($("bDyCO"), $("dyMode").value === "month" ? "dyMonth" : "dyDate");
 
 /* ===== Отчёт ЦО (лист «ҳамагӣ») — как в бумажном отчёте: Стандарт / Иҷтимоӣ / Симо, моҳона и солона ===== */
-function loadExcelJS(){ return window.ExcelJS ? Promise.resolve() : new Promise((ok, no) => { const s = document.createElement("script"); s.src = "https://cdn.jsdelivr.net/npm/exceljs@4.4.0/dist/exceljs.min.js"; s.onload = ok; s.onerror = () => no(new Error("ExcelJS")); document.head.appendChild(s); }); }
+function loadExcelJS(){ return window.ExcelJS ? Promise.resolve() : new Promise((ok, no) => { const s = document.createElement("script"); s.src = "https://cdn.jsdelivr.net/npm/exceljs@4.4.0/dist/exceljs.min.js"; s.integrity = "sha384-Pqp51FUN2/qzfxZxBCtF0stpc9ONI6MYZpVqmo8m20SoaQCzf+arZvACkLkirlPz"; s.crossOrigin = "anonymous"; s.onload = ok; s.onerror = () => no(new Error("ExcelJS")); document.head.appendChild(s); }); }
 // разбить бонус заявки по категориям: std / soc / simo × карты, моҳона (месячный), солона (годовой)
 function coSplit(r){
   let P = r.parts; if(!P){ const b = bonusOf(r); P = b.bonus === r.bonus ? b.parts : null; }
@@ -1970,8 +1970,8 @@ const RC = {"Худжанд":[40.2826,69.6222],"Б.Гафуров":[40.2170,69.7
   "Панджшанбе":[40.2900,69.6300],"Хистеварз":[40.2500,69.7700],"Х. Усмон":[40.3000,69.6800]};
 let LMAP = null, LLAYER = null;
 function loadLeaflet(){ if(window.L) return Promise.resolve();
-  return new Promise((ok, no) => { const c = document.createElement("link"); c.rel = "stylesheet"; c.href = "https://cdn.jsdelivr.net/npm/leaflet@1.9.4/dist/leaflet.css"; document.head.appendChild(c);
-    const sc = document.createElement("script"); sc.src = "https://cdn.jsdelivr.net/npm/leaflet@1.9.4/dist/leaflet.js"; sc.onload = ok; sc.onerror = () => no(new Error("Map")); document.head.appendChild(sc); }); }
+  return new Promise((ok, no) => { const c = document.createElement("link"); c.rel = "stylesheet"; c.href = "https://cdn.jsdelivr.net/npm/leaflet@1.9.4/dist/leaflet.css"; c.integrity = "sha384-sHL9NAb7lN7rfvG5lfHpm643Xkcjzp4jFvuavGOndn6pjVqS6ny56CAt3nsEVT4H"; c.crossOrigin = "anonymous"; document.head.appendChild(c);
+    const sc = document.createElement("script"); sc.src = "https://cdn.jsdelivr.net/npm/leaflet@1.9.4/dist/leaflet.js"; sc.integrity = "sha384-cxOPjt7s7Iz04uaHJceBmS+qpjv2JkIHNVcuOrM+YHwZOmJGBXI00mdUXEq65HTH"; sc.crossOrigin = "anonymous"; sc.onload = ok; sc.onerror = () => no(new Error("Map")); document.head.appendChild(sc); }); }
 $("bMp").onclick = () => renderMap(); $("mpWhat").onchange = () => renderMap();
 async function loadMap(){
   if(!$("mpFrom").value){ $("mpFrom").value = today().slice(0,8) + "01"; $("mpTo").value = today(); }
@@ -2135,7 +2135,7 @@ async function getAllBx(force){
 const tdDate = ts => ts ? new Date(ts).toLocaleDateString("en-CA",{timeZone:"Asia/Tashkent"}) : "";
 const fillRegSel = (sel, rows) => { const cur = sel.value; const regs = [...new Set(rows.map(r => r.region).filter(Boolean))].sort();
   sel.innerHTML = `<option value="">${t("all")}</option>` + regs.map(r => `<option ${r===cur?"selected":""}>${esc(r)}</option>`).join(""); };
-function loadChart(){ return window.Chart ? Promise.resolve() : new Promise((ok, no) => { const sc = document.createElement("script"); sc.src = "https://cdn.jsdelivr.net/npm/chart.js@4.4.1/dist/chart.umd.min.js"; sc.onload = ok; sc.onerror = () => no(new Error("Chart")); document.head.appendChild(sc); }); }
+function loadChart(){ return window.Chart ? Promise.resolve() : new Promise((ok, no) => { const sc = document.createElement("script"); sc.src = "https://cdn.jsdelivr.net/npm/chart.js@4.4.1/dist/chart.umd.js"; sc.integrity = "sha384-dug+JxfBvklEQdJ4AYuBBAIScUz0bVN73xpy273gcAwHjb3qI0fXmuYNaNfdyYJG"; sc.crossOrigin = "anonymous"; sc.onload = ok; sc.onerror = () => no(new Error("Chart")); document.head.appendChild(sc); }); }
 const CH = {};
 function drawChart(id, cfg){
   if(CH[id]) CH[id].destroy();
@@ -2455,7 +2455,7 @@ async function loadSum(){
 /* ================= EXCEL ================= */
 // сохранить Excel и записать в журнал, кто что скачал
 function xlsxSave(wb, name){ XLSX.writeFile(wb, name); act("xlsx", {file:name}); }
-function loadXLSX(){ return window.XLSX ? Promise.resolve() : new Promise((ok, no) => { const s = document.createElement("script"); s.src = "https://cdn.jsdelivr.net/npm/xlsx@0.18.5/dist/xlsx.full.min.js"; s.onload = ok; s.onerror = () => no(new Error("Excel")); document.head.appendChild(s); }); }
+function loadXLSX(){ return window.XLSX ? Promise.resolve() : new Promise((ok, no) => { const s = document.createElement("script"); s.src = "https://cdn.jsdelivr.net/npm/xlsx@0.18.5/dist/xlsx.full.min.js"; s.integrity = "sha384-vtjasyidUo0kW94K5MXDXntzOJpQgBKXmE7e2Ga4LG0skTTLeBi97eFAXsqewJjw"; s.crossOrigin = "anonymous"; s.onload = ok; s.onerror = () => no(new Error("Excel")); document.head.appendChild(s); }); }
 $("bXlsx").onclick = async () => {
   try{
     await loadXLSX();
@@ -2551,7 +2551,7 @@ $("fVw").onsubmit = async e => {
 };
 $("bVwCopy").onclick = () => copy($("vwCred").textContent, $("bVwCopy"));
 let CU = null;
-function genPass(){ const r = crypto.getRandomValues(new Uint32Array(6)); return [...r].map(x => x % 10).join(""); }
+function genPass(){ const A = "abcdefghjkmnpqrstuvwxyzABCDEFGHJKLMNPQRSTUVWXYZ23456789", r = crypto.getRandomValues(new Uint32Array(10)); return [...r].map(x => A[x % A.length]).join(""); }
 function openCred(id){
   CU = USERS.find(u => u.id === id);
   $("mcTitle").textContent = t("newCred") + " — " + (CU.role==="admin" ? (CU.name || t("boss")) : CU.name + (CU.role==="viewer" ? " (" + CU.region + ")" : ""));
